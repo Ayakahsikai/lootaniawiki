@@ -8,9 +8,9 @@
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 72,
+    "cols": 73,
     "rows": 1,
-    "count": 72
+    "count": 73
   },
   "meta": {
     "requirements": [
@@ -1489,6 +1489,25 @@
       ],
       "icon": 71,
       "source": "達納托斯掉落",
+      "note": "此符文無法用於召喚物技能"
+    },
+    {
+      "id": "rn-0067",
+      "kind": "rune",
+      "name": "閃現打擊",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "近戰"
+      ],
+      "effect": "施放被輔助的技能時會先瞬移到最近的敵人身邊再進行攻擊，冷卻時間{0}秒（持有{1}顆以上鬥氣時消耗{2}顆鬥氣並重置冷卻時間），技能消耗x{3}。",
+      "values": [
+        3,
+        3,
+        3,
+        1.3
+      ],
+      "icon": 72,
+      "source": "記憶航線－狼人、白狼人掉落",
       "note": "此符文無法用於召喚物技能"
     }
   ]

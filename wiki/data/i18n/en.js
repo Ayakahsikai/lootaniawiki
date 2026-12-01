@@ -1173,6 +1173,8 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "記憶航線－狼人、白狼人掉落": "Memory Voyage – Dropped by Werewolf and Lycanthrope",
+    "施放被輔助的技能時會先瞬移到最近的敵人身邊再進行攻擊，冷卻時間{0}秒（持有{1}顆以上鬥氣時消耗{2}顆鬥氣並重置冷卻時間），技能消耗x{3}。": "When you use the supported skill, you first teleport next to the nearest enemy and then attack. Cooldown {0} sec (with {1} or more Combo orbs, consume {2} to reset the cooldown). Cost x{3}.",
     "BOSS掉落": "Boss Drops",
     "簡化裝置": "Simplified Device",
     "被輔助的技能保留x{0}，所有技能列合計至多裝備{1}顆。": "Supported skills' reservation x{0}. Up to {1} can be equipped across all skill bars.",
