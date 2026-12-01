@@ -1173,7 +1173,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
-    "各職業導師及符文商人販售": "Sold by each class instructor and the Rune Merchant",
+    "各職業導師及符文商人販售（960000 楓幣）": "Sold by each class instructor and the Rune Merchant (960,000 Mesos)",
     "三轉": "3rd Job",
     "攻擊（非保留）": "Attack (non-Reserve)",
     "主動施放被輔助的技能時會浮現一個殘影並再次施放該技能（被觸發的施放不會回響），技能傷害增幅{0}%，技能消耗x{1}。": "When you actively cast the supported skill, an afterimage appears and casts it again (triggered casts do not echo). Skill Damage Amplification {0}%, Cost x{1}.",
