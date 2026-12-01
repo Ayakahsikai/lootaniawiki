@@ -3904,22 +3904,26 @@
       "affix": [
         {
           "stat": "最大火焰抗性",
-          "value": 3,
+          "min": 1,
+          "max": 4,
           "unit": "percent"
         },
         {
           "stat": "火焰抗性",
-          "value": 33,
+          "min": 20,
+          "max": 40,
           "unit": "percent"
         },
         {
           "stat": "火焰傷害",
-          "value": 33,
+          "min": 20,
+          "max": 40,
           "unit": "percent"
         },
         {
           "stat": "每秒生命回復",
-          "value": 1.5,
+          "min": 1,
+          "max": 4,
           "unit": "percent"
         }
       ],
@@ -3960,17 +3964,20 @@
         },
         {
           "stat": "保留效率",
-          "value": 19,
+          "min": 10,
+          "max": 20,
           "unit": "percent"
         },
         {
           "stat": "迴避率",
-          "value": 7,
+          "min": 5,
+          "max": 10,
           "unit": "percent"
         },
         {
           "stat": "冰冷抗性",
-          "value": 30,
+          "min": 20,
+          "max": 30,
           "unit": "percent"
         },
         {
@@ -4016,7 +4023,8 @@
       "affix": [
         {
           "stat": "最大魔力",
-          "value": 13,
+          "min": 10,
+          "max": 20,
           "unit": "percent"
         },
         {
@@ -4030,12 +4038,14 @@
         },
         {
           "stat": "每層浪湧技能消耗",
-          "value": 49,
+          "min": 40,
+          "max": 50,
           "unit": "percent"
         },
         {
           "stat": "每層浪湧法術傷害",
-          "value": 50,
+          "min": 40,
+          "max": 50,
           "unit": "percent"
         }
       ],
