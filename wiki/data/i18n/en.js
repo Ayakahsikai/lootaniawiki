@@ -1173,6 +1173,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "各職業導師及符文商人販售（15000 楓幣）": "Sold by each class instructor and the Rune Merchant (15,000 Mesos)",
     "被輔助的投射物技能額外射出{0}發散射投射物，技能消耗x{1}。": "Supported Projectile skills fire {0} additional spread projectiles, Cost x{1}.",
     "此符文無法用於召喚物技能": "This rune cannot be used on Summon skills",
     "近戰（非引導）": "Melee (non-Channelling)",
