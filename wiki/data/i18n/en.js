@@ -1172,7 +1172,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
-    "野狼王掉落": "Dropped by the Wolf King",
+    "地獄巴洛古掉落": "Dropped by Hell Balrog",
     "怪物掉落（Lv.1 以上怪物）": "Monster drop (Lv. 1+ monsters)",
     "怪物掉落（Lv.3 以上怪物）": "Monster drop (Lv. 3+ monsters)",
     "怪物掉落（Lv.5 以上怪物）": "Monster drop (Lv. 5+ monsters)",
