@@ -136,6 +136,7 @@ window.LOOTANIA_I18N.en = {
     "HP": "HP"
   },
   "patterns": [
+    ["^\\(每等級 (.+)\\)$", "($1 per level)"],
     ["^\\[等級上限:(.+)\\]$", "[Max Level: $1]"],
     ["^\\[(現在等級|下一等級):(.+?)\\] 需求：(.*)$", "[$T1: $2] Requires: $T3"],
     ["^需求武器: (.+)$", "Required Weapon: $T1"],

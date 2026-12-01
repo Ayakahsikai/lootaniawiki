@@ -105,6 +105,7 @@ td.ic{width:76px}
 .ln .k{color:var(--muted)}
 .ln b{color:var(--white);font-weight:400}
 .ln .unk{color:var(--warn)}
+.eq-lv{width:64px;padding:1px 4px;background:var(--bg,#111);color:inherit;border:1px solid var(--line,#444);border-radius:4px;font:inherit}
 .mods{margin-top:3px}
 .mods div{color:var(--mod);font-size:13px}
 .mods .tx{color:var(--mod-text);font-style:italic}
@@ -591,6 +592,12 @@ function parseQuery(raw) {
   // 資料依版本分資料夾：data/versions.js 列出版本，data/<版本資料夾>/skills.js、runes.js、圖示表
   let VDIR = DATA_DIR;   // 目前版本的資料夾（含結尾 /）
   /* ---------- 裝備顯示：屬性、需求、列表列、提示框（圖示用 iconIndex 對應 equipment-icons.png 的格子） ---------- */
+  // 隨角色等級成長的裝備數值（base 裡寫 perLevel）：列表上可輸入等級，所有同類數值一起更新
+  const EQ_LV_MAX = 100; let EQ_LV = EQ_LV_MAX;
+  document.addEventListener('input', e => { if (!e.target.classList || !e.target.classList.contains('eq-lv')) return;
+    const v = Math.round(+e.target.value); if (!(v >= 1 && v <= EQ_LV_MAX)) return; EQ_LV = v;
+    document.querySelectorAll('.eq-lv').forEach(x => { if (x !== e.target) x.value = v; });
+    document.querySelectorAll('.eq-pl').forEach(b => { const p = +b.dataset.per; b.textContent = `${p >= 0 ? '+' : ''}${+(p * v).toFixed(2)}${b.dataset.u || ''}`; }); });
   const EQ_META = { slots: ['武器', '副手', '帽子', '套服', '上衣', '褲子', '鞋子', '手套', '披風', '耳環', '項鍊', '戒指', '腰帶', '其他'],
     weaponTypes: ['單手劍', '雙手劍', '單手斧', '雙手斧', '單手棍', '雙手棍', '短劍', '拳套', '槍矛', '弓弩', '短杖', '長杖', '指揮棒'].map(id => ({ id })), attackSpeeds: { 3: '更快', 4: '快', 5: '快', 6: '普通', 7: '慢', 8: '慢' },
     requirements: ['level', 'str', 'dex', 'int', 'luk'], requirementLabels: { level: '裝備等級', str: '力量', dex: '敏捷', int: '智力', luk: '幸運' } };
@@ -620,7 +627,7 @@ function parseQuery(raw) {
     const n = v => (typeof v === 'number' && isFinite(v)) ? String(+v.toFixed(2)) : '?';
     const u = m => m.unit === 'percent' ? '%' : '';
     // 與遊戲顯示一致：固定值「+38%」、範圍「+(30~45)%」；負數不加 +
-    const val = m => 'value' in m ? `${m.value >= 0 ? '+' : ''}${n(m.value)}${u(m)}` : `${m.min >= 0 ? '+' : ''}(${n(m.min)}~${n(m.max)})${u(m)}`;
+    const val = m => 'perLevel' in m ? `${m.perLevel >= 0 ? '+' : ''}${n(m.perLevel * EQ_LV)}${u(m)}` : 'value' in m ? `${m.value >= 0 ? '+' : ''}${n(m.value)}${u(m)}` : `${m.min >= 0 ? '+' : ''}(${n(m.min)}~${n(m.max)})${u(m)}`;
     // 文字詞綴可帶數值：{"text":"敏捷每{v}點提供1%法術傷害","min":3,"max":5} → 敏捷每(3~5)點提供1%法術傷害
     const txt = m => String(T(m.text || '')).replace(/\{v\}/g, 'value' in m ? n(m.value) : ('min' in m ? `(${n(m.min)}~${n(m.max)})` : '{v}'));
     const modText = m => !m ? '' : 'text' in m ? txt(m) : `${T(m.stat || '（未填屬性）')}${KO() ? ': ' : '：'}${val(m)}`;
@@ -632,14 +639,14 @@ function parseQuery(raw) {
     function props(it, meta, terms) {
       const out = [`<div class="ln"><span class="k">${it.slot === '武器' ? '武器分類' : '部位'}:</span> <b>${esc(typeOf(it) || '—')}</b>${it.note ? ` <span class="k">(${esc(it.note)})</span>` : ''}</div>`];
       if (it.attackSpeed != null) out.push(`<div class="ln"><span class="k">攻擊速度:</span> <b>${esc((meta.attackSpeeds || {})[it.attackSpeed] || '?')}(${esc(it.attackSpeed)})</b></div>`);
-      for (const m of it.base || []) out.push('text' in m ? `<div class="ln">${hl(txt(m), terms)}</div>` : `<div class="ln"><span class="k">${hl(m.stat, terms)}:</span> <b>${esc(val(m))}</b></div>`);
+      for (const m of it.base || []) out.push('text' in m ? `<div class="ln">${hl(txt(m), terms)}</div>` : 'perLevel' in m ? `<div class="ln"><span class="k">${hl(m.stat, terms)}:</span> <b class="eq-pl" data-per="${esc(m.perLevel)}" data-u="${esc(u(m))}">${esc(val(m))}</b> <span class="k">(每等級 ${m.perLevel >= 0 ? '+' : ''}${esc(n(m.perLevel))}${esc(u(m))})</span></div>` : `<div class="ln"><span class="k">${hl(m.stat, terms)}:</span> <b>${esc(val(m))}</b></div>`);
       return out.join(''); }
     const mods = (it, terms) => (it.affix || it.hidden || []).map(m => `<div class="">${hl(modText(m), terms)}</div>`).join('');   // 純文字詞綴和數值詞綴同樣式
     const iconHTML = it => typeof it.iconIndex === 'number' && it.iconIndex >= 0 ? (SC.sprite(it.iconIndex) || `<span>${esc(typeOf(it))}</span>`) : `<span>${esc(typeOf(it) || '?')}</span>`;
     function row(it, meta, terms) { const md = mods(it, terms);
       return `<tr id="${esc(it.id)}"><td class="ic"><div class="icon">${iconHTML(it)}</div></td><td>
         <a class="it-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此裝備的連結">${esc(it.id)}</a>
-        <div class="ln">${reqLine(it, meta)}</div>${props(it, meta, terms)}
+        <div class="ln">${reqLine(it, meta)}</div>${(it.base || []).some(m => 'perLevel' in m) ? `<div class="ln eq-lvrow"><span class="k">角色等級:</span> <input type="number" class="eq-lv" min="1" max="${EQ_LV_MAX}" value="${EQ_LV}" aria-label="角色等級"></div>` : ''}${props(it, meta, terms)}
         ${md ? `<div class="mods">${md}</div>` : ''}${it.description ? `<div class="it-description"><i>${hl(it.description, terms).replace(/\n/g, '<br>')}</i></div>` : ''}${it.source ? `<div class="it-foot">獲得方式：${hl(it.source, terms)}</div>` : ''}</td></tr>`; }
     function tip(it, meta) { const md = mods(it, []);
       return `<div class="h">${esc(it.name)}<small>${esc(typeOf(it) || '')}</small></div>
