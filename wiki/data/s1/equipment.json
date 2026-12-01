@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "gameVersion": "LOOTANIA S1",
+  "updatedAt": "2026-12-01",
+  "items": [
+    {
+      "id": "eq-0001",
+      "name": "無人機．手裡劍-魔",
+      "slot": "其他",
+      "req": {
+        "level": 50,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "攻擊力",
+          "value": 30,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "命中值",
+          "min": 20,
+          "max": 40,
+          "unit": "flat"
+        },
+        {
+          "stat": "投射物射程",
+          "min": 20,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "text": "投擲技能將無視角度鎖定最近的目標"
+        }
+      ],
+      "icon": "img/equipment/eq-0001.png",
+      "source": "",
+      "description": "它不在乎你瞄向哪裡，只在乎誰離得最近。",
+      "note": "飛鏢",
+      "iconIndex": 0
+    },
+    {
+      "id": "eq-0002",
+      "name": "船長．海賊王的帽子",
+      "slot": "帽子",
+      "req": {
+        "level": 60,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 48,
+          "unit": "flat"
+        },
+        {
+          "stat": "全能力",
+          "value": 10,
+          "unit": "flat"
+        },
+        {
+          "stat": "移動速度",
+          "value": 7,
+          "unit": "percent"
+        },
+        {
+          "stat": "跳躍力",
+          "value": 4,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "基礎暴擊率",
+          "value": -5,
+          "unit": "percent"
+        },
+        {
+          "stat": "暴擊傷害",
+          "value": -50,
+          "unit": "percent"
+        },
+        {
+          "stat": "召喚物基礎暴擊率",
+          "value": 5,
+          "unit": "percent"
+        },
+        {
+          "stat": "召喚物暴擊率",
+          "min": 50,
+          "max": 100,
+          "unit": "percent"
+        },
+        {
+          "stat": "召喚物暴擊傷害",
+          "min": 25,
+          "max": 50,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0002.png",
+      "source": "",
+      "description": "「船員才是你最好的利刃。」金鉤·D·羅傑",
+      "note": "",
+      "iconIndex": 1
+    }
+  ]
+}

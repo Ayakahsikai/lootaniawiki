@@ -4,8 +4,13 @@
  * 找不到同名版本時，天賦模擬會改用 latest。
  */
 window.LOOTANIA_VERSIONS = {
-  "latest": "LOOTANIA Beta v 0.11.5",
+  "latest": "LOOTANIA S1",
   "versions": [
+    {
+      "version": "LOOTANIA S1",
+      "dir": "s1",
+      "note": ""
+    },
     {
       "version": "LOOTANIA Beta v 0.11.5",
       "dir": "v0.11.0",
