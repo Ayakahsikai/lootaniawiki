@@ -1173,6 +1173,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "複製一件已鑑定的裝備，完整重現其品階、基礎詞綴與全部秘藏詞綴。原件不受影響；複本為鏡像品，無法再被任何通貨改變。傳說裝備無法使用。": "Copies an identified piece of equipment, fully reproducing its tier, base affixes, and all Hidden Affixes. The original is unaffected; the copy is a Mirrored item and can no longer be changed by any currency. Cannot be used on Legendary equipment.",
     "記憶航線－達納托斯掉落": "Memory Voyage – Dropped by Thanatos",
     "被輔助的召喚物體型+{0}%、傷害增幅+{1}%、攻擊與施法速度+{2}%，所有技能列合計至多裝備{3}顆。": "Supported Summons: Size +{0}%, Damage Amplification +{1}%, Attack and Cast Speed +{2}%. Up to {3} can be equipped across all skill bars.",
     "記憶航線－噴火龍掉落": "Memory Voyage – Dropped by Red Wyvern",
