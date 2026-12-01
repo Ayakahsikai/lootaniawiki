@@ -107,7 +107,7 @@
         }
       ],
       "icon": "img/equipment/eq-0002.png",
-      "source": "地獄巴洛古掉落",
+      "source": "記憶航線－地獄巴洛古掉落",
       "description": "「船員才是你最好的利刃。」金鉤·D·羅傑",
       "note": "",
       "iconIndex": 1
@@ -3928,7 +3928,7 @@
         }
       ],
       "icon": "img/equipment/eq-0083.png",
-      "source": "噴火龍掉落",
+      "source": "記憶航線－噴火龍掉落",
       "description": "「神木村的工匠摩斯與噴火龍一族交情匪淺，族長每年都會寄來一塊可以做成盾牌的龍鱗，他則回報一箱薰衣草口味的萬能療傷藥。」楓葉秘史〈卷十三〉",
       "note": "",
       "iconIndex": 82
@@ -3987,7 +3987,7 @@
         }
       ],
       "icon": "img/equipment/eq-0084.png",
-      "source": "狼人、白狼人掉落",
+      "source": "記憶航線－狼人、白狼人掉落",
       "description": "按下Alt+F4可以發出狼嚎。",
       "note": "",
       "iconIndex": 83
@@ -4050,7 +4050,7 @@
         }
       ],
       "icon": "img/equipment/eq-0085.png",
-      "source": "達納托斯掉落",
+      "source": "記憶航線－達納托斯掉落",
       "description": "「不建議與魔心防禦一起使用。」頭冠內側的一行小字寫著。",
       "note": "",
       "iconIndex": 84
@@ -4114,6 +4114,137 @@
       "description": "楓之島的記憶最深處留下的錘子。原本的主人是誰，已經沒有人記得了。",
       "note": "",
       "iconIndex": 85
+    },
+    {
+      "id": "eq-0087",
+      "name": "天選．金盃耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 45,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "全元素抗性",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "保留效率",
+          "min": -8,
+          "max": 8,
+          "unit": "percent"
+        },
+        {
+          "stat": "最大生命",
+          "min": -10,
+          "max": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "最大魔力",
+          "min": -10,
+          "max": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "火焰抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "冰冷抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "閃電抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "神聖抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "毒素抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0087.png",
+      "source": "怪物掉落（Lv.40 以上怪物）",
+      "description": "「任何人有三百萬美金，都可以參加慈善撲克王大賽。」",
+      "note": "",
+      "iconIndex": 86
+    },
+    {
+      "id": "eq-0088",
+      "name": "變形蟲．綠蛇刀",
+      "slot": "武器",
+      "weaponType": "雙手斧",
+      "req": {
+        "level": 65,
+        "str": 195,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 6,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 90,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "min": 35,
+          "max": 70,
+          "unit": "percent"
+        },
+        {
+          "stat": "近戰技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "投射物技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "指定技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "text": "此裝備同時視為所有類型的武器"
+        }
+      ],
+      "icon": "img/equipment/eq-0088.png",
+      "source": "怪物掉落（Lv.60 以上怪物）",
+      "description": "「據說奇幻村深處有一種古老而罕見的生物，他們在高山生出翅，在水底長出鰓。」楓葉秘史〈卷五〉",
+      "note": "",
+      "iconIndex": 87
     }
   ]
 }
