@@ -8,9 +8,9 @@
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 77,
+    "cols": 78,
     "rows": 1,
-    "count": 77
+    "count": 78
   },
   "meta": {
     "requirements": [
@@ -1582,6 +1582,23 @@
       "icon": 76,
       "source": "記憶航線－狼人、白狼人掉落",
       "note": "所有技能欄位合計最多裝備1顆"
+    },
+    {
+      "id": "rn-0065",
+      "kind": "rune",
+      "name": "新星環射",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "投射物"
+      ],
+      "effect": "被輔助技能的投射物會盡可能以環形發射，額外投射物數量+{0}，投射物傷害增幅{1}%，技能消耗x{2}。",
+      "values": [
+        4,
+        -25,
+        1.5
+      ],
+      "icon": 77,
+      "source": "記憶航線－噴火龍掉落"
     }
   ]
 }
