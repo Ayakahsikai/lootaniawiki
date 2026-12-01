@@ -561,17 +561,20 @@
       "affix": [
         {
           "stat": "攻擊傷害",
-          "value": 35,
+          "min": 25,
+          "max": 50,
           "unit": "percent"
         },
         {
           "stat": "攻擊速度",
-          "value": 19,
+          "min": 10,
+          "max": 20,
           "unit": "percent"
         },
         {
           "stat": "攻擊暴擊率",
-          "value": 15,
+          "min": 15,
+          "max": 30,
           "unit": "percent"
         }
       ],
