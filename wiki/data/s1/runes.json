@@ -3,14 +3,14 @@
   "gameVersion": "LOOTANIA S1",
   "updatedAt": "2026-12-01",
   "nextId": {
-    "rn": 78
+    "rn": 79
   },
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 73,
+    "cols": 75,
     "rows": 1,
-    "count": 73
+    "count": 75
   },
   "meta": {
     "requirements": [
@@ -1509,6 +1509,43 @@
       "icon": 72,
       "source": "記憶航線－狼人、白狼人掉落",
       "note": "此符文無法用於召喚物技能"
+    },
+    {
+      "id": "rn-0078",
+      "kind": "rune",
+      "name": "賦予",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "全部"
+      ],
+      "effect": "被輔助的主動技能等級+{0}，傷害增幅+{1}%，所有技能列合計至多裝備{2}顆。",
+      "values": [
+        5,
+        10,
+        1
+      ],
+      "note": "所有技能欄位合計最多裝備1顆",
+      "icon": 73,
+      "source": "記憶航線－地獄巴洛古掉落"
+    },
+    {
+      "id": "rn-0001",
+      "kind": "rune",
+      "name": "連帶責任",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "指定"
+      ],
+      "effect": "被輔助的範圍技能指定目標數+{0}，傷害增幅{1}%，單體技能指定目標數+{2}，傷害增幅{3}%，技能消耗x{4}。",
+      "values": [
+        1,
+        -14,
+        2,
+        -35,
+        1.5
+      ],
+      "icon": 74,
+      "source": "記憶航線－地獄巴洛古掉落"
     }
   ]
 }
