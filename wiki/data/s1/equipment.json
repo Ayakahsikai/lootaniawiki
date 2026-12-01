@@ -3675,6 +3675,203 @@
       "description": "伊卡路斯知道這樣下去不是辦法，於是他把三種披風各取下一部分，拜託明明夫人用針線拼湊起來。",
       "note": "",
       "iconIndex": 77
+    },
+    {
+      "id": "eq-0079",
+      "name": "鋼頭鞋．紅色水晶靴",
+      "slot": "鞋子",
+      "req": {
+        "level": 68,
+        "str": 200,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 60,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大生命",
+          "min": 150,
+          "max": 200,
+          "unit": "flat"
+        },
+        {
+          "text": "不會被擊退"
+        },
+        {
+          "text": "免疫冰緩"
+        },
+        {
+          "text": "免疫暈眩"
+        }
+      ],
+      "icon": "img/equipment/eq-0079.png",
+      "source": "",
+      "description": "推不動的東西，最後都會被讓路。",
+      "note": "",
+      "iconIndex": 78
+    },
+    {
+      "id": "eq-0080",
+      "name": "折衷之選．黑十字盾牌",
+      "slot": "副手",
+      "req": {
+        "level": 40,
+        "str": 20,
+        "dex": 20,
+        "int": 20,
+        "luk": 20
+      },
+      "base": [
+        {
+          "stat": "盾牌格擋機率",
+          "value": 25,
+          "unit": "percent"
+        },
+        {
+          "stat": "防禦力",
+          "value": 50,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "格擋率上限",
+          "min": 5,
+          "max": 15,
+          "unit": "percent"
+        },
+        {
+          "stat": "格擋率",
+          "min": 5,
+          "max": 15,
+          "unit": "percent"
+        },
+        {
+          "text": "格擋成功時受到{v}%傷害",
+          "min": 20,
+          "max": 60
+        },
+        {
+          "text": "獲得等同格擋率的承受暴擊傷害減免。"
+        }
+      ],
+      "icon": "img/equipment/eq-0080.png",
+      "source": "",
+      "description": "「所以我裝備這東西後，應該會比較強對吧？」",
+      "note": "",
+      "iconIndex": 79
+    },
+    {
+      "id": "eq-0081",
+      "name": "人道主義．紅十字耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 40,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "力量",
+          "value": 20,
+          "unit": "flat"
+        },
+        {
+          "stat": "智力",
+          "value": 20,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大生命",
+          "min": 5,
+          "max": 20,
+          "unit": "percent"
+        },
+        {
+          "stat": "每秒生命回復",
+          "min": 0.5,
+          "max": 2,
+          "unit": "percent"
+        },
+        {
+          "stat": "擊殺回復生命",
+          "min": 40,
+          "max": 80,
+          "unit": "flat"
+        }
+      ],
+      "icon": "img/equipment/eq-0081.png",
+      "source": "",
+      "description": "救人的手不見得乾淨，但總比空著好。",
+      "note": "",
+      "iconIndex": 80
+    },
+    {
+      "id": "eq-0082",
+      "name": "漢斯的野心．楓葉智慧長杖",
+      "slot": "武器",
+      "weaponType": "長杖",
+      "req": {
+        "level": 64,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 6,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 7.5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 32,
+          "unit": "flat"
+        },
+        {
+          "stat": "魔法攻擊力",
+          "value": 101,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器魔法攻擊力",
+          "min": 32,
+          "max": 96,
+          "unit": "percent"
+        },
+        {
+          "stat": "法術傷害",
+          "min": 32,
+          "max": 96,
+          "unit": "percent"
+        },
+        {
+          "text": "智力不再提供最大魔力"
+        },
+        {
+          "text": "智力每1點提供1%暴擊率"
+        }
+      ],
+      "icon": "img/equipment/eq-0082.png",
+      "source": "",
+      "description": "智慧為漢斯揭示魔法的界線，野心則說服他超越。",
+      "note": "",
+      "iconIndex": 81
     }
   ]
 }
