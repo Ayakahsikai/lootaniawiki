@@ -3,14 +3,14 @@
   "gameVersion": "LOOTANIA S1",
   "updatedAt": "2026-12-01",
   "nextId": {
-    "rn": 79
+    "rn": 80
   },
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 75,
+    "cols": 76,
     "rows": 1,
-    "count": 75
+    "count": 76
   },
   "meta": {
     "requirements": [
@@ -1546,6 +1546,23 @@
       ],
       "icon": 74,
       "source": "記憶航線－地獄巴洛古掉落"
+    },
+    {
+      "id": "rn-0079",
+      "kind": "rune",
+      "name": "交響曲",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "保留"
+      ],
+      "effect": "你每有一個其它已啟用的保留技能，被輔助的保留技能效果+{0}%，所有技能列合計至多裝備{1}顆。",
+      "values": [
+        8,
+        1
+      ],
+      "note": "所有技能欄位合計最多裝備1顆",
+      "icon": 75,
+      "source": "記憶航線－噴火龍掉落"
     }
   ]
 }
