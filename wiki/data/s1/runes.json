@@ -8,9 +8,9 @@
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 76,
+    "cols": 77,
     "rows": 1,
-    "count": 76
+    "count": 77
   },
   "meta": {
     "requirements": [
@@ -1563,6 +1563,25 @@
       "note": "所有技能欄位合計最多裝備1顆",
       "icon": 75,
       "source": "記憶航線－噴火龍掉落"
+    },
+    {
+      "id": "rn-0074",
+      "kind": "rune",
+      "name": "萬獸之王",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "召喚物"
+      ],
+      "effect": "被輔助的召喚物體型+{0}%、傷害增幅+{1}%、攻擊與施法速度+{2}%，所有技能列合計至多裝備{3}顆。",
+      "values": [
+        30,
+        20,
+        20,
+        1
+      ],
+      "icon": 76,
+      "source": "記憶航線－狼人、白狼人掉落",
+      "note": "所有技能欄位合計最多裝備1顆"
     }
   ]
 }

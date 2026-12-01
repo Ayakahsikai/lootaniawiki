@@ -1173,6 +1173,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "被輔助的召喚物體型+{0}%、傷害增幅+{1}%、攻擊與施法速度+{2}%，所有技能列合計至多裝備{3}顆。": "Supported Summons: Size +{0}%, Damage Amplification +{1}%, Attack and Cast Speed +{2}%. Up to {3} can be equipped across all skill bars.",
     "記憶航線－噴火龍掉落": "Memory Voyage – Dropped by Red Wyvern",
     "交響曲": "Symphony",
     "你每有一個其它已啟用的保留技能，被輔助的保留技能效果+{0}%，所有技能列合計至多裝備{1}顆。": "For each other active Reserve skill you have, the supported Reserve skill's effect +{0}%. Up to {1} can be equipped across all skill bars.",
