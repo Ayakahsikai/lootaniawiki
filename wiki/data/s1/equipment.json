@@ -3452,6 +3452,229 @@
       "description": "金線穿紅布，百邪不近身。",
       "note": "",
       "iconIndex": 72
+    },
+    {
+      "id": "eq-0074",
+      "name": "亞凱斯特的包容．黃金耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 70,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "全能力",
+          "value": 10,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "範圍技能等級",
+          "min": 1,
+          "max": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "範圍技能目標數量",
+          "min": 1,
+          "max": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "技能範圍效果",
+          "min": 10,
+          "max": 20,
+          "unit": "percent"
+        },
+        {
+          "stat": "承受傷害增幅",
+          "min": 10,
+          "max": 20,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0074.png",
+      "source": "",
+      "description": "六百多年後，亞凱斯特終令萬物相容。烈焰與霜雪並存，雷霆與劇毒共生。",
+      "note": "",
+      "iconIndex": 73
+    },
+    {
+      "id": "eq-0075",
+      "name": "戰舞．紅流星鞋",
+      "slot": "鞋子",
+      "req": {
+        "level": 40,
+        "str": 40,
+        "dex": 80,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 20,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "力量",
+          "min": 10,
+          "max": 20,
+          "unit": "flat"
+        },
+        {
+          "stat": "每顆鬥氣賦予移動速度",
+          "min": 4,
+          "max": 6,
+          "unit": "percent"
+        },
+        {
+          "stat": "每顆鬥氣賦予攻擊與施法速度",
+          "min": 2,
+          "max": 4,
+          "unit": "percent"
+        },
+        {
+          "stat": "每顆鬥氣賦予每秒生命回復",
+          "min": 0.4,
+          "max": 0.6,
+          "unit": "percent"
+        },
+        {
+          "text": "鬥氣集中狀態下擊殺有{v}%機率獲得一個鬥氣",
+          "min": 20,
+          "max": 80
+        }
+      ],
+      "icon": "img/equipment/eq-0075.png",
+      "source": "",
+      "description": "勇士之村的戰舞沒有固定舞步——鼓聲停下時還站著的，就是跳對的人。",
+      "note": "",
+      "iconIndex": 74
+    },
+    {
+      "id": "eq-0076",
+      "name": "霸者之淚．金祖母綠耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 50,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [],
+      "affix": [
+        {
+          "stat": "全能力",
+          "min": 60,
+          "max": 100,
+          "unit": "flat"
+        },
+        {
+          "text": "此裝備的能力值不會提供血量、魔力、命中、迴避率加成。"
+        }
+      ],
+      "icon": "img/equipment/eq-0076.png",
+      "source": "",
+      "description": "他向眾神祈求無所不能，眾神表面答應，背地卻暗施詭計。",
+      "note": "",
+      "iconIndex": 75
+    },
+    {
+      "id": "eq-0077",
+      "name": "好戰者．綠白銀鎧甲",
+      "slot": "套服",
+      "req": {
+        "level": 68,
+        "str": 240,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 100,
+          "unit": "flat"
+        },
+        {
+          "stat": "力量",
+          "value": 10,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大生命",
+          "min": 500,
+          "max": 800,
+          "unit": "flat"
+        },
+        {
+          "stat": "每秒生命回復",
+          "min": 0.5,
+          "max": 2,
+          "unit": "percent"
+        },
+        {
+          "text": "若3秒內沒有受到傷害則每秒額外回復{v}%",
+          "min": 1.5,
+          "max": 3
+        }
+      ],
+      "icon": "img/equipment/eq-0077.png",
+      "source": "",
+      "description": "路塔尼亞預計在第四賽季同步推出楓之峽谷模式，同時我們計畫將史匹奈爾小姐定位為中路刺客角色。",
+      "note": "",
+      "iconIndex": 76
+    },
+    {
+      "id": "eq-0078",
+      "name": "三合一．伊卡路斯的披風",
+      "slot": "披風",
+      "req": {
+        "level": 42,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [],
+      "affix": [
+        {
+          "stat": "迴避率",
+          "value": 15,
+          "unit": "percent"
+        },
+        {
+          "stat": "跳躍力",
+          "value": 20,
+          "unit": "percent"
+        },
+        {
+          "stat": "移動速度",
+          "value": 40,
+          "unit": "percent"
+        },
+        {
+          "text": "移動速度上限為200%"
+        },
+        {
+          "text": "跳躍力上限為150%"
+        }
+      ],
+      "icon": "img/equipment/eq-0078.png",
+      "source": "",
+      "description": "伊卡路斯知道這樣下去不是辦法，於是他把三種披風各取下一部分，拜託明明夫人用針線拼湊起來。",
+      "note": "",
+      "iconIndex": 77
     }
   ]
 }
