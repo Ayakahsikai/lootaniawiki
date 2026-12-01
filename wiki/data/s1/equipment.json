@@ -4044,6 +4044,66 @@
       "description": "「不建議與魔心防禦一起使用。」頭冠內側的一行小字寫著。",
       "note": "",
       "iconIndex": 84
+    },
+    {
+      "id": "eq-0086",
+      "name": "記憶．妖精之錘",
+      "slot": "武器",
+      "weaponType": "雙手棍",
+      "req": {
+        "level": 1,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 5,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 166,
+          "unit": "flat"
+        },
+        {
+          "stat": "魔法攻擊力",
+          "value": 166,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "text": "武器附加神聖屬性"
+        },
+        {
+          "text": "武器攻擊力隨等級提升：每等級+2"
+        },
+        {
+          "text": "武器魔法攻擊力隨等級提升：每等級+2"
+        },
+        {
+          "stat": "攻擊速度",
+          "value": 20,
+          "unit": "percent"
+        },
+        {
+          "stat": "施法速度",
+          "value": 20,
+          "unit": "percent"
+        },
+        {
+          "text": "免疫致盲與暈眩"
+        }
+      ],
+      "icon": "img/equipment/eq-0086.png",
+      "source": "怪物掉落（Lv.1 以上怪物）",
+      "description": "楓之島的記憶最深處留下的錘子。原本的主人是誰，已經沒有人記得了。",
+      "note": "",
+      "iconIndex": 85
     }
   ]
 }
