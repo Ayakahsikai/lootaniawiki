@@ -1090,13 +1090,13 @@ function parseQuery(raw) {
   const firstLv = s => { if (s.req && !s.levels) return s.req.level || 0; const r = SC.levelsOf(s)[0]; return r && r.req && r.req.level != null ? r.req.level : 9999; };
   const okWeapon = (s, w) => !w || (src && src.card ? s.weaponType === w : !(s.weapons || []).length || s.weapons.some(x => x === w || ((meta.weaponGroups || {})[x] || []).includes(w)));
 
-  // 價格：取獲得方式裡的數字（例如「商店購買(160000)」）；沒有價格的排在最後；同價依需求等級、編號
+  // 價格：取獲得方式裡的數字（例如「商店購買(160000)」）；沒有價格的排在最後（同一個獲得方式排在一起，例如同一個 BOSS 的掉落）；同價依需求等級、編號
   const byId = (a, b) => a.id.localeCompare(b.id);
   const byName = (a, b) => (KO() ? String(T(a.name)).localeCompare(T(b.name), I18N.lang) : a.name.localeCompare(b.name, 'zh-Hant')) || byId(a, b);
   const byLevel = dir => (a, b) => dir * (firstLv(a) - firstLv(b)) || byName(a, b);
   const defaultSort = () => page.src === 'equipment' && curCat === '組合套裝' ? 'name' : page.defSort;
   const pr = s => { const m = String(s.source || '').replace(/[,，]/g, '').match(/\d+/g); return m ? Math.max(...m.map(Number)) : null; };
-  const byPrice = dir => (a, b) => { const x = pr(a), y = pr(b); if (x === y) return firstLv(a) - firstLv(b) || byId(a, b); if (x == null) return 1; if (y == null) return -1; return (x - y) * dir; };
+  const byPrice = dir => (a, b) => { const x = pr(a), y = pr(b); if (x === y) return (x == null ? String(a.source || '').localeCompare(String(b.source || ''), 'zh-Hant') : 0) || firstLv(a) - firstLv(b) || byId(a, b); if (x == null) return 1; if (y == null) return -1; return (x - y) * dir; };
   function openPage(p, params) {
     page = p; src = SRC[p.src]; meta = src.meta; isSearch = false; $('crumb').hidden = false;
     $('crumb').innerHTML = `<a href="#/">首頁</a><span>›</span>${esc(p.menu)}<span>›</span>${esc(p.label)}`;
