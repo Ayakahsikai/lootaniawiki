@@ -1173,6 +1173,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "四轉": "4th Job",
     "各職業導師及符文商人販售（960000 楓幣）": "Sold by each class instructor and the Rune Merchant (960,000 Mesos)",
     "三轉": "3rd Job",
     "攻擊（非保留）": "Attack (non-Reserve)",
