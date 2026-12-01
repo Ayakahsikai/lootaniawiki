@@ -3872,6 +3872,178 @@
       "description": "智慧為漢斯揭示魔法的界線，野心則說服他超越。",
       "note": "",
       "iconIndex": 81
+    },
+    {
+      "id": "eq-0083",
+      "name": "火龍堅壁．古老朱礦盾",
+      "slot": "副手",
+      "req": {
+        "level": 60,
+        "str": 190,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "盾牌格擋機率",
+          "value": 25,
+          "unit": "percent"
+        },
+        {
+          "stat": "防禦力",
+          "value": 52,
+          "unit": "flat"
+        },
+        {
+          "stat": "全元素抗性",
+          "value": 2,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大火焰抗性",
+          "value": 3,
+          "unit": "percent"
+        },
+        {
+          "stat": "火焰抗性",
+          "value": 33,
+          "unit": "percent"
+        },
+        {
+          "stat": "火焰傷害",
+          "value": 33,
+          "unit": "percent"
+        },
+        {
+          "stat": "每秒生命回復",
+          "value": 1.5,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0083.png",
+      "source": "怪物掉落（Lv.55 以上怪物）",
+      "description": "「神木村的工匠摩斯與噴火龍一族交情匪淺，族長每年都會寄來一塊可以做成盾牌的龍鱗，他則回報一箱薰衣草口味的萬能療傷藥。」楓葉秘史〈卷十三〉",
+      "note": "",
+      "iconIndex": 82
+    },
+    {
+      "id": "eq-0084",
+      "name": "極地狼嚎．白弓羽",
+      "slot": "帽子",
+      "req": {
+        "level": 60,
+        "str": 0,
+        "dex": 120,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 40,
+          "unit": "flat"
+        },
+        {
+          "stat": "敏捷",
+          "value": 8,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "增益技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "保留效率",
+          "value": 19,
+          "unit": "percent"
+        },
+        {
+          "stat": "迴避率",
+          "value": 7,
+          "unit": "percent"
+        },
+        {
+          "stat": "冰冷抗性",
+          "value": 30,
+          "unit": "percent"
+        },
+        {
+          "stat": "避免冰緩機率",
+          "value": 100,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0084.png",
+      "source": "怪物掉落（Lv.55 以上怪物）",
+      "description": "按下Alt+F4可以發出狼嚎。",
+      "note": "",
+      "iconIndex": 83
+    },
+    {
+      "id": "eq-0085",
+      "name": "浪湧．藍神聖之冠",
+      "slot": "帽子",
+      "req": {
+        "level": 70,
+        "str": 0,
+        "dex": 0,
+        "int": 218,
+        "luk": 73
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 35,
+          "unit": "flat"
+        },
+        {
+          "stat": "智力",
+          "value": 8,
+          "unit": "flat"
+        },
+        {
+          "stat": "全元素抗性",
+          "value": 6,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大魔力",
+          "value": 13,
+          "unit": "percent"
+        },
+        {
+          "text": "使用魔力藥劑時恢復等量生命值"
+        },
+        {
+          "text": "2秒內主動使用技能累積消耗100點魔力獲得一層浪湧，最多10層"
+        },
+        {
+          "text": "2秒內未獲得新的浪湧時失去所有層數"
+        },
+        {
+          "stat": "每層浪湧技能消耗",
+          "value": 49,
+          "unit": "percent"
+        },
+        {
+          "stat": "每層浪湧法術傷害",
+          "value": 50,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0085.png",
+      "source": "怪物掉落（Lv.65 以上怪物）",
+      "description": "「不建議與魔心防禦一起使用。」頭冠內側的一行小字寫著。",
+      "note": "",
+      "iconIndex": 84
     }
   ]
 }
