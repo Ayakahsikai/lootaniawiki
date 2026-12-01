@@ -829,6 +829,7 @@ function parseQuery(raw) {
   function catsFor(p) { if (!p) return [];
     if (p.src === 'currency') return [...new Set(p.items.map(x => x.type).filter(Boolean))].map(t => ({ id: t, label: t }));
     if (p.src === 'equipment') return equipmentCats(p.items, ((SRC.equipment || {}).meta || {}).slots || EQ_META.slots).map(c => ({ id: c.id, label: c.label }));
+    if (p.src === 'runes') return runeCats(p.items).map(c => ({ id: c.id, label: c.label }));
     return (CATS[p.id] || []).map(c => ({ id: c.id, label: c.label })); }
   function mdLite(src) {
     const siteHash = url => { if (/^#\//.test(url)) return url; const m = /^https?:\/\/[^\/]+\/lootaniawiki\/?(?:index\.html)?(#\/.*)$/.exec(url); return m ? m[1] : null; };
@@ -1064,9 +1065,12 @@ function parseQuery(raw) {
       { id: 'sup',   label: '輔助技能', test: s => !!String(s.effect || '').trim() && !CATS.active.slice(0, 3).some(c => c.test(s)) },
     ],
   };
+  // 符文分類（一轉、二轉…）：依資料的 group 欄位，照第一次出現的順序；沒填 group 的版本不顯示分類
+  const runeCats = items => [...new Set(items.map(x => x.group).filter(Boolean))].map(g => ({ id: g, label: g, test: x => x.group === g }));
   const catsOf = () => { if (!page) return [];
     if (page.src === 'currency') return [...new Set(page.items.map(x => x.type).filter(Boolean))].map(t => ({ id: t, label: t, test: x => x.type === t }));
     if (page.src === 'equipment') return equipmentCats(page.items, meta.slots || []);
+    if (page.src === 'runes') return runeCats(page.items);
     return CATS[page.id] || []; };
   function renderCats() { const C = catsOf(); $('cats').hidden = !C.length; if (!C.length) { curCat = ''; $('cats').innerHTML = ''; renderSub(); return; }
     $('cats').innerHTML = [{ id: '', label: '全部', n: page.items.length }, ...C.map(c => ({ ...c, n: c.n ?? page.items.filter(c.test).length }))]

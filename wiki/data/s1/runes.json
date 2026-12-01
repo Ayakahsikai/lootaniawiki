@@ -254,6 +254,7 @@
       "id": "rn-0002",
       "kind": "rune",
       "name": "貫穿",
+      "group": "一轉",
       "compatTags": [
         "投射物"
       ],
@@ -270,6 +271,7 @@
       "id": "rn-0003",
       "kind": "rune",
       "name": "沉重打擊",
+      "group": "一轉",
       "compatTags": [
         "近戰"
       ],
@@ -286,6 +288,7 @@
       "id": "rn-0004",
       "kind": "rune",
       "name": "多重投射",
+      "group": "一轉",
       "compatTags": [
         "投射物"
       ],
@@ -301,6 +304,7 @@
       "id": "rn-0005",
       "kind": "rune",
       "name": "濺射",
+      "group": "一轉",
       "compatTags": [
         "近戰單體"
       ],
@@ -317,6 +321,7 @@
       "id": "rn-0006",
       "kind": "rune",
       "name": "橫掃",
+      "group": "一轉",
       "compatTags": [
         "近戰"
       ],
@@ -333,6 +338,7 @@
       "id": "rn-0007",
       "kind": "rune",
       "name": "輕量化",
+      "group": "一轉",
       "compatTags": [
         "近戰（非引導）",
         "投擲（非引導）"
@@ -353,6 +359,7 @@
       "id": "rn-0008",
       "kind": "rune",
       "name": "快速攻擊",
+      "group": "一轉",
       "compatTags": [
         "攻擊"
       ],
@@ -368,6 +375,7 @@
       "id": "rn-0009",
       "kind": "rune",
       "name": "快速施法",
+      "group": "一轉",
       "compatTags": [
         "法術"
       ],
@@ -383,6 +391,7 @@
       "id": "rn-0010",
       "kind": "rune",
       "name": "凝神",
+      "group": "一轉",
       "compatTags": [
         "攻擊"
       ],
@@ -400,6 +409,7 @@
       "id": "rn-0011",
       "kind": "rune",
       "name": "領地意識",
+      "group": "一轉",
       "compatTags": [
         "召喚物"
       ],
@@ -415,6 +425,7 @@
       "id": "rn-0012",
       "kind": "rune",
       "name": "增加暴擊率",
+      "group": "一轉",
       "compatTags": [
         "攻擊",
         "法術"
@@ -433,6 +444,7 @@
       "id": "rn-0013",
       "kind": "rune",
       "name": "節能符印",
+      "group": "一轉",
       "compatTags": [
         "法術"
       ],
@@ -447,6 +459,7 @@
       "id": "rn-0075",
       "kind": "rune",
       "name": "活力步伐",
+      "group": "一轉",
       "compatTags": [
         "位移"
       ],
@@ -460,6 +473,7 @@
       "id": "rn-0014",
       "kind": "rune",
       "name": "重磅子彈",
+      "group": "二轉",
       "compatTags": [
         "投射物"
       ],
@@ -476,6 +490,7 @@
       "id": "rn-0015",
       "kind": "rune",
       "name": "助跑",
+      "group": "二轉",
       "compatTags": [
         "近戰"
       ],
@@ -494,6 +509,7 @@
       "id": "rn-0016",
       "kind": "rune",
       "name": "肉搏",
+      "group": "二轉",
       "compatTags": [
         "近戰（非引導）"
       ],
@@ -510,6 +526,7 @@
       "id": "rn-0017",
       "kind": "rune",
       "name": "先發制人",
+      "group": "二轉",
       "compatTags": [
         "近戰單體"
       ],
@@ -525,6 +542,7 @@
       "id": "rn-0018",
       "kind": "rune",
       "name": "處刑",
+      "group": "二轉",
       "compatTags": [
         "攻擊",
         "法術"
@@ -542,6 +560,7 @@
       "id": "rn-0019",
       "kind": "rune",
       "name": "精準破壞",
+      "group": "二轉",
       "compatTags": [
         "法術"
       ],
@@ -558,6 +577,7 @@
       "id": "rn-0020",
       "kind": "rune",
       "name": "魔力集中",
+      "group": "二轉",
       "compatTags": [
         "法術（非保留）"
       ],
@@ -578,6 +598,7 @@
       "id": "rn-0021",
       "kind": "rune",
       "name": "純粹元素",
+      "group": "二轉",
       "compatTags": [
         "攻擊",
         "法術"
@@ -595,6 +616,7 @@
       "id": "rn-0022",
       "kind": "rune",
       "name": "精準狩獵",
+      "group": "二轉",
       "compatTags": [
         "召喚物"
       ],
@@ -610,6 +632,7 @@
       "id": "rn-0023",
       "kind": "rune",
       "name": "增加暴擊傷害",
+      "group": "二轉",
       "compatTags": [
         "攻擊",
         "法術"
@@ -626,6 +649,7 @@
       "id": "rn-0024",
       "kind": "rune",
       "name": "範圍擴大",
+      "group": "二轉",
       "compatTags": [
         "範圍"
       ],
@@ -641,6 +665,7 @@
       "id": "rn-0037",
       "kind": "rune",
       "name": "連鎖反應",
+      "group": "二轉",
       "compatTags": [
         "指定單體"
       ],
@@ -657,6 +682,7 @@
       "id": "rn-0025",
       "kind": "rune",
       "name": "一網打盡",
+      "group": "二轉",
       "compatTags": [
         "近戰範圍"
       ],
@@ -672,6 +698,7 @@
       "id": "rn-0027",
       "kind": "rune",
       "name": "鷹眼",
+      "group": "二轉",
       "compatTags": [
         "投射物"
       ],
@@ -688,6 +715,7 @@
       "id": "rn-0028",
       "kind": "rune",
       "name": "連鎖彈跳",
+      "group": "二轉",
       "compatTags": [
         "投射物"
       ],
@@ -703,6 +731,7 @@
       "id": "rn-0029",
       "kind": "rune",
       "name": "集束炸彈",
+      "group": "二轉",
       "compatTags": [
         "投射物"
       ],
@@ -721,6 +750,7 @@
       "id": "rn-0030",
       "kind": "rune",
       "name": "生命獻祭",
+      "group": "二轉",
       "compatTags": [
         "攻擊血魔法",
         "法術血魔法"
@@ -737,6 +767,7 @@
       "id": "rn-0031",
       "kind": "rune",
       "name": "吸血術",
+      "group": "二轉",
       "compatTags": [
         "攻擊"
       ],
@@ -753,6 +784,7 @@
       "id": "rn-0032",
       "kind": "rune",
       "name": "魔力吸收",
+      "group": "二轉",
       "compatTags": [
         "法術"
       ],

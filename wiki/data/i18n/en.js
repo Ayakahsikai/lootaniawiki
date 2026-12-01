@@ -1173,6 +1173,8 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "一轉": "1st Job",
+    "二轉": "2nd Job",
     "被輔助的投射物技能傷害增幅+{0}%，投射物距離增幅{1}%，技能消耗x{2}。": "Supported Projectile skills: Damage Amplification +{0}%, Projectile Range Amplification {1}%, Cost x{2}.",
     "各職業導師及符文商人販售": "Sold by each class instructor and the Rune Merchant",
     "施放被輔助的技能期間不會被擊退，受傷閃爍的期間，被輔助的近戰技能傷害增幅+{0}%，技能消耗x{1}。": "Cannot be knocked back while using the supported skill. While flashing after taking damage, supported Melee skills gain Damage Amplification +{0}%, Cost x{1}.",
