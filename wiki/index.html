@@ -592,7 +592,7 @@ function parseQuery(raw) {
   let VDIR = DATA_DIR;   // 目前版本的資料夾（含結尾 /）
   /* ---------- 裝備顯示：屬性、需求、列表列、提示框（圖示用 iconIndex 對應 equipment-icons.png 的格子） ---------- */
   const EQ_META = { slots: ['武器', '副手', '帽子', '套服', '上衣', '褲子', '鞋子', '手套', '披風', '耳環', '項鍊', '戒指', '腰帶', '其他'],
-    weaponTypes: ['單手劍', '雙手劍', '單手斧', '雙手斧', '單手棍', '雙手棍', '短劍', '拳套', '槍矛', '弓弩', '短杖', '長杖'].map(id => ({ id })), attackSpeeds: { 3: '更快', 4: '快', 5: '快', 6: '普通', 7: '慢', 8: '慢' },
+    weaponTypes: ['單手劍', '雙手劍', '單手斧', '雙手斧', '單手棍', '雙手棍', '短劍', '拳套', '槍矛', '弓弩', '短杖', '長杖', '指揮棒'].map(id => ({ id })), attackSpeeds: { 3: '更快', 4: '快', 5: '快', 6: '普通', 7: '慢', 8: '慢' },
     requirements: ['level', 'str', 'dex', 'int', 'luk'], requirementLabels: { level: '裝備等級', str: '力量', dex: '敏捷', int: '智力', luk: '幸運' } };
   // 組合套裝是額外分類，裝備仍保留原本的上衣、褲子等部位。
   const equipmentSets = items => {
