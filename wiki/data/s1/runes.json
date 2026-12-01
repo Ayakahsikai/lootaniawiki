@@ -3,14 +3,14 @@
   "gameVersion": "LOOTANIA S1",
   "updatedAt": "2026-12-01",
   "nextId": {
-    "rn": 77
+    "rn": 78
   },
   "iconSheet": {
     "file": "rune-icons.png",
     "cell": 64,
-    "cols": 70,
+    "cols": 72,
     "rows": 1,
-    "count": 70
+    "count": 72
   },
   "meta": {
     "requirements": [
@@ -1456,6 +1456,40 @@
       ],
       "icon": 69,
       "source": "各職業導師及符文商人販售（960000 楓幣）"
+    },
+    {
+      "id": "rn-0077",
+      "kind": "rune",
+      "name": "簡化裝置",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "保留"
+      ],
+      "effect": "被輔助的技能保留x{0}，所有技能列合計至多裝備{1}顆。",
+      "values": [
+        0.7,
+        1
+      ],
+      "note": "所有技能欄位合計最多裝備1顆",
+      "icon": 70,
+      "source": "達納托斯掉落"
+    },
+    {
+      "id": "rn-0058",
+      "kind": "rune",
+      "name": "犧牲血咒",
+      "group": "BOSS掉落",
+      "compatTags": [
+        "法術（非保留）"
+      ],
+      "effect": "被輔助的法術技能視為【血魔法】技能，不消耗魔力，傷害增幅+{0}%，每次施放需要承受{1}%最大生命值的物理傷害，生命值不足以支付時無法施放。",
+      "values": [
+        25,
+        5
+      ],
+      "icon": 71,
+      "source": "達納托斯掉落",
+      "note": "此符文無法用於召喚物技能"
     }
   ]
 }
