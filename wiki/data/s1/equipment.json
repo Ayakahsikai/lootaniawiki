@@ -4188,6 +4188,63 @@
       "description": "「任何人有三百萬美金，都可以參加慈善撲克王大賽。」",
       "note": "",
       "iconIndex": 86
+    },
+    {
+      "id": "eq-0088",
+      "name": "變形蟲．綠蛇刀",
+      "slot": "武器",
+      "weaponType": "雙手斧",
+      "req": {
+        "level": 65,
+        "str": 195,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 6,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 90,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "min": 35,
+          "max": 70,
+          "unit": "percent"
+        },
+        {
+          "stat": "近戰技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "投射物技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "stat": "指定技能等級",
+          "value": 2,
+          "unit": "flat"
+        },
+        {
+          "text": "此裝備同時視為所有類型的武器"
+        }
+      ],
+      "icon": "img/equipment/eq-0088.png",
+      "source": "怪物掉落（Lv.60 以上怪物）",
+      "description": "「據說奇幻村深處有一種古老而罕見的生物，他們在高山生出翅，在水底長出鰓。」楓葉秘史〈卷五〉",
+      "note": "",
+      "iconIndex": 87
     }
   ]
 }
