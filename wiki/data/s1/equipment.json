@@ -3928,7 +3928,7 @@
         }
       ],
       "icon": "img/equipment/eq-0083.png",
-      "source": "怪物掉落（Lv.55 以上怪物）",
+      "source": "噴火龍掉落",
       "description": "「神木村的工匠摩斯與噴火龍一族交情匪淺，族長每年都會寄來一塊可以做成盾牌的龍鱗，他則回報一箱薰衣草口味的萬能療傷藥。」楓葉秘史〈卷十三〉",
       "note": "",
       "iconIndex": 82
@@ -3987,7 +3987,7 @@
         }
       ],
       "icon": "img/equipment/eq-0084.png",
-      "source": "怪物掉落（Lv.55 以上怪物）",
+      "source": "狼人、白狼人掉落",
       "description": "按下Alt+F4可以發出狼嚎。",
       "note": "",
       "iconIndex": 83
@@ -4050,7 +4050,7 @@
         }
       ],
       "icon": "img/equipment/eq-0085.png",
-      "source": "怪物掉落（Lv.65 以上怪物）",
+      "source": "達納托斯掉落",
       "description": "「不建議與魔心防禦一起使用。」頭冠內側的一行小字寫著。",
       "note": "",
       "iconIndex": 84
