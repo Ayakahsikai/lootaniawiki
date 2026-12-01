@@ -4114,6 +4114,80 @@
       "description": "楓之島的記憶最深處留下的錘子。原本的主人是誰，已經沒有人記得了。",
       "note": "",
       "iconIndex": 85
+    },
+    {
+      "id": "eq-0087",
+      "name": "天選．金盃耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 45,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "全元素抗性",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "保留效率",
+          "min": -8,
+          "max": 8,
+          "unit": "percent"
+        },
+        {
+          "stat": "最大生命",
+          "min": -10,
+          "max": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "最大魔力",
+          "min": -10,
+          "max": 10,
+          "unit": "percent"
+        },
+        {
+          "stat": "火焰抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "冰冷抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "閃電抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "神聖抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        },
+        {
+          "stat": "毒素抗性",
+          "min": -40,
+          "max": 40,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0087.png",
+      "source": "怪物掉落（Lv.40 以上怪物）",
+      "description": "「任何人有三百萬美金，都可以參加慈善撲克王大賽。」",
+      "note": "",
+      "iconIndex": 86
     }
   ]
 }
