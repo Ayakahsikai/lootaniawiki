@@ -1172,6 +1172,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "楓之島怪物掉落": "Monster drop on Maple Island",
     "記憶．妖精之錘": "Memory · Fairy Hammer",
     "楓之島的記憶最深處留下的錘子。原本的主人是誰，已經沒有人記得了。": "A hammer left in the deepest memories of Maple Island. No one remembers who its original owner was anymore.",
     "武器附加神聖屬性": "Weapon gains the Holy element",
