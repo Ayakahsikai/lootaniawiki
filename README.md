@@ -49,6 +49,11 @@ window.LOOTANIA_VERSIONS = {
 - 圖示：每件裝備的 `iconIndex` 對應 `equipment-icons.png` 的格子（0 起算、由左到右、由上到下，格子為正方形）。沒寫 `iconSheet` 時，網頁會依圖片尺寸自動推算欄數。
 - 沒有放裝備資料的版本，選單會顯示「尚無資料」。
 
+## 資料錯誤回報
+- 每筆資料旁與頁尾會出現「回報」按鈕，玩家填寫後寫進 Google 試算表（「回報」工作表）。修正後直接刪除該列即可。
+- 設定：依 `tools/report-apps-script.gs` 開頭的步驟，在試算表建立 Apps Script 網頁應用程式，把產生的網址填進 `wiki/data/report.js` 的 `endpoint`。
+- `endpoint` 留空時網站不顯示回報按鈕。
+
 ## 頁尾感謝名單
 - 編輯 `data/credits.js`（不分版本）：groups 裡每組有 label 和 names，名字可寫字串或 `{ name, url }`。檔案不存在時頁尾只顯示網站名稱與資料版本。
 
