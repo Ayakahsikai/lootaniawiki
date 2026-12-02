@@ -86,6 +86,7 @@ window.LOOTANIA_I18N.en = {
     "目前沒有過去的公告或活動。": "No past notices or events.",
     "‹ 回首頁": "‹ Back to Home",
     "首頁": "Home",
+    "S1 記憶航線": "S1 Memory Voyage",
     "Beta 測試": "Beta Test",
     "測試": "Test",
     "傷害技能": "Damage Skills",
