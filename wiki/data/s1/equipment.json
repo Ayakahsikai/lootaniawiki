@@ -4288,6 +4288,55 @@
       "description": "「五個互斥的問題，有一致的答案。」-弓箭手村的英雄赫麗娜",
       "note": "",
       "iconIndex": 88
+    },
+    {
+      "id": "eq-0090",
+      "name": "神聖彗星反射．白十字鎖甲",
+      "slot": "套服",
+      "req": {
+        "level": 58,
+        "str": 205,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 145,
+          "unit": "flat"
+        },
+        {
+          "stat": "力量",
+          "value": 10,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "最大神聖抗性固定為",
+          "min": 30,
+          "max": 70,
+          "unit": "percent"
+        },
+        {
+          "stat": "【荊棘】保留效率",
+          "min": 15,
+          "max": 25,
+          "unit": "percent"
+        },
+        {
+          "stat": "每1%超過上限的神聖抗性賦予物理傷害減免",
+          "min": 0.2,
+          "max": 0.5,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0090.png",
+      "source": "怪物掉落（Lv.53 以上怪物）",
+      "description": "「降臨吧神聖彗星，將愚者的攻擊，化作審判他的光。」你對著一隻綠帶肥肥聲嘶力竭的大叫。",
+      "note": "",
+      "iconIndex": 89
     }
   ]
 }
