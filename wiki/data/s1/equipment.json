@@ -4076,12 +4076,12 @@
         },
         {
           "stat": "攻擊力",
-          "perLevel": 2,
+          "value": 20,
           "unit": "flat"
         },
         {
           "stat": "魔法攻擊力",
-          "perLevel": 2,
+          "value": 20,
           "unit": "flat"
         }
       ],
