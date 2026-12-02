@@ -4,5 +4,5 @@
  * 回報內容會寫進 Google 試算表，修正後直接刪除該列即可。
  */
 window.LOOTANIA_REPORT = {
-  "endpoint": ""
+  "endpoint": "https://script.google.com/macros/s/AKfycbxpyXSP1iuFndZ2KgrhrYGc9OdObt6Uci3JgGmIY3b2dIimnyt--6znBq__aOGRWP7Nzg/exec"
 };
