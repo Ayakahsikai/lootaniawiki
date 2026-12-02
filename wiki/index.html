@@ -1441,12 +1441,21 @@ function parseQuery(raw) {
       if (Date.now() - last < 30000) { msg(T('送出太頻繁，請稍後再試'), true); return; }
       $('rpSend').disabled = true; msg(T('送出中…'));
       const body = { version: (curV && curV.version) || '', id: cur.id, name: cur.name, type: $('rpType').value, text, contact: $('rpContact').value.trim(), lang: I18N.lang, page: location.href.slice(0, 300), images: imgs.slice(0, MAX_IMGS) };
-      try {
-        // Apps Script 不回傳 CORS 標頭：用 no-cors 送出（讀不到回應，連線成功就視為送出）
-        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-        try { localStorage.setItem('rpLast', String(Date.now())); } catch (err) {}
-        msg(T('已送出，感謝回報！')); setTimeout(() => dlg.open && dlg.close(), 1500);
-      } catch (err) { msg(T('送出失敗，請檢查網路後再試'), true); $('rpSend').disabled = false; }
+      const opt = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) };
+      const done = (warn) => { try { localStorage.setItem('rpLast', String(Date.now())); } catch (err) {}
+        msg(warn || T('已送出，感謝回報！'), !!warn); if (!warn) setTimeout(() => dlg.open && dlg.close(), 1500); };
+      let r = null;
+      // 先讀回應（Apps Script 的 JSON 回應允許跨網域讀取），才能顯示伺服器端的錯誤；讀不到時改用 no-cors 送出
+      try { const res = await fetch(url, opt); r = await res.json(); }
+      catch (err) {
+        try { await fetch(url, { ...opt, mode: 'no-cors' }); done(); }
+        catch (err2) { msg(T('送出失敗，請檢查網路後再試'), true); $('rpSend').disabled = false; }
+        return; }
+      if (r && r.status === 'ok') {
+        if (r.imageError) done(T('文字回報已送出，但截圖儲存失敗：') + String(r.imageError).replace(/^圖片儲存失敗：/, ''));
+        else if (imgs.length && r.version == null) done(T('文字回報已送出，但回報系統尚未支援截圖（請管理員更新 Apps Script）'));
+        else done(); }
+      else { msg(T('送出失敗：') + ((r && (r.message || r.status)) || '?'), true); $('rpSend').disabled = false; }
     });
     return { on: true, open };
   })();

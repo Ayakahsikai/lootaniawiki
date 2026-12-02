@@ -8,6 +8,9 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "文字回報已送出，但截圖儲存失敗：": "Report sent, but the screenshot couldn't be saved: ",
+    "文字回報已送出，但回報系統尚未支援截圖（請管理員更新 Apps Script）": "Report sent, but the report system doesn't support screenshots yet (the admin needs to update the Apps Script)",
+    "送出失敗：": "Failed to send: ",
     "＋ 附加截圖": "+ Attach screenshot",
     "最多 3 張；也可以直接貼上（Ctrl+V）": "Up to 3; you can also paste (Ctrl+V)",
     "移除": "Remove",
