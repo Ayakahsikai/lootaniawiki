@@ -49,9 +49,10 @@ function doPost(e) {
       clip(d.page, 300),
       links.join('\n')
     ]);
-    return out('ok');
+    var bad = links.filter(function (x) { return /^圖片儲存失敗/.test(x); });
+    return out('ok', { images: links.length - bad.length, imageError: bad.length ? bad[0] : '' });
   } catch (err) {
-    return out('error');
+    return out('error', { message: String(err && err.message || err).slice(0, 200) });
   } finally {
     try { lock.releaseLock(); } catch (err) {}
   }
@@ -85,6 +86,7 @@ function clip(v, n) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-function out(status) {
-  return ContentService.createTextOutput(JSON.stringify({ status: status })).setMimeType(ContentService.MimeType.JSON);
+function out(status, extra) {
+  var o = extra || {}; o.status = status; o.version = 3;
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
