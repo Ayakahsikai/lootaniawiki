@@ -11,7 +11,9 @@
  * 4. 把網址填進 wiki/data/report.js 的 endpoint，push 後網站就會出現「回報」按鈕。
  *
  * 之後修改這個程式碼時：部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
- *   這一版新增截圖上傳（會用到 Google 雲端硬碟），更新後第一次部署會要求重新授權，請按允許。
+ *   這一版新增截圖上傳（會用到 Google 雲端硬碟）：貼上程式後，先在上方函式選單選「authorizeDrive」按「執行」，
+ *   依畫面授權（進階 → 前往（不安全）→ 允許），再重新部署「新版本」。沒有授權雲端硬碟時，回報仍會寫入，
+ *   但「圖片」欄會顯示「圖片儲存失敗」。
  * 回報寫在名為「回報」的工作表（不存在會自動建立）；修正完成後直接刪除該列即可。
  * 截圖存在雲端硬碟的「路塔錯誤回報圖片」資料夾（只有你看得到），「圖片」欄是檔案連結；不需要時可一併刪除。
  */
@@ -32,7 +34,9 @@ function doPost(e) {
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); }
     else if (sh.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);   // 舊表頭補上新欄位
-    var links = saveImages(d.images, clip(d.id, 20));
+    var links;
+    try { links = saveImages(d.images, clip(d.id, 20)); }
+    catch (err) { links = ['圖片儲存失敗：' + String(err && err.message || err).slice(0, 200)]; }   // 圖片失敗也要留下文字回報
     sh.appendRow([
       new Date(),
       clip(d.version, 60),
@@ -67,6 +71,12 @@ function saveImages(list, id) {
     out.push(folder.createFile(Utilities.newBlob(bytes, m[1], name)).getUrl());
   }
   return out;
+}
+
+// 在編輯器手動執行一次，授權雲端硬碟（建立截圖資料夾）
+function authorizeDrive() {
+  var it = DriveApp.getFoldersByName(IMAGE_FOLDER), folder = it.hasNext() ? it.next() : DriveApp.createFolder(IMAGE_FOLDER);
+  Logger.log('雲端硬碟已授權，截圖資料夾：' + folder.getUrl());
 }
 
 // 開頭是 = + - @ 的文字加上 '，避免被試算表當成公式執行
