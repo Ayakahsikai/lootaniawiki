@@ -4388,6 +4388,43 @@
       "description": "碳水化合物是人類第二忠誠的朋友。",
       "note": "",
       "iconIndex": 90
+    },
+    {
+      "id": "eq-0092",
+      "name": "財富之握．黃金手套",
+      "slot": "手套",
+      "req": {
+        "level": 30,
+        "str": 30,
+        "dex": 30,
+        "int": 30,
+        "luk": 30
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 20,
+          "unit": "flat"
+        },
+        {
+          "stat": "全能力",
+          "value": 5,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "每件穿戴中的傳說裝備賦予傷害",
+          "min": 10,
+          "max": 20,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0092.png",
+      "source": "怪物掉落（Lv.25 以上怪物）",
+      "description": "漢斯曾相信知識無可衡量，後來，他則替每個答案標上價碼。",
+      "note": "",
+      "iconIndex": 91
     }
   ]
 }
