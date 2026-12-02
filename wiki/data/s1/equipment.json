@@ -4076,11 +4076,13 @@
         },
         {
           "stat": "攻擊力",
+          "value": 20,
           "perLevel": 2,
           "unit": "flat"
         },
         {
           "stat": "魔法攻擊力",
+          "value": 20,
           "perLevel": 2,
           "unit": "flat"
         }
@@ -4337,6 +4339,94 @@
       "description": "「降臨吧神聖彗星，將愚者的攻擊，化作審判他的光。」你對著一隻綠帶肥肥聲嘶力竭的大叫。",
       "note": "",
       "iconIndex": 89
+    },
+    {
+      "id": "eq-0091",
+      "name": "甜蜜驅動．棒棒糖",
+      "slot": "武器",
+      "weaponType": "單手棍",
+      "req": {
+        "level": 60,
+        "str": 150,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 4,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 75,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "value": 25,
+          "unit": "percent"
+        },
+        {
+          "stat": "武器攻擊力",
+          "value": 25,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊速度",
+          "value": 25,
+          "unit": "percent"
+        },
+        {
+          "text": "魔力不足時仍然可以使用近戰攻擊技能"
+        }
+      ],
+      "icon": "img/equipment/eq-0091.png",
+      "source": "怪物掉落（Lv.55 以上怪物）",
+      "description": "碳水化合物是人類第二忠誠的朋友。",
+      "note": "",
+      "iconIndex": 90
+    },
+    {
+      "id": "eq-0092",
+      "name": "財富之握．黃金手套",
+      "slot": "手套",
+      "req": {
+        "level": 30,
+        "str": 30,
+        "dex": 30,
+        "int": 30,
+        "luk": 30
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 20,
+          "unit": "flat"
+        },
+        {
+          "stat": "全能力",
+          "value": 5,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "每件穿戴中的傳說裝備賦予傷害",
+          "min": 10,
+          "max": 20,
+          "unit": "percent"
+        }
+      ],
+      "icon": "img/equipment/eq-0092.png",
+      "source": "怪物掉落（Lv.25 以上怪物）",
+      "description": "漢斯曾相信知識無可衡量，後來，他則替每個答案標上價碼。",
+      "note": "",
+      "iconIndex": 91
     }
   ]
 }

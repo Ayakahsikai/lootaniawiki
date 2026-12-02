@@ -167,6 +167,7 @@ window.LOOTANIA_I18N.en = {
     "HP": "HP"
   },
   "patterns": [
+    ["^\\(基礎 (\\d+)，每等級 (.+)\\)$", "(base $1, $2 per level)"],
     ["^\\(每等級 (.+)\\)$", "($1 per level)"],
     ["^\\[等級上限:(.+)\\]$", "[Max Level: $1]"],
     ["^\\[(現在等級|下一等級):(.+?)\\] 需求：(.*)$", "[$T1: $2] Requires: $T3"],
@@ -1204,6 +1205,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "每件穿戴中的傳說裝備賦予傷害": "Damage per equipped Legendary item",
     "最大神聖抗性固定為": "Max Holy Resistance fixed at",
     "【荊棘】保留效率": "【Thorns】 Reservation Efficiency",
     "每1%超過上限的神聖抗性賦予物理傷害減免": "Physical Damage Reduction per 1% Holy Resistance above the cap",
