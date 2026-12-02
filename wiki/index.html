@@ -101,6 +101,22 @@ td.ic{width:76px}
 .itip .h.cur-h{color:#e6d39a;background:linear-gradient(#22201a,#14130f)}
 .it-id{color:#555;font:11px var(--f-mono);margin-left:8px}
 .it-id:hover{color:var(--muted)}
+/* 資料錯誤回報（data/report.js 有設定 endpoint 時才顯示） */
+.rp-btn{display:none;margin-left:8px;padding:0 6px;font-size:11px;line-height:17px;color:#666;background:none;border:1px solid #2c2c2c;border-radius:3px;vertical-align:1px}
+.rp-btn:hover{color:var(--warn);border-color:var(--warn)}
+html.rp-on .rp-btn{display:inline-block}
+.rp-dlg{width:min(460px,calc(100vw - 32px));padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line-2);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.rp-dlg::backdrop{background:rgba(0,0,0,.6)}
+.rp-dlg form{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rp-dlg h2{margin:0;font-size:16px;color:var(--white)}
+.rp-dlg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.rp-dlg textarea{font:13px/1.5 var(--f-ui);color:var(--text);background:#0e0e0e;border:1px solid var(--line-2);border-radius:3px;padding:6px 9px;min-height:96px;resize:vertical}
+.rp-dlg .rp-it{color:var(--white);font-size:13px}
+.rp-dlg .rp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rp-dlg .rp-row{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.rp-dlg .rp-msg{flex:1;font-size:12.5px;color:var(--muted)}
+.rp-dlg .rp-msg.err{color:var(--warn)}
+.rp-foot{margin-left:10px}
 .ln{font-size:13px}
 .ln .k{color:var(--muted)}
 .ln b{color:var(--white);font-weight:400}
@@ -365,6 +381,15 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
   <div id="none" hidden></div>
 </main>
 <footer class="site-foot" id="foot" hidden></footer>
+<dialog class="rp-dlg" id="rpDlg" aria-labelledby="rpTitle"><form id="rpForm" method="dialog">
+  <h2 id="rpTitle">回報資料錯誤</h2>
+  <div class="rp-it" id="rpItem"></div>
+  <label>錯誤類型<select id="rpType"><option>數值錯誤</option><option>說明文字錯誤</option><option>翻譯錯誤</option><option>圖示錯誤</option><option>缺少資料</option><option>其他</option></select></label>
+  <label>說明（哪裡錯、正確應該是什麼）<textarea id="rpText" maxlength="1000" required placeholder="例如：攻擊力應為 +90，遊戲內截圖顯示…"></textarea></label>
+  <label>聯絡方式（選填，例如 Discord 名稱）<input id="rpContact" maxlength="100" autocomplete="off"></label>
+  <input class="rp-hp" id="rpHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="rp-row"><span class="rp-msg" id="rpMsg"></span><button type="button" id="rpCancel">取消</button><button type="submit" class="primary" id="rpSend">送出</button></div>
+</form></dialog>
 <button class="to-top" id="toTop" type="button" title="回到最上面" aria-label="回到最上面" hidden>▲</button>
 <div class="itip sk" id="tip" hidden></div>
 <script>
@@ -524,7 +549,7 @@ window.SkillCard = (() => {
     const ver = (s.verify || []).length ? `<div><span class="badge">待確認</span>${esc(s.verify.join('、'))}</div>` : '';
     const foot = [ver, s.note ? `<div>${esc(s.note)}</div>` : ''].join('');
     return `<tr id="${esc(s.id)}"><td class="ic"><div class="icon">${ic}</div></td><td>
-      <a class="sk-name" href="#${esc(s.id)}" data-tip="${esc(s.id)}">${hl(s.name, terms)}</a><a class="it-id" href="#${esc(s.id)}" title="此技能的連結">${esc(s.id)}</a>
+      <a class="sk-name" href="#${esc(s.id)}" data-tip="${esc(s.id)}">${hl(s.name, terms)}</a><a class="it-id" href="#${esc(s.id)}" title="此技能的連結">${esc(s.id)}</a><button type="button" class="rp-btn" data-rp="${esc(s.id)}" title="回報這筆資料的錯誤">回報</button>
       ${(s.tags || []).length ? `<div class="sk-tags">${(s.tags).map(t => `<b class="sk-tag">【${hl(t, terms)}】</b>`).join('')}</div>` : ''}
       ${lines.map(x => `<div class="ln">${x}</div>`).join('')}
       ${s.desc && !isRune(s) ? `<div class="sk-desc">${hl(s.desc, terms).replace(/\n/g, '<br>')}</div>` : ''}${eff}
@@ -579,6 +604,7 @@ function parseQuery(raw) {
 <script src="data/versions.js"></script>
 <script src="data/home.js"></script>
 <script src="data/credits.js"></script>
+<script src="data/report.js"></script>
 <script src="data/archive.js"></script>
 <script>
 (() => {
@@ -645,7 +671,7 @@ function parseQuery(raw) {
     const iconHTML = it => typeof it.iconIndex === 'number' && it.iconIndex >= 0 ? (SC.sprite(it.iconIndex) || `<span>${esc(typeOf(it))}</span>`) : `<span>${esc(typeOf(it) || '?')}</span>`;
     function row(it, meta, terms) { const md = mods(it, terms);
       return `<tr id="${esc(it.id)}"><td class="ic"><div class="icon">${iconHTML(it)}</div></td><td>
-        <a class="it-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此裝備的連結">${esc(it.id)}</a>
+        <a class="it-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此裝備的連結">${esc(it.id)}</a><button type="button" class="rp-btn" data-rp="${esc(it.id)}" title="回報這筆資料的錯誤">回報</button>
         <div class="ln">${reqLine(it, meta)}</div>${(it.base || []).some(m => 'perLevel' in m) ? `<div class="ln eq-lvrow"><span class="k">角色等級:</span> <input type="number" class="eq-lv" min="1" max="${EQ_LV_MAX}" value="${EQ_LV}" aria-label="角色等級"></div>` : ''}${props(it, meta, terms)}
         ${md ? `<div class="mods">${md}</div>` : ''}${it.description ? `<div class="it-description"><i>${hl(it.description, terms).replace(/\n/g, '<br>')}</i></div>` : ''}${it.source ? `<div class="it-foot">獲得方式：${hl(it.source, terms)}</div>` : ''}</td></tr>`; }
     function tip(it, meta) { const md = mods(it, []);
@@ -672,7 +698,7 @@ function parseQuery(raw) {
     const iconHTML = it => typeof it.iconIndex === 'number' && it.iconIndex >= 0 ? (SC.sprite(it.iconIndex) || `<span>${esc(it.type || '?')}</span>`) : `<span>${esc(it.type || '?')}</span>`;
     function row(it, meta, terms) {
       return `<tr id="${esc(it.id)}"><td class="ic"><div class="icon">${iconHTML(it)}</div></td><td>
-        <a class="it-name cur-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此通貨的連結">${esc(it.id)}</a>
+        <a class="it-name cur-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此通貨的連結">${esc(it.id)}</a><button type="button" class="rp-btn" data-rp="${esc(it.id)}" title="回報這筆資料的錯誤">回報</button>
         ${it.type ? `<div class="ln"><span class="k">種類:</span> <b>${hl(it.type, terms)}</b>${it.note ? ` <span class="k">(${hl(it.note, terms)})</span>` : ''}</div>` : ''}
         ${it.description ? `<div class="mods"><div>${br(hl(it.description, terms))}</div></div>` : ''}
         ${it.source ? `<div class="it-foot">獲得方式：${hl(it.source, terms)}</div>` : ''}</td></tr>`; }
@@ -1202,7 +1228,7 @@ function parseQuery(raw) {
     let rows = '';
     L.forEach((r, i) => { if (cap && r.lv === cap + 1) rows += `<tr class="sep"><td colspan="${3 + keys.length}">超過等級上限（加成等級）</td></tr>`; rows += rowHTML(r, i); });
     $('detail').innerHTML = `<div class="dt-head"><div class="icon dt-ic">${SC.iconHTML(s, meta)}</div>
-          <div class="dt-tt"><h1>${esc(s.name)}</h1>${(s.tags || []).length ? `<div class="sk-tags">${s.tags.map(x => `<b class="sk-tag">【${esc(x)}】</b>`).join('')}</div>` : ''}</div>
+          <div class="dt-tt"><h1>${esc(s.name)}<button type="button" class="rp-btn" data-rp="${esc(s.id)}" title="回報這筆資料的錯誤">回報</button></h1>${(s.tags || []).length ? `<div class="sk-tags">${s.tags.map(x => `<b class="sk-tag">【${esc(x)}】</b>`).join('')}</div>` : ''}</div>
           <nav class="dt-nav" aria-label="上一個、下一個技能">${prev ? `<a href="#/${p.id}/${esc(prev.id)}" title="${esc(prev.name)}">‹ ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a href="#/${p.id}/${esc(next.id)}" title="${esc(next.name)}">${esc(next.name)} ›</a>` : ''}</nav></div>
     <div class="dt">
       <div class="dt-main">
@@ -1364,6 +1390,39 @@ function parseQuery(raw) {
     if (e.key === 'Enter') { const a = it[gsSel] || it[0]; if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); gsClose(); $('gq').blur(); } } });
   $('gsDrop').addEventListener('click', e => { if (e.target.closest('a')) gsClose(); });
   document.addEventListener('click', e => { if (!e.target.closest('#gsBox')) gsClose(); });
+  /* ---------- 資料錯誤回報：送到 data/report.js 設定的 Google Apps Script，寫進試算表 ---------- */
+  const RP = (() => {
+    const cfg = window.LOOTANIA_REPORT || {}, url = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.endpoint || '') ? cfg.endpoint : '';
+    if (!url || typeof HTMLDialogElement !== 'function') return { on: false };
+    document.documentElement.classList.add('rp-on');
+    const dlg = $('rpDlg'), msg = (t, err) => { $('rpMsg').textContent = t; $('rpMsg').classList.toggle('err', !!err); };
+    let cur = null;
+    const itemOf = id => { const p = id && pageOfItem(id); return p ? p.items.find(x => x.id === id) : null; };
+    function open(id) {
+      const it = itemOf(id); cur = { id: it ? it.id : '', name: it ? it.name : '' };
+      $('rpItem').textContent = it ? `${T(it.name)}（${it.id}）· ${curV && curV.version || ''}` : `${T('一般回報（不指定項目）')} · ${curV && curV.version || ''}`;
+      $('rpText').value = ''; $('rpHp').value = ''; msg(''); $('rpSend').disabled = false; tip.hidden = true;
+      dlg.showModal(); $('rpText').focus(); }
+    document.addEventListener('click', e => { const b = e.target.closest('.rp-btn'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.dataset.rp); }, true);
+    $('rpCancel').addEventListener('click', () => dlg.close());
+    $('rpForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = $('rpText').value.trim(); if (!text) { msg(T('請填寫說明'), true); return; }
+      if ($('rpHp').value) { dlg.close(); return; }   // 機器人填了隱藏欄位：不送出
+      let last = 0; try { last = +localStorage.getItem('rpLast') || 0; } catch (err) {}
+      if (Date.now() - last < 30000) { msg(T('送出太頻繁，請稍後再試'), true); return; }
+      $('rpSend').disabled = true; msg(T('送出中…'));
+      const body = { version: (curV && curV.version) || '', id: cur.id, name: cur.name, type: $('rpType').value, text, contact: $('rpContact').value.trim(), lang: I18N.lang, page: location.href.slice(0, 300) };
+      try {
+        // Apps Script 不回傳 CORS 標頭：用 no-cors 送出（讀不到回應，連線成功就視為送出）
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+        try { localStorage.setItem('rpLast', String(Date.now())); } catch (err) {}
+        msg(T('已送出，感謝回報！')); setTimeout(() => dlg.open && dlg.close(), 1500);
+      } catch (err) { msg(T('送出失敗，請檢查網路後再試'), true); $('rpSend').disabled = false; }
+    });
+    return { on: true, open };
+  })();
+
   /* ---------- 頁尾：感謝名單（data/credits.js，不分版本） ---------- */
   function renderFoot() {
     const C = window.LOOTANIA_CREDITS, el = $('foot'); if (!el) return;
@@ -1374,7 +1433,7 @@ function parseQuery(raw) {
     el.innerHTML = `${groups.length || (C && C.note) ? `<div class="ft-in"><h2>${esc((C && C.title) || '感謝名單')}</h2>
       ${groups.map(g => `<div class="ft-g"><b>${esc(g.label || '')}</b><div class="ft-n">${g.names.map(nm).filter(Boolean).join('')}</div></div>`).join('')}
       ${C && C.note ? `<p class="ft-note">${esc(C.note)}</p>` : ''}</div>` : ''}
-      <div class="ft-bot">LOOTANIA Wiki${ver ? ' · ' + ver : ''}</div>`;
+      <div class="ft-bot">LOOTANIA Wiki${ver ? ' · ' + ver : ''}<button type="button" class="rp-btn rp-foot" data-rp="">資料有誤？回報錯誤</button></div>`;
     el.hidden = false;
   }
   $('lang').value = I18N.lang; $('lang').addEventListener('change', e => I18N.set(e.target.value));
