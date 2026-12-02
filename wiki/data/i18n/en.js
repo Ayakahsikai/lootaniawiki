@@ -8,6 +8,11 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "＋ 附加截圖": "+ Attach screenshot",
+    "最多 3 張；也可以直接貼上（Ctrl+V）": "Up to 3; you can also paste (Ctrl+V)",
+    "移除": "Remove",
+    "最多附加 3 張截圖": "You can attach up to 3 screenshots",
+    "這張圖片讀取失敗": "Couldn't read this image",
     "回報": "Report",
     "回報這筆資料的錯誤": "Report an error in this entry",
     "資料有誤？回報錯誤": "Found an error? Report it",

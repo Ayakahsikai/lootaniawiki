@@ -11,10 +11,14 @@
  * 4. 把網址填進 wiki/data/report.js 的 endpoint，push 後網站就會出現「回報」按鈕。
  *
  * 之後修改這個程式碼時：部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+ *   這一版新增截圖上傳（會用到 Google 雲端硬碟），更新後第一次部署會要求重新授權，請按允許。
  * 回報寫在名為「回報」的工作表（不存在會自動建立）；修正完成後直接刪除該列即可。
+ * 截圖存在雲端硬碟的「路塔錯誤回報圖片」資料夾（只有你看得到），「圖片」欄是檔案連結；不需要時可一併刪除。
  */
 var SHEET_NAME = '回報';
-var HEADERS = ['時間', '資料版本', '項目編號', '項目名稱', '錯誤類型', '說明', '聯絡方式', '語言', '頁面網址'];
+var HEADERS = ['時間', '資料版本', '項目編號', '項目名稱', '錯誤類型', '說明', '聯絡方式', '語言', '頁面網址', '圖片'];
+var IMAGE_FOLDER = '路塔錯誤回報圖片';
+var MAX_IMAGES = 3, MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 var TYPES = ['數值錯誤', '說明文字錯誤', '翻譯錯誤', '圖示錯誤', '缺少資料', '其他'];
 
 function doPost(e) {
@@ -27,6 +31,8 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); }
+    else if (sh.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);   // 舊表頭補上新欄位
+    var links = saveImages(d.images, clip(d.id, 20));
     sh.appendRow([
       new Date(),
       clip(d.version, 60),
@@ -36,7 +42,8 @@ function doPost(e) {
       text,
       clip(d.contact, 100),
       clip(d.lang, 5),
-      clip(d.page, 300)
+      clip(d.page, 300),
+      links.join('\n')
     ]);
     return out('ok');
   } catch (err) {
@@ -44,6 +51,22 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (err) {}
   }
+}
+
+// 截圖：只接受 data:image/png|jpeg|webp|gif;base64，最多 3 張、每張 5MB，存進雲端硬碟資料夾，回傳檔案連結
+function saveImages(list, id) {
+  if (!Array.isArray(list) || !list.length) return [];
+  var it = DriveApp.getFoldersByName(IMAGE_FOLDER), folder = it.hasNext() ? it.next() : DriveApp.createFolder(IMAGE_FOLDER);
+  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss'), out = [];
+  for (var i = 0; i < list.length && out.length < MAX_IMAGES; i++) {
+    var m = /^data:(image\/(png|jpeg|webp|gif));base64,([A-Za-z0-9+\/=]+)$/.exec(String(list[i] || ''));
+    if (!m) continue;
+    var bytes = Utilities.base64Decode(m[3]);
+    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES) continue;
+    var name = stamp + (id ? '-' + id.replace(/[^\w-]/g, '') : '') + '-' + (out.length + 1) + '.' + (m[2] === 'jpeg' ? 'jpg' : m[2]);
+    out.push(folder.createFile(Utilities.newBlob(bytes, m[1], name)).getUrl());
+  }
+  return out;
 }
 
 // 開頭是 = + - @ 的文字加上 '，避免被試算表當成公式執行

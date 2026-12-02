@@ -113,6 +113,12 @@ html.rp-on .rp-btn{display:inline-block}
 .rp-dlg textarea{font:13px/1.5 var(--f-ui);color:var(--text);background:#0e0e0e;border:1px solid var(--line-2);border-radius:3px;padding:6px 9px;min-height:96px;resize:vertical}
 .rp-dlg .rp-it{color:var(--white);font-size:13px}
 .rp-dlg .rp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rp-imgs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rp-imgs figure{position:relative;margin:0;width:72px;height:72px;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;background:#0e0e0e}
+.rp-imgs img{width:100%;height:100%;object-fit:cover;display:block}
+.rp-imgs figure button{position:absolute;top:2px;right:2px;padding:0 5px;line-height:16px;font-size:12px;background:rgba(0,0,0,.75);border-color:#444}
+.rp-add{font-size:12.5px}
+.rp-hint{font-size:11.5px;color:#666}
 .rp-dlg .rp-row{display:flex;justify-content:flex-end;gap:8px;align-items:center}
 .rp-dlg .rp-msg{flex:1;font-size:12.5px;color:var(--muted)}
 .rp-dlg .rp-msg.err{color:var(--warn)}
@@ -387,6 +393,8 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
   <label>錯誤類型<select id="rpType"><option>數值錯誤</option><option>說明文字錯誤</option><option>翻譯錯誤</option><option>圖示錯誤</option><option>缺少資料</option><option>其他</option></select></label>
   <label>說明（哪裡錯、正確應該是什麼）<textarea id="rpText" maxlength="1000" required placeholder="例如：攻擊力應為 +90，遊戲內截圖顯示…"></textarea></label>
   <label>聯絡方式（選填，例如 Discord 名稱）<input id="rpContact" maxlength="100" autocomplete="off"></label>
+  <div><div class="rp-imgs" id="rpImgs"></div><input type="file" id="rpFile" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+    <div class="rp-hint"><button type="button" class="rp-add" id="rpAdd">＋ 附加截圖</button> 最多 3 張；也可以直接貼上（Ctrl+V）</div></div>
   <input class="rp-hp" id="rpHp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="rp-row"><span class="rp-msg" id="rpMsg"></span><button type="button" id="rpCancel">取消</button><button type="submit" class="primary" id="rpSend">送出</button></div>
 </form></dialog>
@@ -1396,12 +1404,32 @@ function parseQuery(raw) {
     if (!url || typeof HTMLDialogElement !== 'function') return { on: false };
     document.documentElement.classList.add('rp-on');
     const dlg = $('rpDlg'), msg = (t, err) => { $('rpMsg').textContent = t; $('rpMsg').classList.toggle('err', !!err); };
-    let cur = null;
+    let cur = null, imgs = [];
+    // 截圖：縮到最長邊 1600px、轉成 JPEG，避免送出太大的檔案
+    const MAX_IMGS = 3, MAX_SIDE = 1600;
+    const shrink = file => new Promise((ok, no) => { const fr = new FileReader();
+      fr.onerror = no; fr.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => {
+        const k = Math.min(1, MAX_SIDE / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.88)); }; im.src = fr.result; }; fr.readAsDataURL(file); });
+    function drawImgs() { $('rpImgs').innerHTML = imgs.map((u, i) => `<figure><img src="${u}" alt=""><button type="button" data-rm="${i}" title="${esc(T('移除'))}">✕</button></figure>`).join('');
+      $('rpAdd').disabled = imgs.length >= MAX_IMGS; }
+    async function addFiles(list) { const fs = [...(list || [])].filter(f => /^image\//.test(f.type));
+      for (const f of fs) { if (imgs.length >= MAX_IMGS) { msg(T('最多附加 3 張截圖'), true); break; }
+        try { imgs.push(await shrink(f)); } catch (err) { msg(T('這張圖片讀取失敗'), true); } }
+      drawImgs(); }
+    $('rpAdd').addEventListener('click', () => $('rpFile').click());
+    $('rpFile').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+    $('rpImgs').addEventListener('click', e => { const b = e.target.closest('button[data-rm]'); if (b) { imgs.splice(+b.dataset.rm, 1); drawImgs(); msg(''); } });
+    dlg.addEventListener('paste', e => { const fs = [...((e.clipboardData && e.clipboardData.files) || [])]; if (fs.length) { e.preventDefault(); addFiles(fs); } });
+    dlg.addEventListener('dragover', e => e.preventDefault());
+    dlg.addEventListener('drop', e => { e.preventDefault(); addFiles(e.dataTransfer && e.dataTransfer.files); });
     const itemOf = id => { const p = id && pageOfItem(id); return p ? p.items.find(x => x.id === id) : null; };
     function open(id) {
       const it = itemOf(id); cur = { id: it ? it.id : '', name: it ? it.name : '' };
       $('rpItem').textContent = it ? `${T(it.name)}（${it.id}）· ${curV && curV.version || ''}` : `${T('一般回報（不指定項目）')} · ${curV && curV.version || ''}`;
-      $('rpText').value = ''; $('rpHp').value = ''; msg(''); $('rpSend').disabled = false; tip.hidden = true;
+      $('rpText').value = ''; $('rpHp').value = ''; imgs = []; drawImgs(); msg(''); $('rpSend').disabled = false; tip.hidden = true;
       dlg.showModal(); $('rpText').focus(); }
     document.addEventListener('click', e => { const b = e.target.closest('.rp-btn'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.dataset.rp); }, true);
     $('rpCancel').addEventListener('click', () => dlg.close());
@@ -1412,7 +1440,7 @@ function parseQuery(raw) {
       let last = 0; try { last = +localStorage.getItem('rpLast') || 0; } catch (err) {}
       if (Date.now() - last < 30000) { msg(T('送出太頻繁，請稍後再試'), true); return; }
       $('rpSend').disabled = true; msg(T('送出中…'));
-      const body = { version: (curV && curV.version) || '', id: cur.id, name: cur.name, type: $('rpType').value, text, contact: $('rpContact').value.trim(), lang: I18N.lang, page: location.href.slice(0, 300) };
+      const body = { version: (curV && curV.version) || '', id: cur.id, name: cur.name, type: $('rpType').value, text, contact: $('rpContact').value.trim(), lang: I18N.lang, page: location.href.slice(0, 300), images: imgs.slice(0, MAX_IMGS) };
       try {
         // Apps Script 不回傳 CORS 標頭：用 no-cors 送出（讀不到回應，連線成功就視為送出）
         await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
