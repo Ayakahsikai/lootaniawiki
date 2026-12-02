@@ -4077,11 +4077,13 @@
         {
           "stat": "攻擊力",
           "value": 20,
+          "perLevel": 2,
           "unit": "flat"
         },
         {
           "stat": "魔法攻擊力",
           "value": 20,
+          "perLevel": 2,
           "unit": "flat"
         }
       ],
