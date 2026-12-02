@@ -4245,6 +4245,49 @@
       "description": "「據說奇幻村深處有一種古老而罕見的生物，他們在高山生出翅，在水底長出鰓。」楓葉秘史〈卷五〉",
       "note": "",
       "iconIndex": 87
+    },
+    {
+      "id": "eq-0089",
+      "name": "赫麗娜的寶甲．飄雲之衣",
+      "slot": "套服",
+      "req": {
+        "level": 65,
+        "str": 100,
+        "dex": 220,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "防禦力",
+          "value": 75,
+          "unit": "flat"
+        },
+        {
+          "stat": "迴避率",
+          "value": 3,
+          "unit": "percent"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "全部元素抗性",
+          "min": -40,
+          "max": 20,
+          "unit": "percent"
+        },
+        {
+          "text": "受到的元素傷害均以擁有的最高抗性為抵抗基準。"
+        },
+        {
+          "text": "物理減傷為0%。"
+        }
+      ],
+      "icon": "img/equipment/eq-0089.png",
+      "source": "怪物掉落（Lv.60 以上怪物）",
+      "description": "「五個互斥的問題，有一致的答案。」-弓箭手村的英雄赫麗娜",
+      "note": "",
+      "iconIndex": 88
     }
   ]
 }
