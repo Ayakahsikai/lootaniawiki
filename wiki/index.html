@@ -356,7 +356,11 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
 .mt-n.on{fill:#ffe7a8;stroke:#6b4d12}.mt-n.start.on{fill:#d9536b;stroke:#ffd0d8}
 .mt-n.prev{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:3 2}
 .mt-n:hover{stroke:#fff}
-.mt-n.hit{stroke:#4fd6e8;stroke-width:3}
+.mt-n.hit{stroke:#4fd6e8;stroke-width:3.5}
+.mt-n.dim{opacity:.22}.mt-n.dim.on{opacity:.55}
+.mt-q{width:100%;box-sizing:border-box}
+.mt-qn{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.mt-qn b{color:#4fd6e8}
 .mt-hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .mt-chip{font:500 12px var(--f-mono);background:rgba(18,18,22,.88);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--muted)}
 .mt-chip b{color:var(--accent)}
@@ -1430,14 +1434,18 @@ function parseQuery(raw) {
   document.addEventListener('click', e => { if (!e.target.closest('#gsBox')) gsClose(); });
   /* ---------- 記憶天賦盤（extra page，data.type === 'talent'）：點選投點、相連規則、效果加總 ---------- */
   const MT = (() => {
-    let D = null, byId = new Map(), adj = new Map(), alloc = new Set(), key = '';
+    let D = null, byId = new Map(), adj = new Map(), alloc = new Set(), key = '', hits = null;
+    // 搜尋：名稱與效果（中文原文＋目前語言），空格分隔的每個詞都要符合
+    function search(q) { const ws = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!ws.length) { hits = null; return; }
+      hits = new Set(D.nodes.filter(n => { const txt = [n.name, ...mods(n)].filter(Boolean).flatMap(x => [x, T(x)]).join(' ').toLowerCase(); return ws.every(w => txt.includes(w)); }).map(n => n.id)); }
     const R = { minor: 7, medium: 9.5, notable: 14, start: 15 };
     const mods = n => (n && Array.isArray(n.mods) ? n.mods : []).map(m => typeof m === 'string' ? m : (m && m.text) || '').filter(Boolean);
     const label = n => n.name ? T(n.name) : T(n.kind === 'start' ? '記憶起點' : n.kind === 'notable' ? '大節點' : n.kind === 'medium' ? '中節點' : '小節點');
     function setup(data) {
       D = data; byId = new Map(D.nodes.map(n => [n.id, n])); adj = new Map(D.nodes.map(n => [n.id, new Set()]));
       for (const e of D.edges) { adj.get(e.from)?.add(e.to); adj.get(e.to)?.add(e.from); }
-      key = 'mt:' + (D.version || '') + ':' + D.nodes.length; alloc = new Set([D.startId]);
+      key = 'mt:' + (D.version || '') + ':' + D.nodes.length; alloc = new Set([D.startId]); hits = null;
       try { const v = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(v)) v.forEach(id => byId.has(id) && alloc.add(id)); } catch (e) {}
       prune(); }
     const save = () => { try { localStorage.setItem(key, JSON.stringify([...alloc].filter(id => id !== D.startId))); } catch (e) {} };
@@ -1474,7 +1482,7 @@ function parseQuery(raw) {
       el.querySelectorAll('[data-e]').forEach(p => { const e = D.edges[+p.dataset.e]; p.setAttribute('class', 'mt-e' + (alloc.has(e.from) && alloc.has(e.to) ? ' on' : '')); });
       el.querySelectorAll('[data-n]').forEach(c => { const id = c.dataset.n, n = byId.get(id);
         const reach = !alloc.has(id) && [...(adj.get(id) || [])].some(x => alloc.has(x)) && !over([id]);
-        c.setAttribute('class', `mt-n ${n.kind}${alloc.has(id) ? ' on' : ''}${reach ? ' reach' : ''}${pv.has(id) ? ' prev' : ''}`); });
+        c.setAttribute('class', `mt-n ${n.kind}${alloc.has(id) ? ' on' : ''}${reach ? ' reach' : ''}${pv.has(id) ? ' prev' : ''}${hits ? (hits.has(id) ? ' hit' : ' dim') : ''}`); });
       $('mtSpent').textContent = spent();
       const L = sumMods(alloc);
       $('mtSum').innerHTML = L.length ? `<ul>${L.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`
@@ -1494,7 +1502,9 @@ function parseQuery(raw) {
           <svg id="mtSvg" viewBox="${-ext} ${-ext} ${2 * ext} ${2 * ext}" role="img" aria-label="${esc(T(D.title || page.label))}">
             <g>${D.edges.map((e, i) => `<path data-e="${i}" class="mt-e" d="${edgeD(e)}"/>`).join('')}</g>
             <g>${D.nodes.map(n => `<circle data-n="${esc(n.id)}" class="mt-n ${esc(n.kind)}" cx="${n.x}" cy="${n.y}" r="${R[n.kind] || 7}"/>`).join('')}</g></svg></div>
-          <div class="mt-side"><section class="panel"><h2>${esc(T('說明'))}</h2><div class="body"><p>${esc(T(D.body || ''))}</p>
+          <div class="mt-side"><section class="panel"><h2>${esc(T('搜尋'))}</h2><div class="body">
+            <input type="search" class="mt-q" id="mtQ" placeholder="${esc(T('搜尋節點名稱或效果'))}" aria-label="${esc(T('搜尋節點名稱或效果'))}" autocomplete="off">
+            <div class="mt-qn" id="mtQn" hidden></div>
             <div class="row"><button type="button" id="mtReset">${esc(T('重置'))}</button></div></div></section>
           <section class="panel"><h2>${esc(T('已投效果'))}</h2><div class="body" id="mtSum"></div></section></div></div>
         <div class="mt-tip" id="mtTip" hidden></div>`;
@@ -1528,6 +1538,10 @@ function parseQuery(raw) {
         else { const pth = pathTo(id); if (over(pth)) { tipShow(ev, byId.get(id), pth); return; } pth.forEach(x => alloc.add(x)); }
         save(); paint(hov && !alloc.has(hov) ? pathTo(hov) : []); });
       $('mtReset').addEventListener('click', () => { alloc = new Set([D.startId]); save(); paint(); });
+      $('mtQ').addEventListener('input', e => { search(e.target.value); const qn = $('mtQn');
+        qn.hidden = !hits; if (hits) { const names = [...new Set([...hits].map(id => label(byId.get(id))))];
+          qn.innerHTML = `<b>${hits.size}</b> ${esc(T('個節點符合'))}${names.length ? `：${names.slice(0, 8).map(esc).join('、')}${names.length > 8 ? '…' : ''}` : ''}`; }
+        paint(); });
       paint(); }
     return { render };
   })();

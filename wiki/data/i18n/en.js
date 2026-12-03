@@ -8,6 +8,9 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "搜尋": "Search",
+    "搜尋節點名稱或效果": "Search node names or effects",
+    "個節點符合": "matching nodes",
     "不足": " insufficient",
     "剩餘": "remaining",
     "秒": " sec",
