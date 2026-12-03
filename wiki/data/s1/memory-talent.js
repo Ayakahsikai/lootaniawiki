@@ -22,8 +22,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +3%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m2",
@@ -33,8 +32,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +3%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m3",
@@ -44,8 +42,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +3%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m4",
@@ -56,8 +53,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "深層記憶",
    "mods": [
     "記憶遺物掉落率 +10%"
-   ],
-   "cost": 2
+   ]
   },
   {
    "id": "m5",
@@ -67,8 +63,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +5%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m6",
@@ -78,8 +73,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +5%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m7",
@@ -89,8 +83,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶回響",
    "mods": [
     "記憶遺物掉落率 +5%"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m8",
@@ -102,8 +95,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "mods": [
     "記憶遺物掉落率 +8%",
     "記憶遺物的掉落等級下限提高為「掉落怪物等級-8」（不低於T1）"
-   ],
-   "cost": 2
+   ]
   },
   {
    "id": "m9",
@@ -113,8 +105,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶沉澱",
    "mods": [
     "記憶遺物的掉落等級下限提高為「掉落怪物等級-7」（不低於T1）"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m10",
@@ -124,8 +115,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶沉澱",
    "mods": [
     "記憶遺物的掉落等級下限提高為「掉落怪物等級-6」（不低於T1）"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m11",
@@ -135,8 +125,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "name": "記憶沉澱",
    "mods": [
     "記憶遺物的掉落等級下限提高為「掉落怪物等級-5」（不低於T1）"
-   ],
-   "cost": 1
+   ]
   },
   {
    "id": "m12",

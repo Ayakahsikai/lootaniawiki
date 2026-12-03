@@ -1447,7 +1447,8 @@ function parseQuery(raw) {
       for (const a of alloc) { prev.set(a, null); q.push(a); }
       while (q.length) { const c = q.shift(); if (c === id) break; for (const nb of adj.get(c) || []) if (!prev.has(nb)) { prev.set(nb, c); q.push(nb); } }
       if (!prev.has(id)) return []; const out = []; for (let c = id; c && !alloc.has(c); c = prev.get(c)) out.push(c); return out; }
-    const cost = n => (n && n.kind !== 'start' ? (Number.isFinite(+n.cost) && +n.cost > 0 ? +n.cost : 1) : 0);
+    const KIND_COST = { minor: 1, medium: 2, notable: 3 };   // 節點沒寫 cost 時：小 1、中 2、大 3 記憶點
+    const cost = n => (n && n.kind !== 'start' ? (Number.isFinite(+n.cost) && +n.cost > 0 ? +n.cost : (KIND_COST[n.kind] || 1)) : 0);
     const spent = () => [...alloc].reduce((a, id) => a + cost(byId.get(id)), 0);
     const pts = () => T(D.pointName || '天賦點');
     // 效果加總：「名稱 +數字(%)」同名的數值相加；只差在數字的文字效果（例如「掉落怪物等級-8」與「-5」）不疊加，只列數字最小、效果最好的一條；其他文字列出次數
