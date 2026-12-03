@@ -961,7 +961,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "y": 338.1,
    "kind": "medium",
    "ring": 342,
-   "name": "波動共振",
+   "name": "凝結共振",
    "mods": [
     "記憶凝結出現機率+30%"
    ]
@@ -1779,7 +1779,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "y": 328.2,
    "kind": "notable",
    "ring": 342,
-   "name": "菁英狂潮",
+   "name": "寒冰王座",
    "mods": [
     "擊敗稀有怪物時有10%機率讓當前格子內的全部怪物受到記憶凝結",
     "完成記憶凝結時額外生成1隻被凍結的史詩怪物"
