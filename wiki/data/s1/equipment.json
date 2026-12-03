@@ -1681,7 +1681,7 @@
       "name": "戰鬥記憶．楓葉之盾",
       "slot": "副手",
       "req": {
-        "level": 75,
+        "level": 65,
         "str": 0,
         "dex": 0,
         "int": 0,
@@ -1721,7 +1721,7 @@
         }
       ],
       "icon": "img/equipment/eq-0037.png",
-      "source": "怪物掉落（Lv.70 以上怪物）",
+      "source": "怪物掉落（Lv.60 以上怪物）",
       "description": "古老的沙影組織會將先祖記憶封入寶物，由子孫承襲反抗阿里安特王權暴政。",
       "note": "",
       "iconIndex": 36
