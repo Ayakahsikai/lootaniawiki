@@ -8,6 +8,7 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "秒": " sec",
     "天賦點": "Talent Points",
     "個節點": "nodes",
     "已使用": "Used ",
@@ -1225,6 +1226,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "石碑增益持續時間": "Stele Buff duration",
     "石碑感知": "Stele Sense",
     "石碑餘韻": "Stele Afterglow",
     "石碑專精": "Stele Mastery",
