@@ -21,7 +21,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "kind": "minor",
    "name": "記憶回響",
    "mods": [
-    "記憶遺物掉落率 +5%"
+    "記憶遺物掉落率 +3%"
    ],
    "cost": 1
   },
@@ -32,7 +32,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "kind": "minor",
    "name": "記憶回響",
    "mods": [
-    "記憶遺物掉落率 +5%"
+    "記憶遺物掉落率 +3%"
    ],
    "cost": 1
   },
@@ -43,7 +43,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "kind": "minor",
    "name": "記憶回響",
    "mods": [
-    "記憶遺物掉落率 +5%"
+    "記憶遺物掉落率 +3%"
    ],
    "cost": 1
   },
@@ -109,25 +109,44 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m9",
    "x": -317.7,
    "y": 205.6,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶沉澱",
+   "mods": [
+    "記憶遺物的掉落等級下限提高為「掉落怪物等級-7」（不低於T1）"
+   ],
+   "cost": 1
   },
   {
    "id": "m10",
    "x": -371.4,
    "y": 189.0,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶沉澱",
+   "mods": [
+    "記憶遺物的掉落等級下限提高為「掉落怪物等級-6」（不低於T1）"
+   ],
+   "cost": 1
   },
   {
    "id": "m11",
    "x": -424.7,
    "y": 163.3,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶沉澱",
+   "mods": [
+    "記憶遺物的掉落等級下限提高為「掉落怪物等級-5」（不低於T1）"
+   ],
+   "cost": 1
   },
   {
    "id": "m12",
    "x": -476.3,
    "y": 128.5,
-   "kind": "notable"
+   "kind": "notable",
+   "mods": [
+    "記憶遺物掉落率 +8%",
+    "記憶遺物的掉落等級下限提高為「掉落怪物等級-4」（不低於T1）"
+   ]
   },
   {
    "id": "m13",

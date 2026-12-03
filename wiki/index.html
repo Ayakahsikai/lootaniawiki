@@ -1450,10 +1450,14 @@ function parseQuery(raw) {
     const cost = n => (n && n.kind !== 'start' ? (Number.isFinite(+n.cost) && +n.cost > 0 ? +n.cost : 1) : 0);
     const spent = () => [...alloc].reduce((a, id) => a + cost(byId.get(id)), 0);
     const pts = () => T(D.pointName || '天賦點');
-    // 效果加總：「名稱 +數字(%)」同名的數值相加，其他文字列出次數
-    function sumMods(ids) { const num = new Map(), txt = new Map();
+    // 效果加總：「名稱 +數字(%)」同名的數值相加；只差在數字的文字效果（例如「掉落怪物等級-8」與「-5」）不疊加，只列數字最小、效果最好的一條；其他文字列出次數
+    function sumMods(ids) { const num = new Map(), txt = new Map(), best = new Map();
       for (const id of ids) for (const m of mods(byId.get(id))) { const x = /^(.*?)\s*([+-]\d+(?:\.\d+)?)(%?)$/.exec(m);
-        if (x) { const k = x[1] + '\u0000' + x[3]; num.set(k, (num.get(k) || 0) + +x[2]); } else txt.set(m, (txt.get(m) || 0) + 1); }
+        if (x) { const k = x[1] + '\u0000' + x[3]; num.set(k, (num.get(k) || 0) + +x[2]); continue; }
+        const tpl = m.replace(/\d+(?:\.\d+)?/g, '#'), v = parseFloat((m.match(/\d+(?:\.\d+)?/) || [])[0]);
+        if (tpl !== m && Number.isFinite(v)) { const b = best.get(tpl); if (!b || v < b.v) best.set(tpl, { v, m }); }
+        else txt.set(m, (txt.get(m) || 0) + 1); }
+      for (const b of best.values()) txt.set(b.m, 1);
       return [...[...num].map(([k, v]) => { const [st, u] = k.split('\u0000'); return `${T(st)} ${v >= 0 ? '+' : ''}${+v.toFixed(2)}${u}`; }),
         ...[...txt].map(([m, c]) => T(m) + (c > 1 ? ` ×${c}` : ''))]; }
     function edgeD(e) { const a = byId.get(e.from), b = byId.get(e.to); if (!a || !b) return '';
