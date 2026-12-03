@@ -2285,7 +2285,7 @@
       "name": "不退．金心戒指",
       "slot": "戒指",
       "req": {
-        "level": 30,
+        "level": 15,
         "str": 0,
         "dex": 0,
         "int": 0,
@@ -2312,7 +2312,7 @@
           "unit": "percent"
         },
         {
-          "stat": "承受傷害減免",
+          "stat": "承受傷害增幅",
           "min": 7,
           "max": 15,
           "unit": "percent"
@@ -2322,7 +2322,7 @@
         }
       ],
       "icon": "img/equipment/eq-0051.png",
-      "source": "怪物掉落（Lv.25 以上怪物）",
+      "source": "怪物掉落（Lv.10 以上怪物）",
       "description": "戴上它的人不是不怕，只是不打算後退。",
       "note": "",
       "iconIndex": 50
