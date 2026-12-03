@@ -1226,6 +1226,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "記憶之源": "Source of Memory",
     "凝結感知": "Frost Sense",
     "凝結湧動": "Frost Surge",
     "凝結專精": "Frost Mastery",
