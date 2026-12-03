@@ -344,7 +344,10 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
 .mt{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}
 @media (max-width:820px){.mt{grid-template-columns:1fr}}
 .mt-stage{position:relative;background:radial-gradient(circle at 50% 50%,#17171c 0,#0a0a0c 72%);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:1/1;touch-action:manipulation}
-.mt-stage svg{width:100%;height:100%;display:block;user-select:none}
+.mt-stage svg{width:100%;height:100%;display:block;user-select:none;touch-action:none;cursor:grab}
+.mt-stage svg.pan{cursor:grabbing}
+.mt-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.mt-zoom button{width:30px;height:30px;padding:0;font:16px/1 var(--f-mono);background:rgba(18,18,22,.88);border-radius:6px}
 .mt-e{fill:none;stroke:#4a4950;stroke-width:1.6;stroke-linecap:round}
 .mt-e.on{stroke:#f1d9a0;stroke-width:3}
 .mt-n{stroke:#08080a;stroke-width:1.5;cursor:pointer}
@@ -1469,6 +1472,7 @@ function parseQuery(raw) {
       const ext = Math.max(...D.nodes.map(n => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 30;
       $('detail').innerHTML = `<div class="dt-head"><div class="dt-tt"><h1>${esc(T(D.title || page.label))}</h1></div></div>
         <div class="mt"><div class="mt-stage"><div class="mt-hud"><span class="mt-chip">${esc(T('已投點數'))} <b id="mtSpent">0</b></span></div>
+          <div class="mt-zoom"><button type="button" data-z="in" title="${esc(T('放大'))}" aria-label="${esc(T('放大'))}">＋</button><button type="button" data-z="out" title="${esc(T('縮小'))}" aria-label="${esc(T('縮小'))}">－</button><button type="button" data-z="fit" title="${esc(T('還原視角'))}" aria-label="${esc(T('還原視角'))}">⟲</button></div>
           <svg id="mtSvg" viewBox="${-ext} ${-ext} ${2 * ext} ${2 * ext}" role="img" aria-label="${esc(T(D.title || page.label))}">
             <g>${D.edges.map((e, i) => `<path data-e="${i}" class="mt-e" d="${edgeD(e)}"/>`).join('')}</g>
             <g>${D.nodes.map(n => `<circle data-n="${esc(n.id)}" class="mt-n ${esc(n.kind)}" cx="${n.x}" cy="${n.y}" r="${R[n.kind] || 7}"/>`).join('')}</g></svg></div>
@@ -1478,10 +1482,30 @@ function parseQuery(raw) {
           <section class="panel"><h2>${esc(T('資料進度'))}</h2><div class="body">${esc(T('已填寫效果的節點'))}：<b id="mtFill"></b></div></section></div></div>
         <div class="mt-tip" id="mtTip" hidden></div>`;
       const svg = $('mtSvg'); let hov = null;
-      svg.addEventListener('mousemove', ev => { const c = ev.target.closest('[data-n]'); const id = c && c.dataset.n;
+      // 縮放與拖曳：滑鼠滾輪縮放、拖曳移動、雙指縮放；改 viewBox，不重畫節點
+      const full = { x: -ext, y: -ext, w: 2 * ext }, vb = { ...full }, minW = full.w / 6;
+      const setVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.w}`);
+      const toSvg = (cx, cy) => { const r = svg.getBoundingClientRect(), k = vb.w / Math.min(r.width, r.height); return { x: vb.x + (cx - r.left - (r.width - Math.min(r.width, r.height)) / 2) * k, y: vb.y + (cy - r.top - (r.height - Math.min(r.width, r.height)) / 2) * k, k }; };
+      function zoomAt(cx, cy, f) { const p = toSvg(cx, cy), w = Math.min(full.w, Math.max(minW, vb.w * f)); if (w === vb.w) return;
+        vb.x = p.x - (p.x - vb.x) * w / vb.w; vb.y = p.y - (p.y - vb.y) * w / vb.w; vb.w = w; clampVB(); setVB(); }
+      function clampVB() { const m = full.w * 0.25; vb.x = Math.min(full.x + full.w + m - vb.w, Math.max(full.x - m, vb.x)); vb.y = Math.min(full.y + full.w + m - vb.w, Math.max(full.y - m, vb.y)); }
+      svg.addEventListener('wheel', ev => { ev.preventDefault(); zoomAt(ev.clientX, ev.clientY, Math.exp(ev.deltaY * 0.0015)); }, { passive: false });
+      const ptr = new Map(); let moved = false, pinch = 0;
+      svg.addEventListener('pointerdown', ev => { ptr.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY }); moved = false; pinch = 0; });
+      addEventListener('pointermove', ev => { const a = ptr.get(ev.pointerId); if (!a) return;
+        if (ptr.size === 1) { if (!moved && Math.hypot(ev.clientX - a.sx, ev.clientY - a.sy) < 5) return;
+          moved = true; svg.classList.add('pan'); $('mtTip').hidden = true; const k = toSvg(0, 0).k; vb.x -= (ev.clientX - a.x) * k; vb.y -= (ev.clientY - a.y) * k; clampVB(); setVB(); }
+        a.x = ev.clientX; a.y = ev.clientY;
+        if (ptr.size === 2) { moved = true; const [p, q] = [...ptr.values()], d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (pinch) zoomAt((p.x + q.x) / 2, (p.y + q.y) / 2, pinch / d); pinch = d; } });
+      const up = ev => { ptr.delete(ev.pointerId); pinch = 0; if (!ptr.size) svg.classList.remove('pan'); };
+      addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      $('detail').querySelector('.mt-zoom').addEventListener('click', ev => { const b = ev.target.closest('[data-z]'); if (!b) return; const r = svg.getBoundingClientRect();
+        if (b.dataset.z === 'fit') { Object.assign(vb, full); setVB(); } else zoomAt(r.left + r.width / 2, r.top + r.height / 2, b.dataset.z === 'in' ? 0.7 : 1 / 0.7); });
+      svg.addEventListener('mousemove', ev => { if (svg.classList.contains('pan')) return; const c = ev.target.closest('[data-n]'); const id = c && c.dataset.n;
         if (id !== hov) { hov = id; paint(id ? pathTo(id) : []); } if (id) tipShow(ev, byId.get(id), pathTo(id)); else $('mtTip').hidden = true; });
       svg.addEventListener('mouseleave', () => { hov = null; $('mtTip').hidden = true; paint(); });
-      svg.addEventListener('click', ev => { const c = ev.target.closest('[data-n]'); if (!c) return; const id = c.dataset.n;
+      svg.addEventListener('click', ev => { if (moved) { moved = false; return; } const c = ev.target.closest('[data-n]'); if (!c) return; const id = c.dataset.n;
         if (id === D.startId) return;
         if (alloc.has(id)) { alloc.delete(id); prune(); } else pathTo(id).forEach(x => alloc.add(x));
         save(); paint(hov && !alloc.has(hov) ? pathTo(hov) : []); });

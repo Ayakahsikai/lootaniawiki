@@ -8,6 +8,9 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "放大": "Zoom in",
+    "縮小": "Zoom out",
+    "還原視角": "Reset view",
     "大節點": "Major node",
     "中節點": "Medium node",
     "小節點": "Minor node",
