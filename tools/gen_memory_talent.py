@@ -24,7 +24,7 @@ start = add(0, 0, "start", name="記憶起點")
 hubs, cross = [], {k: [] for k in RINGS}
 for i in range(ARMS):
     t0 = THETA0 + 360 / ARMS * i
-    h = add(*pol(HUB_R, t0), "medium"); hubs.append(h); link(start, h)
+    h = add(*pol(HUB_R, t0), "minor"); hubs.append(h); link(start, h)
     prev = h
     for k in range(1, ARM_N + 1):
         r = HUB_R + STEP * k; ang = t0 + TWIST * (r - HUB_R)

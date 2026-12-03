@@ -17,7 +17,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m1",
    "x": -12.0,
    "y": 71.0,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m2",
@@ -91,7 +91,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m13",
    "x": -58.7,
    "y": 41.7,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m14",
@@ -165,7 +165,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m25",
    "x": -71.0,
    "y": -12.0,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m26",
@@ -239,7 +239,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m37",
    "x": -41.7,
    "y": -58.7,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m38",
@@ -313,7 +313,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m49",
    "x": 12.0,
    "y": -71.0,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m50",
@@ -387,7 +387,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m61",
    "x": 58.7,
    "y": -41.7,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m62",
@@ -461,7 +461,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m73",
    "x": 71.0,
    "y": 12.0,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m74",
@@ -535,7 +535,7 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m85",
    "x": 41.7,
    "y": 58.7,
-   "kind": "medium"
+   "kind": "minor"
   },
   {
    "id": "m86",
