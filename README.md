@@ -49,6 +49,11 @@ window.LOOTANIA_VERSIONS = {
 - 圖示：每件裝備的 `iconIndex` 對應 `equipment-icons.png` 的格子（0 起算、由左到右、由上到下，格子為正方形）。沒寫 `iconSheet` 時，網頁會依圖片尺寸自動推算欄數。
 - 沒有放裝備資料的版本，選單會顯示「尚無資料」。
 
+## 記憶天賦（玩法 › 記憶天賦）
+- 資料放在 `data/<版本>/memory-talent.js`（`type: "talent"`），目前只有 S1；沒有這個檔案的版本不顯示。
+- 盤面形狀由 `tools/gen_memory_talent.py` 產生（中心起點、8 條螺旋臂、2 道圓環）。只改形狀時才重新執行，否則會覆蓋已填的效果。
+- 填節點效果：在 `memory-talent.js` 找到該節點，加上 `"name": "名稱"` 與 `"mods": ["效果一", "效果二"]`。投點狀態存在瀏覽器（localStorage）。
+
 ## 資料錯誤回報
 - 每筆資料旁與頁尾會出現「回報」按鈕，玩家填寫後寫進 Google 試算表（「回報」工作表）。修正後直接刪除該列即可。
 - 設定：依 `tools/report-apps-script.gs` 開頭的步驟，在試算表建立 Apps Script 網頁應用程式，把產生的網址填進 `wiki/data/report.js` 的 `endpoint`。
