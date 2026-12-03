@@ -1231,6 +1231,8 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "怪物掉落（Lv.50 以上怪物）": "Monster drop (Lv. 50+ monsters)",
+    "怪物掉落（所有怪物）": "Monster drop (all monsters)",
     "完成記憶凝結時額外掉落一個記憶遺物的機率+5%": "Chance to drop an extra Memory Relic when completing a Memory Frost +5%",
     "完成記憶寶箱時額外掉落一個記憶遺物的機率+5%": "Chance to drop an extra Memory Relic when completing a Memory Chest +5%",
     "記憶波動生成的怪物基礎暴擊率+25%": "Base Critical Rate of monsters spawned by Memory Waves +25%",

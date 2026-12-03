@@ -191,7 +191,7 @@
         }
       ],
       "icon": "img/equipment/eq-0004.png",
-      "source": "怪物掉落（Lv.28 以上怪物）",
+      "source": "怪物掉落（Lv.30 以上怪物）",
       "description": "注入了各種元素力量的神秘戒指。",
       "note": "",
       "iconIndex": 3
@@ -362,7 +362,7 @@
         }
       ],
       "icon": "img/equipment/eq-0008.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "第一批被稱為傳說的東西，其實只是被人記住得比較久。",
       "note": "",
       "iconIndex": 7
@@ -404,7 +404,7 @@
         }
       ],
       "icon": "img/equipment/eq-0009.png",
-      "source": "怪物掉落（Lv.31 以上怪物）",
+      "source": "怪物掉落（Lv.35 以上怪物）",
       "description": "神木村的草常綠，武陵山的人久居。",
       "note": "",
       "iconIndex": 8
@@ -457,7 +457,7 @@
         }
       ],
       "icon": "img/equipment/eq-0010.png",
-      "source": "怪物掉落（Lv.6 以上怪物）",
+      "source": "怪物掉落（Lv.10 以上怪物）",
       "description": "持杖者從不親手傷人——那是孩子們的工作。",
       "note": "",
       "iconIndex": 9
@@ -637,7 +637,7 @@
         }
       ],
       "icon": "img/equipment/eq-0014.png",
-      "source": "怪物掉落（Lv.42 以上怪物）",
+      "source": "怪物掉落（Lv.45 以上怪物）",
       "description": "「如果你有什麼煩惱的話，不妨試試用暴力解決吧。」–勇士之村武術教練",
       "note": "",
       "iconIndex": 13
@@ -817,7 +817,7 @@
         }
       ],
       "icon": "img/equipment/eq-0018.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "其他五條缺席的詞綴一致認為:「攻擊就是最好的防禦。」",
       "note": "",
       "iconIndex": 17
@@ -951,7 +951,7 @@
         }
       ],
       "icon": "img/equipment/eq-0021.png",
-      "source": "怪物掉落（Lv.23 以上怪物）",
+      "source": "怪物掉落（Lv.25 以上怪物）",
       "description": "有派說法是，盲俠其實看的見，他只是覺得對付你不需要用眼睛。",
       "note": "",
       "iconIndex": 20
@@ -1102,7 +1102,7 @@
         }
       ],
       "icon": "img/equipment/eq-0024.png",
-      "source": "怪物掉落（Lv.11 以上怪物）",
+      "source": "怪物掉落（Lv.15 以上怪物）",
       "description": "她把痛苦置換，不再感受，卻永留心中。",
       "note": "",
       "iconIndex": 23
@@ -1146,7 +1146,7 @@
         }
       ],
       "icon": "img/equipment/eq-0025.png",
-      "source": "怪物掉落（Lv.26 以上怪物）",
+      "source": "怪物掉落（Lv.30 以上怪物）",
       "description": "白巫師走得很慢。瘴氣纏上他的鞋，聖光浸不穿他的腳步。",
       "note": "",
       "iconIndex": 24
@@ -1190,7 +1190,7 @@
         }
       ],
       "icon": "img/equipment/eq-0026.png",
-      "source": "怪物掉落（Lv.16 以上怪物）",
+      "source": "怪物掉落（Lv.20 以上怪物）",
       "description": "踩過的地方寸草不生。這雙鞋不負責解釋原因。",
       "note": "",
       "iconIndex": 25
@@ -1220,7 +1220,7 @@
         }
       ],
       "icon": "img/equipment/eq-0027.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "鞋底的泥是十七座城鎮的，沒有一座留得住穿它的人。",
       "note": "",
       "iconIndex": 26
@@ -1319,7 +1319,7 @@
         }
       ],
       "icon": "img/equipment/eq-0029.png",
-      "source": "怪物掉落（Lv.57 以上怪物）",
+      "source": "怪物掉落（Lv.60 以上怪物）",
       "description": "「達克魯是墮落城市最出色的盜賊。據說，達克魯從時間神殿偷走自己未來的形體，此後眾人所見，皆只是他的虛影。」楓葉秘史〈卷十八〉",
       "note": "",
       "iconIndex": 28
@@ -1420,7 +1420,7 @@
         }
       ],
       "icon": "img/equipment/eq-0031.png",
-      "source": "怪物掉落（Lv.23 以上怪物）",
+      "source": "怪物掉落（Lv.25 以上怪物）",
       "description": "魔法森林的入口有座泉，取之不盡，也用之不竭。",
       "note": "",
       "iconIndex": 30
@@ -1472,7 +1472,7 @@
         }
       ],
       "icon": "img/equipment/eq-0032.png",
-      "source": "怪物掉落（Lv.63 以上怪物）",
+      "source": "怪物掉落（Lv.65 以上怪物）",
       "description": "施予折磨，承受折磨，享受折磨。",
       "note": "",
       "iconIndex": 31
@@ -1524,7 +1524,7 @@
         }
       ],
       "icon": "img/equipment/eq-0033.png",
-      "source": "怪物掉落（Lv.47 以上怪物）",
+      "source": "怪物掉落（Lv.50 以上怪物）",
       "description": "納希沙漠會吞噬每個不尊重水資源的蠢蛋。",
       "note": "",
       "iconIndex": 32
@@ -1671,7 +1671,7 @@
         }
       ],
       "icon": "img/equipment/eq-0036.png",
-      "source": "怪物掉落（Lv.46 以上怪物）",
+      "source": "怪物掉落（Lv.50 以上怪物）",
       "description": "「披風的原主人住在冰原雪域群峰中的古堡裡，偶爾會款待迷途的冒險家。他衣著考究，談吐優雅，可惜有副森森白牙。」楓葉秘史〈卷十四〉",
       "note": "",
       "iconIndex": 35
@@ -1759,7 +1759,7 @@
         }
       ],
       "icon": "img/equipment/eq-0038.png",
-      "source": "怪物掉落（Lv.34 以上怪物）",
+      "source": "怪物掉落（Lv.35 以上怪物）",
       "description": "人生有時候就是得扮演不只一個角色。",
       "note": "",
       "iconIndex": 37
@@ -1957,7 +1957,7 @@
         }
       ],
       "icon": "img/equipment/eq-0042.png",
-      "source": "怪物掉落（Lv.49 以上怪物）",
+      "source": "怪物掉落（Lv.50 以上怪物）",
       "description": "「別難過，誰也不能決定自己的出生。」好心的冒險家對牠說。",
       "note": "",
       "iconIndex": 41
@@ -2027,7 +2027,7 @@
         }
       ],
       "icon": "img/equipment/eq-0044.png",
-      "source": "怪物掉落（Lv.21 以上怪物）",
+      "source": "怪物掉落（Lv.25 以上怪物）",
       "description": "楓之島地下購物台的頭牌商品，愛美的你可不能錯過。",
       "note": "",
       "iconIndex": 43
@@ -2056,7 +2056,7 @@
         }
       ],
       "icon": "img/equipment/eq-0045.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "節奏對了，一拍就能打出兩拍。",
       "note": "",
       "iconIndex": 44
@@ -2094,7 +2094,7 @@
         }
       ],
       "icon": "img/equipment/eq-0046.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "第一句咒語總是唸得結結巴巴，但魚兒好像都聽懂了。",
       "note": "",
       "iconIndex": 45
@@ -2244,7 +2244,7 @@
         }
       ],
       "icon": "img/equipment/eq-0049.png",
-      "source": "怪物掉落（Lv.37 以上怪物）",
+      "source": "怪物掉落（Lv.40 以上怪物）",
       "description": "鑽石最硬的那一面，被磨成了最薄的那一刃。",
       "note": "",
       "iconIndex": 48
@@ -2285,7 +2285,7 @@
       "name": "不退．金心戒指",
       "slot": "戒指",
       "req": {
-        "level": 30,
+        "level": 15,
         "str": 0,
         "dex": 0,
         "int": 0,
@@ -2312,7 +2312,7 @@
           "unit": "percent"
         },
         {
-          "stat": "承受傷害減免",
+          "stat": "承受傷害增幅",
           "min": 7,
           "max": 15,
           "unit": "percent"
@@ -2322,7 +2322,7 @@
         }
       ],
       "icon": "img/equipment/eq-0051.png",
-      "source": "怪物掉落（Lv.25 以上怪物）",
+      "source": "怪物掉落（Lv.10 以上怪物）",
       "description": "戴上它的人不是不怕，只是不打算後退。",
       "note": "",
       "iconIndex": 50
@@ -2470,7 +2470,7 @@
         }
       ],
       "icon": "img/equipment/eq-0054.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "冷兵器時代之後，便是塑膠兵器時代！",
       "note": "",
       "iconIndex": 53
@@ -2515,7 +2515,7 @@
         }
       ],
       "icon": "img/equipment/eq-0055.png",
-      "source": "怪物掉落（Lv.6 以上怪物）",
+      "source": "怪物掉落（Lv.10 以上怪物）",
       "description": "千眼一念，雙箭同射。",
       "note": "",
       "iconIndex": 54
@@ -2813,7 +2813,7 @@
         }
       ],
       "icon": "img/equipment/eq-0060.png",
-      "source": "怪物掉落（Lv.53 以上怪物）",
+      "source": "怪物掉落（Lv.55 以上怪物）",
       "description": "每個維京的船上幾乎都有一把這玩意兒。顯然這些大鬍子並沒有打算理會玩具城的環保政策。",
       "note": "",
       "iconIndex": 59
@@ -2878,7 +2878,7 @@
         }
       ],
       "icon": "img/equipment/eq-0061.png",
-      "source": "怪物掉落（Lv.3 以上怪物）",
+      "source": "怪物掉落（Lv.5 以上怪物）",
       "description": "妖精艾溫曾經持有的短杖，據說她的玻璃鞋有股怪味。",
       "note": "",
       "iconIndex": 60
@@ -2932,7 +2932,7 @@
         }
       ],
       "icon": "img/equipment/eq-0062.png",
-      "source": "怪物掉落（Lv.38 以上怪物）",
+      "source": "怪物掉落（Lv.40 以上怪物）",
       "description": "「我比較少擦拭它，怎麼說？我其實挺喜歡這個顏色。」劍士轉職教官。",
       "note": "",
       "iconIndex": 61
@@ -3037,7 +3037,7 @@
         }
       ],
       "icon": "img/equipment/eq-0064.png",
-      "source": "怪物掉落（Lv.37 以上怪物）",
+      "source": "怪物掉落（Lv.40 以上怪物）",
       "description": "獵人守則第一條：確認身後。第二條：拿著霜禍時，別管第一條。",
       "note": "",
       "iconIndex": 63
@@ -3081,7 +3081,7 @@
         }
       ],
       "icon": "img/equipment/eq-0065.png",
-      "source": "怪物掉落（Lv.27 以上怪物）",
+      "source": "怪物掉落（Lv.30 以上怪物）",
       "description": "煉金術師沒能把鉛變成金，倒是把自己變快了。",
       "note": "",
       "iconIndex": 64
@@ -3135,7 +3135,7 @@
         }
       ],
       "icon": "img/equipment/eq-0066.png",
-      "source": "怪物掉落（Lv.28 以上怪物）",
+      "source": "怪物掉落（Lv.30 以上怪物）",
       "description": "「無數冒險者前仆後繼，幾萬枚齒輪堆滿行李，我們深信鑽石就在，下一具妖魔屍體。」吟遊詩人坎特《時間之終章》",
       "note": "",
       "iconIndex": 65
@@ -3222,7 +3222,7 @@
         }
       ],
       "icon": "img/equipment/eq-0068.png",
-      "source": "怪物掉落（Lv.43 以上怪物）",
+      "source": "怪物掉落（Lv.45 以上怪物）",
       "description": "莉琳把它送出去的那天說：戴著它的人，傷口好得比較慢。她指的是敵人。",
       "note": "",
       "iconIndex": 67
@@ -3318,7 +3318,7 @@
         }
       ],
       "icon": "img/equipment/eq-0070.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "一支點火，三支成災。",
       "note": "箭矢",
       "iconIndex": 69
@@ -3416,7 +3416,7 @@
         }
       ],
       "icon": "img/equipment/eq-0072.png",
-      "source": "怪物掉落（Lv.43 以上怪物）",
+      "source": "怪物掉落（Lv.45 以上怪物）",
       "description": "「把箭頭磨利，是殺死敵人的捷徑。」破風使者伊麗娜",
       "note": "",
       "iconIndex": 71
@@ -3448,7 +3448,7 @@
         }
       ],
       "icon": "img/equipment/eq-0073.png",
-      "source": "怪物掉落（Lv.1 以上怪物）",
+      "source": "怪物掉落（所有怪物）",
       "description": "金線穿紅布，百邪不近身。",
       "note": "",
       "iconIndex": 72
@@ -3630,7 +3630,7 @@
         }
       ],
       "icon": "img/equipment/eq-0077.png",
-      "source": "怪物掉落（Lv.63 以上怪物）",
+      "source": "怪物掉落（Lv.65 以上怪物）",
       "description": "路塔尼亞預計在第四賽季同步推出楓之峽谷模式，同時我們計畫將史匹奈爾小姐定位為中路刺客角色。",
       "note": "",
       "iconIndex": 76
@@ -3671,7 +3671,7 @@
         }
       ],
       "icon": "img/equipment/eq-0078.png",
-      "source": "怪物掉落（Lv.37 以上怪物）",
+      "source": "怪物掉落（Lv.40 以上怪物）",
       "description": "伊卡路斯知道這樣下去不是辦法，於是他把三種披風各取下一部分，拜託明明夫人用針線拼湊起來。",
       "note": "",
       "iconIndex": 77
@@ -3712,7 +3712,7 @@
         }
       ],
       "icon": "img/equipment/eq-0079.png",
-      "source": "怪物掉落（Lv.63 以上怪物）",
+      "source": "怪物掉落（Lv.65 以上怪物）",
       "description": "推不動的東西，最後都會被讓路。",
       "note": "",
       "iconIndex": 78
@@ -3868,7 +3868,7 @@
         }
       ],
       "icon": "img/equipment/eq-0082.png",
-      "source": "怪物掉落（Lv.59 以上怪物）",
+      "source": "怪物掉落（Lv.60 以上怪物）",
       "description": "智慧為漢斯揭示魔法的界線，野心則說服他超越。",
       "note": "",
       "iconIndex": 81
@@ -4335,7 +4335,7 @@
         }
       ],
       "icon": "img/equipment/eq-0090.png",
-      "source": "怪物掉落（Lv.53 以上怪物）",
+      "source": "怪物掉落（Lv.55 以上怪物）",
       "description": "「降臨吧神聖彗星，將愚者的攻擊，化作審判他的光。」你對著一隻綠帶肥肥聲嘶力竭的大叫。",
       "note": "",
       "iconIndex": 89
