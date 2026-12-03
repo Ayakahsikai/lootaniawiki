@@ -1454,7 +1454,7 @@ function parseQuery(raw) {
     // 效果加總：「名稱 +數字(%)」同名的數值相加；只差在數字的文字效果（例如「掉落怪物等級-8」與「-5」）不疊加，只列數字最小、效果最好的一條；其他文字列出次數
     function sumMods(ids) { const num = new Map(), txt = new Map(), best = new Map();
       for (const id of ids) for (const m of mods(byId.get(id))) { const x = /^(.*?)\s*([+-]\d+(?:\.\d+)?)(%|秒|)$/.exec(m);
-        if (x) { const k = x[1] + '\u0000' + x[3]; num.set(k, (num.get(k) || 0) + +x[2]); continue; }
+        if (x && !/[+＋%％:：、，,]/.test(x[1])) { const k = x[1] + '\u0000' + x[3]; num.set(k, (num.get(k) || 0) + +x[2]); continue; }   // 「每25%…：A+8%、B+8%」這類複合效果不拆開加總
         const tpl = m.replace(/\d+(?:\.\d+)?/g, '#'), v = parseFloat((m.match(/\d+(?:\.\d+)?/) || [])[0]);
         if (tpl !== m && Number.isFinite(v)) { const b = best.get(tpl); if (!b || v < b.v) best.set(tpl, { v, m }); }
         else txt.set(m, (txt.get(m) || 0) + 1); }
