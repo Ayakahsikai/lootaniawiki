@@ -1205,6 +1205,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "無法迴避或格擋": "Cannot evade or block",
     "每件穿戴中的傳說裝備賦予傷害": "Damage per equipped Legendary item",
     "最大神聖抗性固定為": "Max Holy Resistance fixed at",
     "【荊棘】保留效率": "【Thorns】 Reservation Efficiency",

@@ -1681,7 +1681,7 @@
       "name": "戰鬥記憶．楓葉之盾",
       "slot": "副手",
       "req": {
-        "level": 75,
+        "level": 65,
         "str": 0,
         "dex": 0,
         "int": 0,
@@ -1721,7 +1721,7 @@
         }
       ],
       "icon": "img/equipment/eq-0037.png",
-      "source": "怪物掉落（Lv.70 以上怪物）",
+      "source": "怪物掉落（Lv.60 以上怪物）",
       "description": "古老的沙影組織會將先祖記憶封入寶物，由子孫承襲反抗阿里安特王權暴政。",
       "note": "",
       "iconIndex": 36
@@ -4427,6 +4427,60 @@
       "description": "漢斯曾相信知識無可衡量，後來，他則替每個答案標上價碼。",
       "note": "",
       "iconIndex": 91
+    },
+    {
+      "id": "eq-0093",
+      "name": "瘋狗之牙．破碎刃",
+      "slot": "武器",
+      "weaponType": "短劍",
+      "req": {
+        "level": 50,
+        "str": 0,
+        "dex": 90,
+        "int": 0,
+        "luk": 150
+      },
+      "attackSpeed": 3,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 8,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 65,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "min": 60,
+          "max": 100,
+          "unit": "percent"
+        },
+        {
+          "stat": "單體傷害",
+          "min": 30,
+          "max": 50,
+          "unit": "percent"
+        },
+        {
+          "stat": "近戰傷害",
+          "min": 30,
+          "max": 50,
+          "unit": "percent"
+        },
+        {
+          "text": "無法迴避或格擋"
+        }
+      ],
+      "icon": "img/equipment/eq-0093.png",
+      "source": "怪物掉落（Lv.45 以上怪物）",
+      "description": "瘋狗不懂防守，但牠知道哪邊更接近喉嚨。",
+      "note": "",
+      "iconIndex": 92
     }
   ]
 }
