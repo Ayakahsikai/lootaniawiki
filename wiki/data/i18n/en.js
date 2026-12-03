@@ -8,6 +8,8 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; "},
   "ui": {
+    "不足": " insufficient",
+    "剩餘": "remaining",
     "秒": " sec",
     "天賦點": "Talent Points",
     "個節點": "nodes",
@@ -1401,7 +1403,7 @@ window.LOOTANIA_I18N.en = {
     "記憶遺物的掉落等級下限提高為「掉落怪物等級-8」（不低於T1）": "Memory Relics' minimum drop level is raised to \"monster level - 8\" (no lower than T1)",
     "記憶天賦": "Memory Talents",
     "記憶起點": "Memory Origin",
-    "完成主線後出航「記憶航線」，首次通關新地區可獲得記憶天賦點。點選節點投點，必須與已投的節點相連；再點一次已投的節點可取消（與起點斷開的節點會一併取消）。節點效果陸續補充中。": "After completing the main quest, set sail on the Memory Voyage; first clears of new regions grant Memory Talent Points. Click a node to allocate it — it must connect to nodes you've already allocated. Click an allocated node again to remove it (nodes cut off from the origin are removed too). Node effects are being added.",
+    "完成主線後出航「記憶航線」，首次通關新地區可獲得記憶天賦點。點選節點投點，必須與已投的節點相連；再點一次已投的節點可取消（與起點斷開的節點會一併取消）。": "After completing the main quest, set sail on the Memory Voyage; first clears of new regions grant Memory Talent Points. Click a node to allocate it — it must connect to nodes you've already allocated. Click an allocated node again to remove it (nodes cut off from the origin are removed too).",
     "無法迴避或格擋": "Cannot evade or block",
     "每件穿戴中的傳說裝備賦予傷害": "Damage per equipped Legendary item",
     "最大神聖抗性固定為": "Max Holy Resistance fixed at",

@@ -360,6 +360,8 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
 .mt-hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .mt-chip{font:500 12px var(--f-mono);background:rgba(18,18,22,.88);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--muted)}
 .mt-chip b{color:var(--accent)}
+.mt-chip.full{border-color:var(--accent)}
+.mt-tip .mt-warn{color:var(--warn)}
 .mt-tip{position:fixed;z-index:40;pointer-events:none;background:#141633;border:1px solid #3b3f7a;border-radius:4px;padding:7px 11px;font-size:12.5px;line-height:1.6;max-width:260px}
 .mt-tip b{display:block;color:var(--white);font-size:13.5px}.mt-tip .k{color:var(--muted);font-size:11.5px}
 .mt-side .panel{margin-bottom:12px}
@@ -1451,6 +1453,9 @@ function parseQuery(raw) {
     const cost = n => (n && n.kind !== 'start' ? (Number.isFinite(+n.cost) && +n.cost > 0 ? +n.cost : (KIND_COST[n.kind] || 1)) : 0);
     const spent = () => [...alloc].reduce((a, id) => a + cost(byId.get(id)), 0);
     const pts = () => T(D.pointName || '天賦點');
+    const max = () => (Number.isFinite(+D.maxPoints) && +D.maxPoints > 0 ? +D.maxPoints : 0);   // 點數上限（0＝不限）
+    const pathCost = ids => (ids || []).reduce((a, id) => a + cost(byId.get(id)), 0);
+    const over = ids => !!max() && spent() + pathCost(ids) > max();
     // 效果加總：「名稱 +數字(%)」同名的數值相加；只差在數字的文字效果（例如「掉落怪物等級-8」與「-5」）不疊加，只列數字最小、效果最好的一條；其他文字列出次數
     function sumMods(ids) { const num = new Map(), txt = new Map(), best = new Map();
       for (const id of ids) for (const m of mods(byId.get(id))) { const x = /^(.*?)\s*([+-]\d+(?:\.\d+)?)(%|秒|)$/.exec(m);
@@ -1468,32 +1473,30 @@ function parseQuery(raw) {
       const el = $('mtSvg'); if (!el) return; const pv = new Set(prev || []);
       el.querySelectorAll('[data-e]').forEach(p => { const e = D.edges[+p.dataset.e]; p.setAttribute('class', 'mt-e' + (alloc.has(e.from) && alloc.has(e.to) ? ' on' : '')); });
       el.querySelectorAll('[data-n]').forEach(c => { const id = c.dataset.n, n = byId.get(id);
-        const reach = !alloc.has(id) && [...(adj.get(id) || [])].some(x => alloc.has(x));
+        const reach = !alloc.has(id) && [...(adj.get(id) || [])].some(x => alloc.has(x)) && !over([id]);
         c.setAttribute('class', `mt-n ${n.kind}${alloc.has(id) ? ' on' : ''}${reach ? ' reach' : ''}${pv.has(id) ? ' prev' : ''}`); });
       $('mtSpent').textContent = spent();
       const L = sumMods(alloc);
-      const filled = D.nodes.filter(n => n.kind !== 'start' && mods(n).length).length, total = D.nodes.length - 1;
       $('mtSum').innerHTML = L.length ? `<ul>${L.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`
         : `<p class="sk-mut">${spent() ? esc(T('已投的節點尚未填寫效果。')) : esc(T('尚未投點。'))}</p>`;
-      $('mtFill').textContent = `${filled} / ${total}`; }
+      $('mtSpent').closest('.mt-chip').classList.toggle('full', !!max() && spent() >= max()); }
     function tipShow(ev, n, prev) { const t = $('mtTip'); const ms = mods(n);
       const pc = (prev || []).reduce((a, id) => a + cost(byId.get(id)), 0);
-      t.innerHTML = `<b>${esc(label(n))}</b>${ms.length ? ms.map(m => `<div>${esc(T(m))}</div>`).join('') : `<div class="k">${esc(T('效果尚未填寫'))}</div>`}${n.kind !== 'start' ? `<div class="k">${esc(T('需要'))} ${cost(n)} ${esc(pts())}</div>` : ''}${prev && prev.length > 1 ? `<div class="k">${esc(T('點擊將投入'))} ${pc} ${esc(pts())}（${prev.length} ${esc(T('個節點'))}）</div>` : ''}`;
+      t.innerHTML = `<b>${esc(label(n))}</b>${ms.length ? ms.map(m => `<div>${esc(T(m))}</div>`).join('') : `<div class="k">${esc(T('效果尚未填寫'))}</div>`}${n.kind !== 'start' ? `<div class="k">${esc(T('需要'))} ${cost(n)} ${esc(pts())}</div>` : ''}${prev && prev.length > 1 ? `<div class="k">${esc(T('點擊將投入'))} ${pc} ${esc(pts())}（${prev.length} ${esc(T('個節點'))}）</div>` : ''}${prev && prev.length && over(prev) ? `<div class="mt-warn">${esc(pts())}${esc(T('不足'))}（${esc(T('剩餘'))} ${max() - spent()}）</div>` : ''}`;
       t.hidden = false; const w = t.offsetWidth, h = t.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14;
       if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; t.style.left = Math.max(8, x) + 'px'; t.style.top = Math.max(8, y) + 'px'; }
     function render(page) {
       setup(page.data);
       const ext = Math.max(...D.nodes.map(n => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 30;
       $('detail').innerHTML = `<div class="dt-head"><div class="dt-tt"><h1>${esc(T(D.title || page.label))}</h1></div></div>
-        <div class="mt"><div class="mt-stage"><div class="mt-hud"><span class="mt-chip">${esc(T('已使用'))}${esc(pts())} <b id="mtSpent">0</b></span></div>
+        <div class="mt"><div class="mt-stage"><div class="mt-hud"><span class="mt-chip">${esc(T('已使用'))}${esc(pts())} <b id="mtSpent">0</b>${max() ? ` / ${max()}` : ''}</span></div>
           <div class="mt-zoom"><button type="button" data-z="in" title="${esc(T('放大'))}" aria-label="${esc(T('放大'))}">＋</button><button type="button" data-z="out" title="${esc(T('縮小'))}" aria-label="${esc(T('縮小'))}">－</button><button type="button" data-z="fit" title="${esc(T('還原視角'))}" aria-label="${esc(T('還原視角'))}">⟲</button></div>
           <svg id="mtSvg" viewBox="${-ext} ${-ext} ${2 * ext} ${2 * ext}" role="img" aria-label="${esc(T(D.title || page.label))}">
             <g>${D.edges.map((e, i) => `<path data-e="${i}" class="mt-e" d="${edgeD(e)}"/>`).join('')}</g>
             <g>${D.nodes.map(n => `<circle data-n="${esc(n.id)}" class="mt-n ${esc(n.kind)}" cx="${n.x}" cy="${n.y}" r="${R[n.kind] || 7}"/>`).join('')}</g></svg></div>
           <div class="mt-side"><section class="panel"><h2>${esc(T('說明'))}</h2><div class="body"><p>${esc(T(D.body || ''))}</p>
             <div class="row"><button type="button" id="mtReset">${esc(T('重置'))}</button></div></div></section>
-          <section class="panel"><h2>${esc(T('已投效果'))}</h2><div class="body" id="mtSum"></div></section>
-          <section class="panel"><h2>${esc(T('資料進度'))}</h2><div class="body">${esc(T('已填寫效果的節點'))}：<b id="mtFill"></b></div></section></div></div>
+          <section class="panel"><h2>${esc(T('已投效果'))}</h2><div class="body" id="mtSum"></div></section></div></div>
         <div class="mt-tip" id="mtTip" hidden></div>`;
       const svg = $('mtSvg'); let hov = null;
       // 縮放與拖曳：滑鼠滾輪縮放、拖曳移動、雙指縮放；改 viewBox，不重畫節點
@@ -1521,7 +1524,8 @@ function parseQuery(raw) {
       svg.addEventListener('mouseleave', () => { hov = null; $('mtTip').hidden = true; paint(); });
       svg.addEventListener('click', ev => { if (moved) { moved = false; return; } const c = ev.target.closest('[data-n]'); if (!c) return; const id = c.dataset.n;
         if (id === D.startId) return;
-        if (alloc.has(id)) { alloc.delete(id); prune(); } else pathTo(id).forEach(x => alloc.add(x));
+        if (alloc.has(id)) { alloc.delete(id); prune(); }
+        else { const pth = pathTo(id); if (over(pth)) { tipShow(ev, byId.get(id), pth); return; } pth.forEach(x => alloc.add(x)); }
         save(); paint(hov && !alloc.has(hov) ? pathTo(hov) : []); });
       $('mtReset').addEventListener('click', () => { alloc = new Set([D.startId]); save(); paint(); });
       paint(); }
