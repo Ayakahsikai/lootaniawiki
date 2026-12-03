@@ -1,7 +1,7 @@
 """產生 S1 記憶天賦盤面的形狀（節點座標與連線），輸出 wiki/data/s1/memory-talent.js。
 盤面依遊戲截圖：中心起點 → 8 個內圈節點（八角形）→ 8 條順時針螺旋臂（每臂 11 個節點，最外端為大節點），
 兩道同心圓（半徑約 187、342）與螺旋臂交會；外圈每段中間有一個大節點。
-節點效果之後直接編輯輸出的 memory-talent.js（name、mods），重新執行本程式會覆蓋效果，請只在需要改形狀時執行。
+節點效果直接編輯輸出的 memory-talent.js（name、mods、cost）；重新執行本程式只更新形狀，會保留同一個編號節點已填的內容。
 用法：python tools/gen_memory_talent.py
 """
 import json, math, os
@@ -47,12 +47,21 @@ for k, (R, cnt) in RINGS.items():
             n = add(*pol(R, ang), kind, ring=R, ang=round(ang % 360, 3)); link(prev, n, R); prev = n
         link(prev, b, R)
 for n in nodes: n.pop("ang", None)
+# 保留既有檔案裡已填的內容（依節點編號）
+KEEP = ("name", "mods", "cost")
+if os.path.exists(OUT):
+    t = open(OUT, encoding="utf-8").read()
+    old = {n["id"]: n for n in json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))["nodes"]}
+    for n in nodes:
+        for k in KEEP:
+            if k in old.get(n["id"], {}): n[k] = old[n["id"]][k]
 
 data = {
     "type": "talent",
     "version": "LOOTANIA S1",
     "title": "記憶天賦",
     "body": "完成主線後出航「記憶航線」，首次通關新地區可獲得記憶天賦點。點選節點投點，必須與已投的節點相連；再點一次已投的節點可取消（與起點斷開的節點會一併取消）。節點效果陸續補充中。",
+    "pointName": "記憶點",
     "startId": nodes[start]["id"],
     "nodes": nodes,
     "edges": edges,

@@ -1447,7 +1447,15 @@ function parseQuery(raw) {
       for (const a of alloc) { prev.set(a, null); q.push(a); }
       while (q.length) { const c = q.shift(); if (c === id) break; for (const nb of adj.get(c) || []) if (!prev.has(nb)) { prev.set(nb, c); q.push(nb); } }
       if (!prev.has(id)) return []; const out = []; for (let c = id; c && !alloc.has(c); c = prev.get(c)) out.push(c); return out; }
-    const spent = () => alloc.size - 1;
+    const cost = n => (n && n.kind !== 'start' ? (Number.isFinite(+n.cost) && +n.cost > 0 ? +n.cost : 1) : 0);
+    const spent = () => [...alloc].reduce((a, id) => a + cost(byId.get(id)), 0);
+    const pts = () => T(D.pointName || '天賦點');
+    // 效果加總：「名稱 +數字(%)」同名的數值相加，其他文字列出次數
+    function sumMods(ids) { const num = new Map(), txt = new Map();
+      for (const id of ids) for (const m of mods(byId.get(id))) { const x = /^(.*?)\s*([+-]\d+(?:\.\d+)?)(%?)$/.exec(m);
+        if (x) { const k = x[1] + '\u0000' + x[3]; num.set(k, (num.get(k) || 0) + +x[2]); } else txt.set(m, (txt.get(m) || 0) + 1); }
+      return [...[...num].map(([k, v]) => { const [st, u] = k.split('\u0000'); return `${T(st)} ${v >= 0 ? '+' : ''}${+v.toFixed(2)}${u}`; }),
+        ...[...txt].map(([m, c]) => T(m) + (c > 1 ? ` ×${c}` : ''))]; }
     function edgeD(e) { const a = byId.get(e.from), b = byId.get(e.to); if (!a || !b) return '';
       if (e.arc) { const sw = ((Math.atan2(b.y, b.x) - Math.atan2(a.y, a.x)) + 4 * Math.PI) % (2 * Math.PI) < Math.PI ? 1 : 0; return `M${a.x} ${a.y}A${e.arc} ${e.arc} 0 0 ${sw} ${b.x} ${b.y}`; }
       return `M${a.x} ${a.y}L${b.x} ${b.y}`; }
@@ -1458,20 +1466,21 @@ function parseQuery(raw) {
         const reach = !alloc.has(id) && [...(adj.get(id) || [])].some(x => alloc.has(x));
         c.setAttribute('class', `mt-n ${n.kind}${alloc.has(id) ? ' on' : ''}${reach ? ' reach' : ''}${pv.has(id) ? ' prev' : ''}`); });
       $('mtSpent').textContent = spent();
-      const L = new Map(); for (const id of alloc) for (const m of mods(byId.get(id))) L.set(m, (L.get(m) || 0) + 1);
+      const L = sumMods(alloc);
       const filled = D.nodes.filter(n => n.kind !== 'start' && mods(n).length).length, total = D.nodes.length - 1;
-      $('mtSum').innerHTML = L.size ? `<ul>${[...L].map(([m, c]) => `<li>${esc(T(m))}${c > 1 ? ` <span class="k">×${c}</span>` : ''}</li>`).join('')}</ul>`
+      $('mtSum').innerHTML = L.length ? `<ul>${L.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`
         : `<p class="sk-mut">${spent() ? esc(T('已投的節點尚未填寫效果。')) : esc(T('尚未投點。'))}</p>`;
       $('mtFill').textContent = `${filled} / ${total}`; }
     function tipShow(ev, n, prev) { const t = $('mtTip'); const ms = mods(n);
-      t.innerHTML = `<b>${esc(label(n))}</b>${ms.length ? ms.map(m => `<div>${esc(T(m))}</div>`).join('') : `<div class="k">${esc(T('效果尚未填寫'))}</div>`}${prev && prev.length > 1 ? `<div class="k">${esc(T('點擊將投入'))} ${prev.length} ${esc(T('點'))}</div>` : ''}`;
+      const pc = (prev || []).reduce((a, id) => a + cost(byId.get(id)), 0);
+      t.innerHTML = `<b>${esc(label(n))}</b>${ms.length ? ms.map(m => `<div>${esc(T(m))}</div>`).join('') : `<div class="k">${esc(T('效果尚未填寫'))}</div>`}${n.kind !== 'start' ? `<div class="k">${esc(T('需要'))} ${cost(n)} ${esc(pts())}</div>` : ''}${prev && prev.length > 1 ? `<div class="k">${esc(T('點擊將投入'))} ${pc} ${esc(pts())}（${prev.length} ${esc(T('個節點'))}）</div>` : ''}`;
       t.hidden = false; const w = t.offsetWidth, h = t.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14;
       if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; t.style.left = Math.max(8, x) + 'px'; t.style.top = Math.max(8, y) + 'px'; }
     function render(page) {
       setup(page.data);
       const ext = Math.max(...D.nodes.map(n => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 30;
       $('detail').innerHTML = `<div class="dt-head"><div class="dt-tt"><h1>${esc(T(D.title || page.label))}</h1></div></div>
-        <div class="mt"><div class="mt-stage"><div class="mt-hud"><span class="mt-chip">${esc(T('已投點數'))} <b id="mtSpent">0</b></span></div>
+        <div class="mt"><div class="mt-stage"><div class="mt-hud"><span class="mt-chip">${esc(T('已使用'))}${esc(pts())} <b id="mtSpent">0</b></span></div>
           <div class="mt-zoom"><button type="button" data-z="in" title="${esc(T('放大'))}" aria-label="${esc(T('放大'))}">＋</button><button type="button" data-z="out" title="${esc(T('縮小'))}" aria-label="${esc(T('縮小'))}">－</button><button type="button" data-z="fit" title="${esc(T('還原視角'))}" aria-label="${esc(T('還原視角'))}">⟲</button></div>
           <svg id="mtSvg" viewBox="${-ext} ${-ext} ${2 * ext} ${2 * ext}" role="img" aria-label="${esc(T(D.title || page.label))}">
             <g>${D.edges.map((e, i) => `<path data-e="${i}" class="mt-e" d="${edgeD(e)}"/>`).join('')}</g>

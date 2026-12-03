@@ -4,6 +4,7 @@ window.LOOTANIA_MEMORY_TALENT = {
  "version": "LOOTANIA S1",
  "title": "記憶天賦",
  "body": "完成主線後出航「記憶航線」，首次通關新地區可獲得記憶天賦點。點選節點投點，必須與已投的節點相連；再點一次已投的節點可取消（與起點斷開的節點會一併取消）。節點效果陸續補充中。",
+ "pointName": "記憶點",
  "startId": "m0",
  "nodes": [
   {
@@ -17,51 +18,92 @@ window.LOOTANIA_MEMORY_TALENT = {
    "id": "m1",
    "x": -12.0,
    "y": 71.0,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m2",
    "x": -29.5,
    "y": 106.3,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m3",
    "x": -54.4,
    "y": 138.3,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m4",
    "x": -86.0,
    "y": 165.9,
    "kind": "medium",
-   "ring": 187
+   "ring": 187,
+   "name": "深層記憶",
+   "mods": [
+    "記憶遺物掉落率 +10%"
+   ],
+   "cost": 2
   },
   {
    "id": "m5",
    "x": -123.8,
    "y": 188.1,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m6",
    "x": -166.8,
    "y": 204.0,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m7",
    "x": -214.2,
    "y": 212.6,
-   "kind": "minor"
+   "kind": "minor",
+   "name": "記憶回響",
+   "mods": [
+    "記憶遺物掉落率 +5%"
+   ],
+   "cost": 1
   },
   {
    "id": "m8",
    "x": -264.9,
    "y": 213.3,
    "kind": "medium",
-   "ring": 342
+   "ring": 342,
+   "name": "記憶迴廊",
+   "mods": [
+    "記憶遺物掉落率 +8%",
+    "記憶遺物的掉落等級下限提高為「掉落怪物等級-8」（不低於T1）"
+   ],
+   "cost": 2
   },
   {
    "id": "m9",
