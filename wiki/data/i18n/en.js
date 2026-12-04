@@ -1484,7 +1484,7 @@ window.LOOTANIA_I18N.en = {
     "可用來偵測是否使用不當方式進行遊戲的測謊機，只能對打怪中的角色使用。": "A lie detector used to check whether a player is playing by improper means. Can only be used on characters who are hunting monsters.",
     "藥水店販售": "Sold at Potion Shops",
     "不可交易": "Untradable",
-    "楓之島怪物掉落": "Monster drop on Maple Island",
+    "楓之島-希娜-楓之島的記憶-小石球BOSS": "Maple Island - Sina - Memory of Maple Island - Pebble Boss",
     "記憶．妖精之錘": "Memory · Fairy Hammer",
     "楓之島的記憶最深處留下的錘子。原本的主人是誰，已經沒有人記得了。": "A hammer left in the deepest memories of Maple Island. No one remembers who its original owner was anymore.",
     "武器附加神聖屬性": "Weapon gains the Holy element",
