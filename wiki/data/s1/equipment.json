@@ -4481,6 +4481,63 @@
       "description": "瘋狗不懂防守，但牠知道哪邊更接近喉嚨。",
       "note": "",
       "iconIndex": 92
+    },
+    {
+      "id": "eq-0094",
+      "name": "疾風．高原之劍",
+      "slot": "武器",
+      "weaponType": "雙手劍",
+      "req": {
+        "level": 35,
+        "str": 120,
+        "dex": 60,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 3,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 60,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "min": 0,
+          "max": 60,
+          "unit": "percent"
+        },
+        {
+          "stat": "攻擊速度",
+          "min": 0,
+          "max": 30,
+          "unit": "percent"
+        },
+        {
+          "stat": "移動速度",
+          "min": 0,
+          "max": 30,
+          "unit": "percent"
+        },
+        {
+          "stat": "敏捷",
+          "min": 0,
+          "max": 30,
+          "unit": "flat"
+        }
+      ],
+      "icon": "img/equipment/eq-0094.png",
+      "source": "怪物掉落（Lv.30 以上怪物）",
+      "description": "這把劍在平原、盆地、河谷、丘陵其實也都可以使用。",
+      "note": "",
+      "iconIndex": 93
     }
   ]
 }
