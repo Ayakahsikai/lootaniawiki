@@ -1231,6 +1231,7 @@ window.LOOTANIA_I18N.en = {
     "受到的持續傷害(流血、點燃、中毒)": "Damage over Time taken (Bleed, Ignite, Poison)",
     "法術暴擊率": "Spell Critical Rate",
     "攻擊暴擊率": "Attack Critical Rate",
+    "全部元素抗性皆等同於你最高的元素抗性，最大抗性不受此效果影響": "All elemental resistances are equal to your highest elemental resistance; max resistances are not affected by this effect",
     "怪物掉落（Lv.50 以上怪物）": "Monster drop (Lv. 50+ monsters)",
     "怪物掉落（所有怪物）": "Monster drop (all monsters)",
     "完成記憶凝結時額外掉落一個記憶遺物的機率+5%": "Chance to drop an extra Memory Relic when completing a Memory Frost +5%",
