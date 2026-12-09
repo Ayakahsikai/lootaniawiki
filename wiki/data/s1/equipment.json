@@ -4538,6 +4538,40 @@
       "description": "這把劍在平原、盆地、河谷、丘陵其實也都可以使用。",
       "note": "",
       "iconIndex": 93
+    },
+    {
+      "id": "eq-0095",
+      "name": "射術．貓眼耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 64,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "幸運",
+          "value": 30,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "text": "套用Lv{v}的【會心之眼】",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "text": "投射物技能可以處決目標（擊中生命值低於10%的目標時將直接擊殺）"
+        }
+      ],
+      "icon": "img/equipment/eq-0095.png",
+      "source": "怪物掉落（Lv.60 以上怪物）",
+      "description": "彷彿開了第三隻眼。",
+      "note": "",
+      "iconIndex": 94
     }
   ]
 }
