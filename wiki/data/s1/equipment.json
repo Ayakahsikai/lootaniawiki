@@ -4279,7 +4279,7 @@
           "unit": "percent"
         },
         {
-          "text": "受到的元素傷害均以擁有的最高抗性為抵抗基準。"
+          "text": "全部元素抗性皆等同於你最高的元素抗性，最大抗性不受此效果影響"
         },
         {
           "text": "物理減傷為0%。"
@@ -4481,6 +4481,97 @@
       "description": "瘋狗不懂防守，但牠知道哪邊更接近喉嚨。",
       "note": "",
       "iconIndex": 92
+    },
+    {
+      "id": "eq-0094",
+      "name": "疾風．高原之劍",
+      "slot": "武器",
+      "weaponType": "雙手劍",
+      "req": {
+        "level": 35,
+        "str": 120,
+        "dex": 60,
+        "int": 0,
+        "luk": 0
+      },
+      "attackSpeed": 3,
+      "base": [
+        {
+          "stat": "攻擊基礎暴擊率",
+          "value": 5,
+          "unit": "flat"
+        },
+        {
+          "stat": "攻擊力",
+          "value": 60,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "stat": "武器攻擊力",
+          "min": 0,
+          "max": 60,
+          "unit": "percent"
+        },
+        {
+          "stat": "攻擊速度",
+          "min": 0,
+          "max": 30,
+          "unit": "percent"
+        },
+        {
+          "stat": "移動速度",
+          "min": 0,
+          "max": 30,
+          "unit": "percent"
+        },
+        {
+          "stat": "敏捷",
+          "min": 0,
+          "max": 30,
+          "unit": "flat"
+        }
+      ],
+      "icon": "img/equipment/eq-0094.png",
+      "source": "怪物掉落（Lv.30 以上怪物）",
+      "description": "這把劍在平原、盆地、河谷、丘陵其實也都可以使用。",
+      "note": "",
+      "iconIndex": 93
+    },
+    {
+      "id": "eq-0095",
+      "name": "射術．貓眼耳環",
+      "slot": "耳環",
+      "req": {
+        "level": 64,
+        "str": 0,
+        "dex": 0,
+        "int": 0,
+        "luk": 0
+      },
+      "base": [
+        {
+          "stat": "幸運",
+          "value": 30,
+          "unit": "flat"
+        }
+      ],
+      "affix": [
+        {
+          "text": "套用Lv{v}的【會心之眼】",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "text": "投射物技能可以處決目標（擊中生命值低於10%的目標時將直接擊殺）"
+        }
+      ],
+      "icon": "img/equipment/eq-0095.png",
+      "source": "怪物掉落（Lv.60 以上怪物）",
+      "description": "彷彿開了第三隻眼。",
+      "note": "",
+      "iconIndex": 94
     }
   ]
 }
