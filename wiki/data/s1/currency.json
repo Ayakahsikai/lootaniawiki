@@ -92,6 +92,168 @@
       "iconIndex": 9,
       "source": "怪物掉落",
       "note": ""
+    },
+    {
+      "id": "cur-0037",
+      "name": "記憶遺物 T1",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 10,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0038",
+      "name": "記憶遺物 T2",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 11,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0039",
+      "name": "記憶遺物 T3",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 12,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0040",
+      "name": "記憶遺物 T4",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 13,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0041",
+      "name": "記憶遺物 T5",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 14,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0042",
+      "name": "記憶遺物 T6",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 15,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0043",
+      "name": "記憶遺物 T7",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 16,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0044",
+      "name": "記憶遺物 T8",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 17,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0045",
+      "name": "記憶遺物 T9",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 18,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0046",
+      "name": "記憶遺物 T10",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 19,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0047",
+      "name": "記憶遺物 T11",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 20,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0048",
+      "name": "記憶遺物 T12",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 21,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0049",
+      "name": "記憶遺物 T13",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 22,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0050",
+      "name": "記憶遺物 T14",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 23,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0051",
+      "name": "記憶遺物 T15",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 24,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0052",
+      "name": "記憶遺物 T16",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 25,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0053",
+      "name": "記憶遺物 T17",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 26,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
+    },
+    {
+      "id": "cur-0054",
+      "name": "記憶遺物 T18",
+      "type": "記憶遺物",
+      "description": "",
+      "iconIndex": 27,
+      "source": "記憶航線－怪物掉落",
+      "note": ""
     }
   ]
 }

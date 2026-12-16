@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LOOTANIA 遊戲資料站：技能、符文、通貨、裝備與賽季資訊。">
+<meta name="description" content="LOOTANIA 遊戲資料站：技能、符文、道具、裝備與賽季資訊。">
 <title>LOOTANIA Wiki</title>
 <style>
 /* LOOTANIA Wiki — 參考 poedb 的資料站風格：黑底、細框面板、表格列表、遊戲提示框 */
@@ -738,7 +738,7 @@ function parseQuery(raw) {
     const iconHTML = it => typeof it.iconIndex === 'number' && it.iconIndex >= 0 ? (SC.sprite(it.iconIndex) || `<span>${esc(it.type || '?')}</span>`) : `<span>${esc(it.type || '?')}</span>`;
     function row(it, meta, terms) {
       return `<tr id="${esc(it.id)}"><td class="ic"><div class="icon">${iconHTML(it)}</div></td><td>
-        <a class="it-name cur-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此通貨的連結">${esc(it.id)}</a><button type="button" class="rp-btn" data-rp="${esc(it.id)}" title="回報這筆資料的錯誤">回報</button>
+        <a class="it-name cur-name" href="#${esc(it.id)}" data-tip="${esc(it.id)}">${hl(it.name, terms)}</a><a class="it-id" href="#${esc(it.id)}" title="此道具的連結">${esc(it.id)}</a><button type="button" class="rp-btn" data-rp="${esc(it.id)}" title="回報這筆資料的錯誤">回報</button>
         ${it.type ? `<div class="ln"><span class="k">種類:</span> <b>${hl(it.type, terms)}</b>${it.note ? ` <span class="k">(${hl(it.note, terms)})</span>` : ''}</div>` : ''}
         ${it.description ? `<div class="mods"><div>${br(hl(it.description, terms))}</div></div>` : ''}
         ${it.source ? `<div class="it-foot">獲得方式：${hl(it.source, terms)}</div>` : ''}</td></tr>`; }
@@ -752,7 +752,7 @@ function parseQuery(raw) {
   const SRC = {
     skills: { name: '技能', var: 'LOOTANIA_SKILLS', list: 'skills', js: 'skills.js', sheet: 'skill-icons.png' },
     runes:  { name: '符文', var: 'LOOTANIA_RUNES',  list: 'runes',  js: 'runes.js',  sheet: 'rune-icons.png' },
-    currency:  { name: '通貨', var: 'LOOTANIA_CURRENCY', list: 'items', js: 'currency.js', sheet: 'currency-icons.png', card: CUR, metaDef: {} },
+    currency:  { name: '道具', var: 'LOOTANIA_CURRENCY', list: 'items', js: 'currency.js', sheet: 'currency-icons.png', card: CUR, metaDef: {} },
     equipment: { name: '裝備', var: 'LOOTANIA_EQUIPMENT', list: 'items', js: 'equipment.js', sheet: 'equipment-icons.png', card: EQ, metaDef: EQ_META },
   };
   const cardOf = s0 => (s0 && s0.card) || SC;
@@ -781,7 +781,7 @@ function parseQuery(raw) {
     { id: 'active',  menu: '技能', label: '主動技能', src: 'skills', pick: s => s.kind === 'skill' },
     { id: 'passive', menu: '技能', label: '被動技能', src: 'skills', pick: s => s.kind === 'passive' },
     { id: 'runes',   menu: '技能', label: '符文',     src: 'runes',  pick: () => true },
-    { id: 'currency', menu: '物品', label: '通貨',     src: 'currency',  pick: () => true },
+    { id: 'currency', menu: '物品', label: '道具',     src: 'currency',  pick: () => true },
     { id: 'legend',  menu: '物品', label: '傳奇裝備', src: 'equipment', pick: () => true },
   ];
   const EXTRA_PAGES = [
