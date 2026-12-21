@@ -807,7 +807,7 @@ function parseQuery(raw) {
   const EXTRA_PAGES = [
     { id: 'curse-wheel', menu: '玩法', label: '詛咒之輪', js: 'curse-wheel.js', var: 'LOOTANIA_CURSE_WHEEL' },
     { id: 'memory-talent', menu: '玩法', label: '記憶天賦', js: 'memory-talent.js', var: 'LOOTANIA_MEMORY_TALENT' },
-    { id: 'affixes', menu: '物品', label: '詞綴表', js: 'affixes.js', var: 'LOOTANIA_AFFIXES' },
+    { id: 'affixes', menu: '詞綴表', label: '詞綴表', js: 'affixes.js', var: 'LOOTANIA_AFFIXES' },
   ];
   const extraPages = () => EXTRA_PAGES.filter(p => p.data && typeof p.data.body === 'string');
   const dataPages = () => PAGES.filter(p => SRC[p.src].ok && p.items.length > 0);
@@ -819,6 +819,8 @@ function parseQuery(raw) {
     $('menu').innerHTML = MENUS.map((m, i) => {
       const ps = [...dataPages(), ...extraPages()].filter(p => p.menu === m), on = ps.some(p => p === cur);
       if (!ps.length) return '';
+      // 選單只有一頁且同名（例：詞綴表）：直接是連結，不做下拉
+      if (ps.length === 1 && ps[0].label === m) return `<li class="${on ? 'cur' : ''}"><a href="#/${ps[0].id}">${esc(m)}</a></li>`;
       return `<li class="${on ? 'cur' : ''}"><span tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" data-mi="${i}">${esc(m)}<i class="caret">▼</i></span>
         <ul class="drop">${ps.map(p => `<li><a href="#/${p.id}" class="${p === cur ? 'on' : ''}">${esc(p.label)}</a></li>`).join('')}</ul></li>`;
     }).join('');
@@ -1331,7 +1333,7 @@ function parseQuery(raw) {
       renderMenu(extra);
       $('home').hidden = true; $('app').hidden = true; $('none').hidden = true;
       $('crumb').hidden = false;
-      $('crumb').innerHTML = `<a href="#/">首頁</a><span>›</span>${esc(extra.menu)}<span>›</span>${esc(extra.label)}`;
+      $('crumb').innerHTML = `<a href="#/">首頁</a><span>›</span>${extra.menu === extra.label ? '' : `${esc(extra.menu)}<span>›</span>`}${esc(extra.label)}`;
       document.title = `${extra.label} · LOOTANIA Wiki`;
       $('detail').hidden = false;
       if (extra.data.type === 'talent') { MT.render(extra); scrollTo(0, 0); return; }
