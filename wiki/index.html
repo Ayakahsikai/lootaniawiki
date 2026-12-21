@@ -100,6 +100,10 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .af-t td{padding:4px 9px;border-top:1px solid var(--line);vertical-align:top}
 .af-tier{font-family:var(--f-mono);color:var(--accent);white-space:nowrap;width:1%}
 .af-t tr.g td{color:var(--muted)}
+.af-lv{color:var(--muted);white-space:nowrap;width:1%}
+.af-lvs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:12.5px;margin:0 0 12px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.af-lvs b{color:var(--muted);font-weight:400;font-size:12px}
+.af-lvs i{font-style:normal;font-family:var(--f-mono);color:var(--accent);margin-right:5px}
 .af-g{font-size:11px;border:1px solid var(--line-2);border-radius:2px;padding:0 4px}
 .toc.sub{margin-top:-6px;padding:6px 12px;font-size:12.5px;background:transparent;border-style:dashed}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -1457,7 +1461,9 @@ function parseQuery(raw) {
   document.addEventListener('click', e => { if (!e.target.closest('#gsBox')) gsClose(); });
   /* ---------- 詞綴表（extra page，data.type === 'affixes'）：資料 affixes-data.js 進頁面才下載 ---------- */
   const AF = (() => {
-    let D = null, dir = '', st = { part: '', q: '', open: new Set() };
+    let D = null, dir = '', LV = {}, st = { part: '', q: '', open: new Set() };
+    // 各階出現的裝備等級（affixes.js 的 tierLevels：階級 → 等級，0＝全等級）
+    const lvText = t => { const v = LV[t]; return v == null ? '' : +v > 0 ? `${v} 等以上` : '全等級'; };
     const KIND = { pre: '前綴', suf: '後綴' };
     // 範圍摘要：最低階的下限～T1 的上限（各個 (a~b) 分別合併；格式對不上就顯示 T1 原文）
     function summary(rows) {
@@ -1488,7 +1494,7 @@ function parseQuery(raw) {
       const card = (part, e) => {
         const key = part + ':' + e.id, on = st.open.has(key);
         return `<div class="af-a${on ? ' on' : ''}" data-k="${esc(key)}"><button class="af-h" type="button"><span class="af-n">${esc(T(e.title))}</span><span class="af-s">${esc(T(e.sum))}</span><span class="af-c">T${e.rows[e.rows.length - 1].t}–T${e.rows[0].t}</span></button>
-          ${on ? `<table class="af-t"><tr><th>階級</th><th>數值</th></tr>${e.rows.map(r => `<tr${r.g ? ' class="g"' : ''}><td class="af-tier">T${r.t}</td><td>${esc(T(tierText(r.text)))}${r.g ? ' <span class="af-g">推算</span>' : ''}</td></tr>`).join('')}</table>` : ''}</div>`; };
+          ${on ? `<table class="af-t"><tr><th>階級</th><th>裝備等級</th><th>數值</th></tr>${e.rows.map(r => `<tr${r.g ? ' class="g"' : ''}><td class="af-tier">T${r.t}</td><td class="af-lv">${esc(lvText(r.t))}</td><td>${esc(T(tierText(r.text)))}${r.g ? ' <span class="af-g">推算</span>' : ''}</td></tr>`).join('')}</table>` : ''}</div>`; };
       let shown = 0;
       const blocks = parts.map(part => {
         const es = entries(part).filter(e => ws.every(w => e.hay.includes(w))); shown += es.length; if (!es.length) return '';
@@ -1502,6 +1508,7 @@ function parseQuery(raw) {
     function shell(extra) {
       const tabs = D.groups.map(([fam, ps]) => `<div class="af-fam"><b>${esc(fam)}</b>${ps.map(p => `<a href="#" data-p="${esc(p)}">${esc(p)}</a>`).join('')}</div>`).join('');
       $('detail').innerHTML = `<section class="panel"><h2>${esc(extra.data.title || extra.label)}${D.date ? ` <span class="n">資料日期 ${esc(D.date)}</span>` : ''}</h2><div class="body"><p class="lead" style="margin:0">${esc(extra.data.body || '')}</p></div></section>
+        ${Object.keys(LV).length ? `<div class="af-lvs"><b>各階出現等級</b>${Object.keys(LV).sort((a, b) => a - b).map(t => `<span><i>T${esc(t)}</i>${esc(lvText(t))}</span>`).join('')}</div>` : ''}
         <div class="toc af-parts" id="afParts"><a href="#" data-p="">全部部位</a>${tabs}</div>
         <div class="filters"><input type="search" id="afQ" placeholder="搜尋詞綴名稱或數值（空格＝且）" aria-label="搜尋詞綴" value="${esc(st.q)}"><span class="count" id="afCount"></span></div>
         <div id="afOut"></div>`;
@@ -1518,6 +1525,7 @@ function parseQuery(raw) {
         if (!location.hash.startsWith('#/affixes')) return;
         D = window.LOOTANIA_AFFIX_DATA || null; dir = want;
         if (!D) { $('detail').innerHTML = '<p class="sk-mut">詞綴表資料載入失敗，請重新整理再試。</p>'; return; } }
+      LV = extra.data.tierLevels || {};
       const ps = D.groups.flatMap(g => g[1]);
       // 網址 ?part=部位&q=關鍵字；沒指定部位就沿用上次選的（第一次是第一個部位）；有關鍵字才能選「全部部位」
       st.q = (params && params.get('q')) || ''; const p = params ? params.get('part') : null;
