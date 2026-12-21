@@ -98,9 +98,8 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .af-t{width:100%;border-collapse:collapse;font-size:12.5px}
 .af-t th{color:var(--muted);font-weight:400;text-align:left;white-space:nowrap;padding:3px 9px;border-top:1px solid var(--line)}
 .af-t td{padding:4px 9px;border-top:1px solid var(--line);vertical-align:top}
-.af-tier{font-family:var(--f-mono);color:var(--accent);white-space:nowrap}
+.af-tier{font-family:var(--f-mono);color:var(--accent);white-space:nowrap;width:1%}
 .af-t tr.g td{color:var(--muted)}
-.af-ex{color:var(--muted)}
 .af-g{font-size:11px;border:1px solid var(--line-2);border-radius:2px;padding:0 4px}
 .toc.sub{margin-top:-6px;padding:6px 12px;font-size:12.5px;background:transparent;border-style:dashed}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -1473,10 +1472,10 @@ function parseQuery(raw) {
       const P = D.parts[part]; if (!P) return [];
       return ['pre', 'suf'].flatMap(k => P[k].map(([name, tiers], i) => {
         const dup = P[k].some(([n], j) => j !== i && n === name);
-        const rows = tiers.map(([t, text, ex, g]) => ({ t, text, ex: ex.map(n => D.items[n]), g: !!g }));
+        const rows = tiers.map(([t, text, g]) => ({ t, text, g: !!g }));
         const title = name + (dup ? (rows[0].text.includes('%') ? '（%）' : '（固定值）') : '');
         const sm = summary(rows), lead = name + '：';   // 摘要和名稱重複時只留數值（例：力量：+1–20 → +1–20）
-        return { id: `${k}${i}`, k, title, rows, sum: sm.startsWith(lead) ? sm.slice(lead.length) : sm, hay: norm([title, T(title), ...rows.flatMap(r => [r.text, T(r.text), ...r.ex])].join('|')) };
+        return { id: `${k}${i}`, k, title, rows, sum: sm.startsWith(lead) ? sm.slice(lead.length) : sm, hay: norm([title, T(title), ...rows.flatMap(r => [r.text, T(r.text)])].join('|')) };
       }));
     }
     function setHash() {
@@ -1489,7 +1488,7 @@ function parseQuery(raw) {
       const card = (part, e) => {
         const key = part + ':' + e.id, on = st.open.has(key);
         return `<div class="af-a${on ? ' on' : ''}" data-k="${esc(key)}"><button class="af-h" type="button"><span class="af-n">${esc(T(e.title))}</span><span class="af-s">${esc(T(e.sum))}</span><span class="af-c">T${e.rows[e.rows.length - 1].t}–T${e.rows[0].t}</span></button>
-          ${on ? `<table class="af-t"><tr><th>階級</th><th>數值</th><th>出現裝備</th></tr>${e.rows.map(r => `<tr${r.g ? ' class="g"' : ''}><td class="af-tier">T${r.t}</td><td>${esc(T(tierText(r.text)))}</td><td class="af-ex">${r.g ? '<span class="af-g">推算</span>' : esc(r.ex.join('、'))}</td></tr>`).join('')}</table>` : ''}</div>`; };
+          ${on ? `<table class="af-t"><tr><th>階級</th><th>數值</th></tr>${e.rows.map(r => `<tr${r.g ? ' class="g"' : ''}><td class="af-tier">T${r.t}</td><td>${esc(T(tierText(r.text)))}${r.g ? ' <span class="af-g">推算</span>' : ''}</td></tr>`).join('')}</table>` : ''}</div>`; };
       let shown = 0;
       const blocks = parts.map(part => {
         const es = entries(part).filter(e => ws.every(w => e.hay.includes(w))); shown += es.length; if (!es.length) return '';
@@ -1504,7 +1503,7 @@ function parseQuery(raw) {
       const tabs = D.groups.map(([fam, ps]) => `<div class="af-fam"><b>${esc(fam)}</b>${ps.map(p => `<a href="#" data-p="${esc(p)}">${esc(p)}</a>`).join('')}</div>`).join('');
       $('detail').innerHTML = `<section class="panel"><h2>${esc(extra.data.title || extra.label)}${D.date ? ` <span class="n">資料日期 ${esc(D.date)}</span>` : ''}</h2><div class="body"><p class="lead" style="margin:0">${esc(extra.data.body || '')}</p></div></section>
         <div class="toc af-parts" id="afParts"><a href="#" data-p="">全部部位</a>${tabs}</div>
-        <div class="filters"><input type="search" id="afQ" placeholder="搜尋詞綴名稱、數值或裝備（空格＝且）" aria-label="搜尋詞綴" value="${esc(st.q)}"><span class="count" id="afCount"></span></div>
+        <div class="filters"><input type="search" id="afQ" placeholder="搜尋詞綴名稱或數值（空格＝且）" aria-label="搜尋詞綴" value="${esc(st.q)}"><span class="count" id="afCount"></span></div>
         <div id="afOut"></div>`;
       $('afParts').addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (!a) return; e.preventDefault();
         st.part = a.dataset.p; if (!st.part && !st.q) st.part = D.groups[0][1][0]; setHash(); draw(); });
