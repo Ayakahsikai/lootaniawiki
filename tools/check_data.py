@@ -223,6 +223,7 @@ for fn in sorted(os.listdir(I18N_DIR)) if os.path.isdir(I18N_DIR) else []:
             if not v.get('dir') or not os.path.isdir(vd): continue
             S = set()
             for f in sorted(os.listdir(vd)):   # .json 和網站實際讀取的 .js（例如 curse-wheel.js 是手動維護）都檢查
+                if f == 'affixes-data.js': continue   # 詞綴表：數值、範例裝備名稱在畫面上逐詞翻譯，不逐條比對
                 try:
                     if f.endswith('.json'): i18n_strings(json.load(open(os.path.join(vd, f), encoding='utf-8')), S)
                     elif f.endswith('.js'):

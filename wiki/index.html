@@ -82,6 +82,26 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .toc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:0 0 12px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
 .toc a{color:var(--link)}.toc a .n{color:var(--muted);font:12px var(--f-mono);margin-left:2px}
 .toc a.on{color:var(--accent)}
+.af-parts{flex-direction:column;gap:4px}
+.af-fam{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.af-fam b{color:var(--muted);font-weight:400;font-size:12px;min-width:5.5em}
+.af-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+@media (max-width:760px){.af-cols{grid-template-columns:1fr}}
+.af-col h3{margin:0 0 6px;font-size:13px;color:var(--accent);font-weight:600}.af-col h3 .n{color:var(--muted);font:12px var(--f-mono)}
+.af-a{border:1px solid var(--line);border-radius:3px;margin-bottom:4px;background:var(--row)}
+.af-a.on{border-color:var(--line-2)}
+.af-h{display:flex;width:100%;gap:8px;align-items:baseline;text-align:left;background:none;border:0;border-radius:0;padding:6px 9px;cursor:pointer}
+.af-h:hover{background:#181818}
+.af-n{color:var(--mod-text);flex:0 1 auto}
+.af-s{color:var(--muted);font-size:12.5px;flex:1 1 auto;min-width:0}
+.af-c{color:var(--muted);font:11px var(--f-mono);flex:none}
+.af-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.af-t th{color:var(--muted);font-weight:400;text-align:left;white-space:nowrap;padding:3px 9px;border-top:1px solid var(--line)}
+.af-t td{padding:4px 9px;border-top:1px solid var(--line);vertical-align:top}
+.af-tier{font-family:var(--f-mono);color:var(--accent);white-space:nowrap}
+.af-t tr.g td{color:var(--muted)}
+.af-ex{color:var(--muted)}
+.af-g{font-size:11px;border:1px solid var(--line-2);border-radius:2px;padding:0 4px}
 .toc.sub{margin-top:-6px;padding:6px 12px;font-size:12.5px;background:transparent;border-style:dashed}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .filters input[type=search]{flex:1 1 280px;min-width:0}
@@ -440,7 +460,7 @@ a.wl.miss{color:var(--warn);border-bottom-style:dashed}
    語言記在網址 ?lang=ko／?lang=en 和瀏覽器（localStorage）；網址優先，方便分享。 */
 window.I18N = (() => {
   const KEY = 'lootania-wiki-lang', LANGS = ['zh', 'ko', 'en'], HAN = /[㐀-鿿]/;
-  const SEP = /([\s、，,。:：;；\/|（）()【】「」\[\]<>›‹~～=…!！?？·・+*%\-–—]+)/;
+  const SEP = /([\s、，,。:：;；\/|（）()【】「」\[\]<>›‹~～=…!！?？·・+＋*%\-–—]+)/;
   const stored = () => { try { const v = localStorage.getItem(KEY); return LANGS.includes(v) ? v : null; } catch (e) { return null; } };
   // 預設：記住的選擇 → 瀏覽器語言是韓文就用韓文 → 中文（英文瀏覽器不自動切換，避免英文系統的中文玩家被改成英文）
   const auto = () => stored() || (/^ko\b/i.test(navigator.language || '') ? 'ko' : 'zh');
@@ -787,6 +807,7 @@ function parseQuery(raw) {
   const EXTRA_PAGES = [
     { id: 'curse-wheel', menu: '玩法', label: '詛咒之輪', js: 'curse-wheel.js', var: 'LOOTANIA_CURSE_WHEEL' },
     { id: 'memory-talent', menu: '玩法', label: '記憶天賦', js: 'memory-talent.js', var: 'LOOTANIA_MEMORY_TALENT' },
+    { id: 'affixes', menu: '物品', label: '詞綴表', js: 'affixes.js', var: 'LOOTANIA_AFFIXES' },
   ];
   const extraPages = () => EXTRA_PAGES.filter(p => p.data && typeof p.data.body === 'string');
   const dataPages = () => PAGES.filter(p => SRC[p.src].ok && p.items.length > 0);
@@ -1314,6 +1335,7 @@ function parseQuery(raw) {
       document.title = `${extra.label} · LOOTANIA Wiki`;
       $('detail').hidden = false;
       if (extra.data.type === 'talent') { MT.render(extra); scrollTo(0, 0); return; }
+      if (extra.data.type === 'affixes') { AF.render(extra, params); scrollTo(0, 0); return; }
       const sheet = extra.data.iconSheet;
       const icons = sheet ? (extra.data.icons || []).filter(icon => Number.isInteger(icon.iconIndex) && icon.iconIndex >= 0 && icon.iconIndex < sheet.count) : [];
       SC.setSheet(sheet ? { ...sheet, src: VDIR + sheet.file } : null);
@@ -1432,6 +1454,79 @@ function parseQuery(raw) {
     if (e.key === 'Enter') { const a = it[gsSel] || it[0]; if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); gsClose(); $('gq').blur(); } } });
   $('gsDrop').addEventListener('click', e => { if (e.target.closest('a')) gsClose(); });
   document.addEventListener('click', e => { if (!e.target.closest('#gsBox')) gsClose(); });
+  /* ---------- 詞綴表（extra page，data.type === 'affixes'）：資料 affixes-data.js 進頁面才下載 ---------- */
+  const AF = (() => {
+    let D = null, dir = '', st = { part: '', q: '', open: new Set() };
+    const KIND = { pre: '前綴', suf: '後綴' };
+    // 範圍摘要：最低階的下限～T1 的上限（各個 (a~b) 分別合併；格式對不上就顯示 T1 原文）
+    function summary(rows) {
+      const lo = rows[rows.length - 1].text, hi = rows[0].text, re = /\(([-\d.]+)~([-\d.]+)\)/g;
+      const a = [...lo.matchAll(re)], b = [...hi.matchAll(re)];
+      if (!b.length || a.length !== b.length || lo.replace(re, '#') !== hi.replace(re, '#')) return hi.replace(re, (m, x, y) => x === y ? x : `${x}–${y}`);
+      let i = 0; return hi.replace(re, () => { const x = a[i][1], y = b[i][2]; i++; return x === y ? x : `${x}–${y}`; });
+    }
+    const tierText = t => t.replace(/\(([-\d.]+)~([-\d.]+)\)/g, (m, x, y) => x === y ? x : `${x}–${y}`);
+    const norm = x => String(x).normalize('NFKC').toLowerCase();
+    function entries(part) {
+      const P = D.parts[part]; if (!P) return [];
+      return ['pre', 'suf'].flatMap(k => P[k].map(([name, tiers], i) => {
+        const dup = P[k].some(([n], j) => j !== i && n === name);
+        const rows = tiers.map(([t, text, ex, g]) => ({ t, text, ex: ex.map(n => D.items[n]), g: !!g }));
+        const title = name + (dup ? (rows[0].text.includes('%') ? '（%）' : '（固定值）') : '');
+        const sm = summary(rows), lead = name + '：';   // 摘要和名稱重複時只留數值（例：力量：+1–20 → +1–20）
+        return { id: `${k}${i}`, k, title, rows, sum: sm.startsWith(lead) ? sm.slice(lead.length) : sm, hay: norm([title, T(title), ...rows.flatMap(r => [r.text, T(r.text), ...r.ex])].join('|')) };
+      }));
+    }
+    function setHash() {
+      const q = new URLSearchParams(); if (st.part) q.set('part', st.part); if (st.q) q.set('q', st.q);
+      history.replaceState(null, '', location.pathname + location.search + '#/affixes' + (q.toString() ? '?' + q : ''));
+    }
+    function draw() {
+      const ws = norm(st.q).trim().split(/\s+/).filter(Boolean), all = !!ws.length && st.part === '';
+      const parts = all ? D.groups.flatMap(g => g[1]) : [st.part];
+      const card = (part, e) => {
+        const key = part + ':' + e.id, on = st.open.has(key);
+        return `<div class="af-a${on ? ' on' : ''}" data-k="${esc(key)}"><button class="af-h" type="button"><span class="af-n">${esc(T(e.title))}</span><span class="af-s">${esc(T(e.sum))}</span><span class="af-c">T${e.rows[e.rows.length - 1].t}–T${e.rows[0].t}</span></button>
+          ${on ? `<table class="af-t"><tr><th>階級</th><th>數值</th><th>出現裝備</th></tr>${e.rows.map(r => `<tr${r.g ? ' class="g"' : ''}><td class="af-tier">T${r.t}</td><td>${esc(T(tierText(r.text)))}</td><td class="af-ex">${r.g ? '<span class="af-g">推算</span>' : esc(r.ex.join('、'))}</td></tr>`).join('')}</table>` : ''}</div>`; };
+      let shown = 0;
+      const blocks = parts.map(part => {
+        const es = entries(part).filter(e => ws.every(w => e.hay.includes(w))); shown += es.length; if (!es.length) return '';
+        const col = k => { const xs = es.filter(e => e.k === k); return `<div class="af-col"><h3>${KIND[k]} <span class="n">/${xs.length}</span></h3>${xs.map(e => card(part, e)).join('') || '<p class="sk-mut">沒有符合的詞綴。</p>'}</div>`; };
+        return `<section class="panel"><h2>${esc(part)} <span class="n">/${es.length}</span></h2><div class="body af-cols">${col('pre')}${col('suf')}</div></section>`;
+      }).join('');
+      $('afOut').innerHTML = blocks || '<p class="sk-mut">沒有符合的詞綴。</p>';
+      $('afCount').textContent = ws.length ? `${shown} 條符合` : '';
+      $('afParts').querySelectorAll('a[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === st.part));
+    }
+    function shell(extra) {
+      const tabs = D.groups.map(([fam, ps]) => `<div class="af-fam"><b>${esc(fam)}</b>${ps.map(p => `<a href="#" data-p="${esc(p)}">${esc(p)}</a>`).join('')}</div>`).join('');
+      $('detail').innerHTML = `<section class="panel"><h2>${esc(extra.data.title || extra.label)}${D.date ? ` <span class="n">資料日期 ${esc(D.date)}</span>` : ''}</h2><div class="body"><p class="lead" style="margin:0">${esc(extra.data.body || '')}</p></div></section>
+        <div class="toc af-parts" id="afParts"><a href="#" data-p="">全部部位</a>${tabs}</div>
+        <div class="filters"><input type="search" id="afQ" placeholder="搜尋詞綴名稱、數值或裝備（空格＝且）" aria-label="搜尋詞綴" value="${esc(st.q)}"><span class="count" id="afCount"></span></div>
+        <div id="afOut"></div>`;
+      $('afParts').addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (!a) return; e.preventDefault();
+        st.part = a.dataset.p; if (!st.part && !st.q) st.part = D.groups[0][1][0]; setHash(); draw(); });
+      let tm; $('afQ').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); setHash(); draw(); }, 150); });
+      $('afOut').addEventListener('click', e => { const h = e.target.closest('.af-h'); if (!h) return; const k = h.parentElement.dataset.k;
+        st.open.has(k) ? st.open.delete(k) : st.open.add(k); draw(); });
+    }
+    async function render(extra, params) {
+      const want = VDIR + (extra.data.dataJs || 'affixes-data.js');
+      if (!D || dir !== want) { $('detail').innerHTML = '<p class="sk-mut">詞綴表載入中…</p>'; D = null; window.LOOTANIA_AFFIX_DATA = undefined;
+        if (!window.LOOTANIA_AFFIX_DATA) await loadScript(want);
+        if (!location.hash.startsWith('#/affixes')) return;
+        D = window.LOOTANIA_AFFIX_DATA || null; dir = want;
+        if (!D) { $('detail').innerHTML = '<p class="sk-mut">詞綴表資料載入失敗，請重新整理再試。</p>'; return; } }
+      const ps = D.groups.flatMap(g => g[1]);
+      // 網址 ?part=部位&q=關鍵字；沒指定部位就沿用上次選的（第一次是第一個部位）；有關鍵字才能選「全部部位」
+      st.q = (params && params.get('q')) || ''; const p = params ? params.get('part') : null;
+      st.part = p != null && (ps.includes(p) || p === '') ? p : (ps.includes(st.part) ? st.part : ps[0]);
+      if (!st.part && !st.q) st.part = ps[0];
+      shell(extra); draw();
+    }
+    return { render };
+  })();
+
   /* ---------- 記憶天賦盤（extra page，data.type === 'talent'）：點選投點、相連規則、效果加總 ---------- */
   const MT = (() => {
     let D = null, byId = new Map(), adj = new Map(), alloc = new Set(), key = '', hits = null;
