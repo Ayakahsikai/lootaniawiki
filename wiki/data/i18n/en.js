@@ -8,6 +8,7 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; ", "＋": " + "},
   "ui": {
+    "已有同類詞綴": "Already has a similar affix",
     "精良": "Rare",
     "史詩": "Epic",
     "職業": "Class",

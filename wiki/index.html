@@ -1507,7 +1507,9 @@ function parseQuery(raw) {
     const count = side => st.mods.filter(m => m.side === side).length;
     const lim = side => { const L = C.limits[String(Math.max(1, st.rar))] || { pre: 3, suf: 3 }; return L[side]; };
     const free = side => count(side) < lim(side);
-    const avail = side => P()[side].map((_, i) => i).filter(i => !has(side, i));
+    const exGroup = name => (C.exclusive || []).find(g => g.includes(name));
+    const blocked = (side, i) => { const g = exGroup(P()[side][i][0]); return !!g && st.mods.some(m => g.includes(nameOf(m))); };
+    const avail = side => P()[side].map((_, i) => i).filter(i => !has(side, i) && !blocked(side, i));
     function make(side, idx, power, t) {
       const rows = P()[side][idx][1];
       if (t == null) { const ts = power ? rows.map(r => r[0]).filter(x => C.powerTiers.includes(x)) : rows.map(r => r[0]).filter(lvOk);
@@ -1550,7 +1552,7 @@ function parseQuery(raw) {
       if (name === '輪迴卷軸') return st.mods.length ? '' : '沒有秘藏詞綴';
       if (C.crystals[name]) { if (st.rar < 1) return '只能用在精良或史詩裝備';
         const tg = crystalTarget(name); if (!tg) return '此部位無法使用';
-        if (st.rar === 1 && (has(tg[0], tg[1]) || !free(tg[0]))) return has(tg[0], tg[1]) ? '已有這條詞綴' : `${SIDE[tg[0]]}已滿`; return ''; }
+        if (st.rar === 1 && (has(tg[0], tg[1]) || blocked(tg[0], tg[1]) || !free(tg[0]))) return has(tg[0], tg[1]) ? '已有這條詞綴' : blocked(tg[0], tg[1]) ? '已有同類詞綴' : `${SIDE[tg[0]]}已滿`; return ''; }
       return '暫不模擬'; }
     const nameOf = m => row(m)[0];
     function use(name) {
