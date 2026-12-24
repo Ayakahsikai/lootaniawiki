@@ -2,6 +2,7 @@
  * limits：各品階前綴／後綴上限。powerTiers：強力秘藏詞綴的階級範圍。epicCount：史詩變化卷軸、結晶重設後的詞綴條數範圍。
  * groups：部位群組（給 crystals 用）。crystals：結晶 → 依序比對的規則，第一條符合部位（parts）與職業（job）的規則決定加哪個詞綴；
  *   同名詞綴有固定值與 % 兩種時，預設用固定值，寫 "pct": true 才用 %。
+ * needMods：裝備沒有秘藏詞綴時不能啟用的箴言。
  * exclusive：互斥的詞綴群組，同一件裝備每組最多出現 1 條。
  * notes：頁面上列出的模擬假設。 */
 window.LOOTANIA_CRAFT = {
@@ -17,6 +18,7 @@ window.LOOTANIA_CRAFT = {
  ],
  "limits": {"1": {"pre": 3, "suf": 3}, "2": {"pre": 3, "suf": 3}},
  "powerTiers": [1, 2, 3],
+ "needMods": ["天工箴言", "守護箴言", "天平箴言", "天擇箴言"],
  "exclusive": [["物理技能等級", "火焰技能等級", "冰冷技能等級", "閃電技能等級", "毒素技能等級", "神聖技能等級"]],
  "epicCount": [4, 6],
  "jobs": ["劍士", "法師", "弓箭手", "盜賊", "全職業"],

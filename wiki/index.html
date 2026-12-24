@@ -1536,7 +1536,8 @@ function parseQuery(raw) {
     const cur = name => items().find(x => x.name === name);
     // 每個道具：可不可以用（回傳原因，空字串＝可以）、使用效果
     function reason(name) {
-      if (MAXIMS.includes(name)) return st.maxim ? (st.maxim === name ? '已啟用' : '已有啟用中的箴言') : '';
+      if (MAXIMS.includes(name)) { if (st.maxim) return st.maxim === name ? '已啟用' : '已有啟用中的箴言';
+        return (C.needMods || []).includes(name) && !st.mods.length ? '沒有秘藏詞綴' : ''; }
       const mx = st.maxim;
       if (name === '精良秘藏卷軸' || name === '史詩秘藏卷軸') {
         if (name === '精良秘藏卷軸' && st.rar > 1) return '只能用在普通或精良裝備';
