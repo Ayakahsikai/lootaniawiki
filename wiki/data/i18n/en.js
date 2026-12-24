@@ -8,6 +8,11 @@ window.LOOTANIA_I18N.en = {
   "name": "English",
   "punct": {"、": ", ", "，": ", ", "：": ": ", "（": " (", "）": ")", "；": "; ", "＋": " + "},
   "ui": {
+    "自訂銘鑄箴言": "Custom Engraved Maxim",
+    "選擇詞綴與階級，數值在建立時隨機決定。": "Choose affixes and tiers; values are rolled when created.",
+    "新增一條": "Add affix",
+    "建立": "Create",
+    "自訂": "Custom",
     "銘鑄箴言": "Engraved Maxim",
     "使用": "Use",
     "封入": "Sealed into",

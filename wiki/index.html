@@ -107,6 +107,9 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .cr-b.on{border-color:#ffd27a;color:#ffd27a}
 .cr-ins{list-style:none;margin:0;padding:0}.cr-ins>li{border:1px solid var(--line);border-radius:3px;padding:6px 8px;margin-bottom:6px}
 .cr-ins-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.cr-ins-h b{color:var(--white)}.cr-ins-h .cr-b{padding:2px 10px}
+.cr-ed{border:1px dashed var(--line);border-radius:3px;padding:6px 8px;margin-bottom:8px}.cr-ed p{margin:0 0 6px;font-size:12.5px}.cr-ed ul{list-style:none;margin:0;padding:0}
+.cr-ed-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.cr-ed-r select:first-child{max-width:210px}
+.cr-ed-v{flex-basis:100%;font-size:12px;color:var(--mod-text)}.cr-x{padding:0 7px;line-height:20px}
 .cr-ic{display:inline-block;flex:none;background-repeat:no-repeat;image-rendering:pixelated}
 .cr-used{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 .cr-used li{display:flex;align-items:center;gap:5px}.cr-used b{color:var(--white);font-weight:600}
@@ -1489,7 +1492,7 @@ function parseQuery(raw) {
   document.addEventListener('click', e => { if (!e.target.closest('#gsBox')) gsClose(); });
   /* ---------- 做裝模擬（extra page，data.type === 'craft'）：詞綴用詞綴表資料，道具用 currency 資料 ---------- */
   const CR = (() => {
-    let C = null, D = null, LV = {}, st = null, hist = [], msg = '';
+    let C = null, D = null, LV = {}, st = null, hist = [], msg = '', ed = null;   // ed：自訂銘鑄箴言編輯中的列 [{k:'pre:3', t:1}]
     const RAR = ['普通', '精良', '史詩'], SIDE = { pre: '前綴', suf: '後綴' };
     const SCROLLS = ['精良秘藏卷軸', '史詩秘藏卷軸', '史詩變化卷軸', '腐蝕卷軸', '輪迴卷軸', '銘鑄卷軸【防具】', '銘鑄卷軸【武器】', '銘鑄卷軸【飾品】'];
     const MAXIMS = ['黎明箴言', '黃昏箴言', '天工箴言', '守護箴言', '天平箴言', '天擇箴言'];
@@ -1568,6 +1571,31 @@ function parseQuery(raw) {
       if (ins.part !== st.part) return '部位不同';
       if (st.rar < 1) return '只能用在精良或史詩裝備';
       return inscrCand(ins).length ? '' : '沒有可新增的詞綴'; }
+    // 自訂銘鑄箴言：自選詞綴與階級；同側最多 3 條、不可重複、互斥群組最多 1 條
+    const edMod = r => { const [side, idx] = r.k.split(':'); return { side, idx: +idx }; };
+    function edOptions(ri) {
+      const others = ed.filter((_, j) => j !== ri).map(edMod);
+      const sideFull = sd => others.filter(o => o.side === sd).length >= 3;
+      const bad = (sd, i) => others.some(o => o.side === sd && o.idx === i) ||
+        (() => { const g = exGroup(P()[sd][i][0]); return !!g && others.some(o => g.includes(P()[o.side][o.idx][0])); })();
+      return ['pre', 'suf'].map(sd => `<optgroup label="${esc(T(SIDE[sd]))}">${P()[sd].map((a, i) => {
+        const k = `${sd}:${i}`, cur = ed[ri].k === k, off = !cur && (sideFull(sd) || bad(sd, i));
+        const dup = P()[sd].filter(x => x[0] === a[0]).length > 1 && a[1][0][1].includes('%');
+        return `<option value="${k}"${cur ? ' selected' : ''}${off ? ' disabled' : ''}>${esc(T(a[0]))}${dup ? ' %' : ''}</option>`; }).join('')}</optgroup>`).join(''); }
+    function edFirstFree() { const ms = ed.map(edMod);
+      for (const sd of ['pre', 'suf']) { if (ms.filter(o => o.side === sd).length >= 3) continue;
+        for (let k = 0; k < P()[sd].length; k++) { const g = exGroup(P()[sd][k][0]);
+          if (ms.some(o => o.side === sd && o.idx === k) || (g && ms.some(o => g.includes(P()[o.side][o.idx][0])))) continue;
+          return `${sd}:${k}`; } }
+      return null; }
+    function edRows() { return ed.map((r, ri) => { const m = edMod(r), rows = P()[m.side][m.idx][1];
+      const txt = (tierRow({ side: m.side, idx: m.idx }, r.t) || rows[0])[1];
+      return `<li class="cr-ed-r"><select data-ed-k="${ri}">${edOptions(ri)}</select><select data-ed-t="${ri}">${rows.map(x => `<option value="${x[0]}"${x[0] === r.t ? ' selected' : ''}>T${x[0]}</option>`).join('')}</select>
+        <button type="button" class="cr-x" data-ed="del" data-i="${ri}" title="${esc(T('移除'))}">×</button><span class="cr-ed-v">${esc(T(txt))}</span></li>`; }).join(''); }
+    function edCreate() {
+      const mods = ed.map(r => { const m = edMod(r); const x = { side: m.side, idx: m.idx, t: r.t, power: false }; x.vals = roll(tierRow(x, x.t)[1]); return x; });
+      hist.push(JSON.stringify(st)); st.inscr.push({ part: st.part, mods, custom: true });
+      st.log.unshift(`自訂銘鑄箴言（${st.part}）：${mods.length} 條`); ed = null; msg = ''; save(); draw(); }
     function useInscr(i) {
       const ins = st.inscr[i], r = ins && inscrReason(ins); if (!ins) return; if (r) { msg = `銘鑄箴言：${r}`; draw(); return; }
       hist.push(JSON.stringify(st)); const m = JSON.parse(JSON.stringify(pick(inscrCand(ins))));
@@ -1633,8 +1661,12 @@ function parseQuery(raw) {
           <h4>卷軸</h4><div class="cr-bs">${SCROLLS.filter(cur).map(btn).join('')}</div>
           <h4>箴言</h4><div class="cr-bs">${MAXIMS.filter(cur).map(btn).join('')}</div>
           <h4>結晶</h4><div class="cr-bs">${crys.map(btn).join('')}</div>
-          ${st.inscr.length ? `<h4>銘鑄箴言</h4><ul class="cr-ins">${st.inscr.map((ins, i) => { const r = inscrReason(ins);
-            return `<li><div class="cr-ins-h"><b>${esc(T(ins.part))}</b><button type="button" class="cr-b" data-ins="${i}" ${r ? 'disabled' : ''} title="${esc(T(r || '新增其中一條詞綴'))}">使用</button></div><ul>${ins.mods.map(modLine).join('')}</ul></li>`; }).join('')}</ul>` : ''}</div></section></div>
+          <h4>銘鑄箴言</h4>
+          ${ed ? `<div class="cr-ed"><p class="sk-mut">${esc(T('自訂銘鑄箴言'))}（${esc(T(st.part))}）：${esc(T('選擇詞綴與階級，數值在建立時隨機決定。'))}</p><ul>${edRows()}</ul>
+            <div class="cr-act"><button type="button" data-ed="add" ${ed.length >= 6 || !edFirstFree() ? 'disabled' : ''}>新增一條</button><button type="button" data-ed="ok" ${ed.length ? '' : 'disabled'}>建立</button><button type="button" data-ed="cancel">取消</button></div></div>`
+            : `<div class="cr-act" style="margin:0 0 6px"><button type="button" data-ed="open">自訂銘鑄箴言</button></div>`}
+          ${st.inscr.length ? `<ul class="cr-ins">${st.inscr.map((ins, i) => { const r = inscrReason(ins);
+            return `<li><div class="cr-ins-h"><b>${esc(T(ins.part))}${ins.custom ? ` <span class="sk-mut">${esc(T('自訂'))}</span>` : ''}</b><button type="button" class="cr-b" data-ins="${i}" ${r ? 'disabled' : ''} title="${esc(T(r || '新增其中一條詞綴'))}">使用</button></div><ul>${ins.mods.map(modLine).join('')}</ul></li>`; }).join('')}</ul>` : ''}</div></section></div>
         <div class="cr-grid">
         <section class="panel"><h2>使用統計 <span class="n">${used.reduce((a, b) => a + b[1], 0)}</span></h2><div class="body">${used.length ? `<ul class="cr-used">${used.map(([n, c]) => `<li>${icon(n, 20)}<span>${esc(T(n))}</span><b>×${c}</b></li>`).join('')}</ul>` : '<p class="sk-mut">還沒有使用道具。</p>'}</div></section>
         <section class="panel"><h2>紀錄</h2><div class="body">${st.log.length ? `<ol class="cr-log">${st.log.map(l => `<li>${esc(T(l))}</li>`).join('')}</ol>` : '<p class="sk-mut">還沒有紀錄。</p>'}</div></section></div>`;
@@ -1651,7 +1683,7 @@ function parseQuery(raw) {
           <label>裝備等級 <input type="number" id="crLv" min="1" max="200" value="${st.level}"></label>
           <label>職業 <select id="crJob">${C.jobs.map(j => `<option value="${esc(j)}"${j === st.job ? ' selected' : ''}>${esc(T(j))}</option>`).join('')}</select></label></div>
         <div id="crOut"></div>`;
-      const restart = all => { fresh(st, all ? [] : st.inscr); save(); draw(); };
+      const restart = all => { fresh(st, all ? [] : st.inscr); ed = null; save(); draw(); };
       $('crPart').addEventListener('change', e => { st.part = e.target.value; st.job = C.partJob[st.part] || st.job; $('crJob').value = st.job; restart(); });
       const setLv = (e, fix) => { const raw = Math.round(+e.target.value), v = Math.max(1, Math.min(200, raw || 1));
         if (fix) e.target.value = v; else if (!raw) return;
@@ -1659,11 +1691,20 @@ function parseQuery(raw) {
       $('crLv').addEventListener('input', e => setLv(e, false));
       $('crLv').addEventListener('change', e => setLv(e, true));
       $('crJob').addEventListener('change', e => { st.job = e.target.value; save(); draw(); });
+      $('crOut').addEventListener('change', e => { const el = e.target; if (!ed) return;
+        if (el.dataset.edK != null) { const r = ed[+el.dataset.edK]; r.k = el.value; const m = edMod(r); const ts = P()[m.side][m.idx][1].map(x => x[0]); if (!ts.includes(r.t)) r.t = ts[0]; draw(); }
+        else if (el.dataset.edT != null) { ed[+el.dataset.edT].t = +el.value; draw(); } });
       $('crOut').addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.id === 'crUndo') { if (hist.length) { st = JSON.parse(hist.pop()); msg = ''; save(); draw(); } return; }
         if (b.id === 'crReset') { restart(true); return; }
         if (b.dataset.ins) { useInscr(+b.dataset.ins); return; }
+        if (b.dataset.ed) { const a = b.dataset.ed;
+          if (a === 'ok') { edCreate(); return; }
+          if (a === 'open') ed = []; if (a === 'cancel') ed = null;
+          if (a === 'del') ed.splice(+b.dataset.i, 1);
+          if (a === 'open' || a === 'add') { const k = edFirstFree(); if (k) ed.push({ k, t: 1 }); }
+          draw(); return; }
         if (b.dataset.c) use(b.dataset.c); });
     }
     async function render(extra) {
