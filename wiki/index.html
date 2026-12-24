@@ -105,6 +105,8 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .cr-b:hover:not(:disabled){border-color:var(--accent);color:#fff}
 .cr-b:disabled{opacity:.4;cursor:not-allowed}
 .cr-b.on{border-color:#ffd27a;color:#ffd27a}
+.cr-ins{list-style:none;margin:0;padding:0}.cr-ins>li{border:1px solid var(--line);border-radius:3px;padding:6px 8px;margin-bottom:6px}
+.cr-ins-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.cr-ins-h b{color:var(--white)}.cr-ins-h .cr-b{padding:2px 10px}
 .cr-ic{display:inline-block;flex:none;background-repeat:no-repeat;image-rendering:pixelated}
 .cr-used{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 .cr-used li{display:flex;align-items:center;gap:5px}.cr-used b{color:var(--white);font-weight:600}
@@ -1489,7 +1491,7 @@ function parseQuery(raw) {
   const CR = (() => {
     let C = null, D = null, LV = {}, st = null, hist = [], msg = '';
     const RAR = ['普通', '精良', '史詩'], SIDE = { pre: '前綴', suf: '後綴' };
-    const SCROLLS = ['精良秘藏卷軸', '史詩秘藏卷軸', '史詩變化卷軸', '腐蝕卷軸', '輪迴卷軸'];
+    const SCROLLS = ['精良秘藏卷軸', '史詩秘藏卷軸', '史詩變化卷軸', '腐蝕卷軸', '輪迴卷軸', '銘鑄卷軸【防具】', '銘鑄卷軸【武器】', '銘鑄卷軸【飾品】'];
     const MAXIMS = ['黎明箴言', '黃昏箴言', '天工箴言', '守護箴言', '天平箴言', '天擇箴言'];
     const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
     const RE = /\(([-\d.]+)~([-\d.]+)\)/g;
@@ -1551,11 +1553,26 @@ function parseQuery(raw) {
         if (mx === '守護箴言' && st.mods.length < 2) return '只剩一條詞綴';
         if (mx === '天擇箴言' && new Set(st.mods.map(m => m.t)).size < 2) return '所有詞綴同階級'; return ''; }
       if (name === '輪迴卷軸') return st.mods.length ? '' : '沒有秘藏詞綴';
+      if (C.engrave && C.engrave[name]) { const g = C.engrave[name], ps = g.parts ? g.parts.flatMap(p => C.groups[p] || [p]) : null;
+        const other = Object.values(C.engrave).filter(x => x.parts).flatMap(x => x.parts.flatMap(p => C.groups[p] || [p]));
+        if (ps ? !ps.includes(st.part) : other.includes(st.part)) return '此部位無法使用';
+        return st.rar === 2 && st.mods.length >= 6 ? '' : '需要秘藏詞綴已滿六條的史詩裝備'; }
       if (C.crystals[name]) { if (st.rar < 1) return '只能用在精良或史詩裝備';
         const tg = crystalTarget(name); if (!tg) return '此部位無法使用';
         if (st.rar === 1 && (has(tg[0], tg[1]) || blocked(tg[0], tg[1]) || !free(tg[0]))) return has(tg[0], tg[1]) ? '已有這條詞綴' : blocked(tg[0], tg[1]) ? '已有同類詞綴' : `${SIDE[tg[0]]}已滿`; return ''; }
       return '暫不模擬'; }
     const nameOf = m => row(m)[0];
+    // 銘鑄箴言：同部位才能用，只新增一條；排除裝備上已有（同種類或互斥）、該側已滿的詞綴
+    const inscrCand = ins => ins.mods.filter(m => !has(m.side, m.idx) && !blocked(m.side, m.idx) && free(m.side));
+    function inscrReason(ins) {
+      if (ins.part !== st.part) return '部位不同';
+      if (st.rar < 1) return '只能用在精良或史詩裝備';
+      return inscrCand(ins).length ? '' : '沒有可新增的詞綴'; }
+    function useInscr(i) {
+      const ins = st.inscr[i], r = ins && inscrReason(ins); if (!ins) return; if (r) { msg = `銘鑄箴言：${r}`; draw(); return; }
+      hist.push(JSON.stringify(st)); const m = JSON.parse(JSON.stringify(pick(inscrCand(ins))));
+      st.mods.push(m); st.inscr.splice(i, 1); st.used['銘鑄箴言'] = (st.used['銘鑄箴言'] || 0) + 1;
+      st.log.unshift(`銘鑄箴言：新增 ${modText(m)}`); msg = ''; save(); draw(); }
     function use(name) {
       const r = reason(name); if (r) { msg = `${name}：${r}`; draw(); return; }
       hist.push(JSON.stringify(st)); if (hist.length > 200) hist.shift();
@@ -1579,6 +1596,8 @@ function parseQuery(raw) {
           if (cand.length) { const m = make(victim.side, pick(cand), victim.power, victim.t); st.mods.push(m); note += `，補上 ${modText(m)}`; } }
         if (['守護箴言', '天擇箴言', '天平箴言'].includes(mx)) { st.maxim = null; note += `（${mx}）`; } }
       else if (name === '輪迴卷軸') { st.mods.forEach(m => { m.vals = roll(tierRow(m, m.t)[1]); }); note = '重新決定數值'; }
+      else if (C.engrave && C.engrave[name]) { st.inscr.push({ part: st.part, mods: st.mods }); st.mods = []; st.rar = 0; st.maxim = null;
+        note = `封入 銘鑄箴言（${st.part}），裝備已摧毀`; }
       else if (C.crystals[name]) { const [side, idx] = crystalTarget(name);
         if (st.rar === 2) { st.mods = []; st.mods.push(make(side, idx, true)); fillTo(epicN()); note = `重設為 ${st.mods.length} 條`; }
         else { const m = make(side, idx, true); st.mods.push(m); note = `新增 ${modText(m)}`; }
@@ -1613,12 +1632,14 @@ function parseQuery(raw) {
         <section class="panel cr-cur"><h2>道具</h2><div class="body">
           <h4>卷軸</h4><div class="cr-bs">${SCROLLS.filter(cur).map(btn).join('')}</div>
           <h4>箴言</h4><div class="cr-bs">${MAXIMS.filter(cur).map(btn).join('')}</div>
-          <h4>結晶</h4><div class="cr-bs">${crys.map(btn).join('')}</div></div></section></div>
+          <h4>結晶</h4><div class="cr-bs">${crys.map(btn).join('')}</div>
+          ${st.inscr.length ? `<h4>銘鑄箴言</h4><ul class="cr-ins">${st.inscr.map((ins, i) => { const r = inscrReason(ins);
+            return `<li><div class="cr-ins-h"><b>${esc(T(ins.part))}</b><button type="button" class="cr-b" data-ins="${i}" ${r ? 'disabled' : ''} title="${esc(T(r || '新增其中一條詞綴'))}">使用</button></div><ul>${ins.mods.map(modLine).join('')}</ul></li>`; }).join('')}</ul>` : ''}</div></section></div>
         <div class="cr-grid">
         <section class="panel"><h2>使用統計 <span class="n">${used.reduce((a, b) => a + b[1], 0)}</span></h2><div class="body">${used.length ? `<ul class="cr-used">${used.map(([n, c]) => `<li>${icon(n, 20)}<span>${esc(T(n))}</span><b>×${c}</b></li>`).join('')}</ul>` : '<p class="sk-mut">還沒有使用道具。</p>'}</div></section>
         <section class="panel"><h2>紀錄</h2><div class="body">${st.log.length ? `<ol class="cr-log">${st.log.map(l => `<li>${esc(T(l))}</li>`).join('')}</ol>` : '<p class="sk-mut">還沒有紀錄。</p>'}</div></section></div>`;
     }
-    function fresh(keep) { st = { part: keep.part, level: keep.level, job: keep.job, rar: 0, mods: [], maxim: null, used: {}, log: [] }; hist = []; msg = ''; }
+    function fresh(keep, inscr) { st = { part: keep.part, level: keep.level, job: keep.job, rar: 0, mods: [], maxim: null, used: {}, log: [], inscr: inscr || [] }; hist = []; msg = ''; }
     const KEY = 'lootania-craft';
     function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
     function shell(extra) {
@@ -1630,7 +1651,7 @@ function parseQuery(raw) {
           <label>裝備等級 <input type="number" id="crLv" min="1" max="200" value="${st.level}"></label>
           <label>職業 <select id="crJob">${C.jobs.map(j => `<option value="${esc(j)}"${j === st.job ? ' selected' : ''}>${esc(T(j))}</option>`).join('')}</select></label></div>
         <div id="crOut"></div>`;
-      const restart = () => { fresh(st); save(); draw(); };
+      const restart = all => { fresh(st, all ? [] : st.inscr); save(); draw(); };
       $('crPart').addEventListener('change', e => { st.part = e.target.value; st.job = C.partJob[st.part] || st.job; $('crJob').value = st.job; restart(); });
       const setLv = (e, fix) => { const raw = Math.round(+e.target.value), v = Math.max(1, Math.min(200, raw || 1));
         if (fix) e.target.value = v; else if (!raw) return;
@@ -1641,7 +1662,8 @@ function parseQuery(raw) {
       $('crOut').addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.id === 'crUndo') { if (hist.length) { st = JSON.parse(hist.pop()); msg = ''; save(); draw(); } return; }
-        if (b.id === 'crReset') { restart(); return; }
+        if (b.id === 'crReset') { restart(true); return; }
+        if (b.dataset.ins) { useInscr(+b.dataset.ins); return; }
         if (b.dataset.c) use(b.dataset.c); });
     }
     async function render(extra) {
@@ -1654,7 +1676,7 @@ function parseQuery(raw) {
       sheet = null; loadSheet();
       const ps = parts();
       if (!st || !ps.includes(st.part)) { let s = null; try { s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
-        if (s && ps.includes(s.part) && Array.isArray(s.mods) && s.mods.every(m => D.parts[s.part][m.side] && D.parts[s.part][m.side][m.idx])) { st = s; hist = []; msg = ''; }
+        if (s && ps.includes(s.part) && Array.isArray(s.mods) && s.mods.every(m => D.parts[s.part][m.side] && D.parts[s.part][m.side][m.idx])) { st = s; if (!Array.isArray(st.inscr) || !st.inscr.every(x => D.parts[x.part] && Array.isArray(x.mods))) st.inscr = []; hist = []; msg = ''; }
         else fresh({ part: ps[0], level: 85, job: C.partJob[ps[0]] || C.jobs[0] }); }
       shell(extra); draw();
     }
