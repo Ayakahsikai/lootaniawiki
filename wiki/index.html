@@ -110,6 +110,9 @@ h1{font-size:20px;font-weight:600;color:var(--white);margin:0 0 4px}
 .cr-ed{border:1px dashed var(--line);border-radius:3px;padding:6px 8px;margin-bottom:8px}.cr-ed p{margin:0 0 6px;font-size:12.5px}.cr-ed ul{list-style:none;margin:0;padding:0}
 .cr-ed-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.cr-ed-r select:first-child{max-width:210px}
 .cr-ed-v{flex-basis:100%;font-size:12px;color:var(--mod-text)}.cr-x{padding:0 7px;line-height:20px}
+.ra-t{width:100%;border-collapse:collapse}.ra-t th,.ra-t td{text-align:left;padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+.ra-t tr:first-child th,.ra-t tr:first-child td{border-top:0}.ra-t th{color:var(--white);font-weight:600;white-space:nowrap;width:1%}.ra-t td{color:var(--mod-text)}
+.ra-st{font-size:11px;border:1px solid var(--line);border-radius:2px;padding:0 4px;color:var(--warn)}
 .cr-ic{display:inline-block;flex:none;background-repeat:no-repeat;image-rendering:pixelated}
 .cr-used{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 .cr-used li{display:flex;align-items:center;gap:5px}.cr-used b{color:var(--white);font-weight:600}
@@ -840,7 +843,8 @@ function parseQuery(raw) {
     { id: 'curse-wheel', menu: '玩法', label: '詛咒之輪', js: 'curse-wheel.js', var: 'LOOTANIA_CURSE_WHEEL' },
     { id: 'memory-talent', menu: '玩法', label: '記憶天賦', js: 'memory-talent.js', var: 'LOOTANIA_MEMORY_TALENT' },
     { id: 'craft', menu: '玩法', label: '做裝模擬', js: 'craft.js', var: 'LOOTANIA_CRAFT' },
-    { id: 'affixes', menu: '詞綴表', label: '詞綴表', js: 'affixes.js', var: 'LOOTANIA_AFFIXES' },
+    { id: 'affixes', menu: '詞綴表', label: '裝備詞綴', js: 'affixes.js', var: 'LOOTANIA_AFFIXES' },
+    { id: 'relic-affixes', menu: '詞綴表', label: '遺物詞綴', js: 'relic-affixes.js', var: 'LOOTANIA_RELIC_AFFIXES' },
   ];
   const extraPages = () => EXTRA_PAGES.filter(p => p.data && typeof p.data.body === 'string');
   const dataPages = () => PAGES.filter(p => SRC[p.src].ok && p.items.length > 0);
@@ -1372,6 +1376,7 @@ function parseQuery(raw) {
       if (extra.data.type === 'talent') { MT.render(extra); scrollTo(0, 0); return; }
       if (extra.data.type === 'affixes') { AF.render(extra, params); scrollTo(0, 0); return; }
       if (extra.data.type === 'craft') { CR.render(extra); scrollTo(0, 0); return; }
+      if (extra.data.type === 'relic-affixes') { RA.render(extra, params); scrollTo(0, 0); return; }
       const sheet = extra.data.iconSheet;
       const icons = sheet ? (extra.data.icons || []).filter(icon => Number.isInteger(icon.iconIndex) && icon.iconIndex >= 0 && icon.iconIndex < sheet.count) : [];
       SC.setSheet(sheet ? { ...sheet, src: VDIR + sheet.file } : null);
@@ -1720,6 +1725,33 @@ function parseQuery(raw) {
         if (s && ps.includes(s.part) && Array.isArray(s.mods) && s.mods.every(m => D.parts[s.part][m.side] && D.parts[s.part][m.side][m.idx])) { st = s; if (!Array.isArray(st.inscr) || !st.inscr.every(x => D.parts[x.part] && Array.isArray(x.mods))) st.inscr = []; hist = []; msg = ''; }
         else fresh({ part: ps[0], level: 85, job: C.partJob[ps[0]] || C.jobs[0] }); }
       shell(extra); draw();
+    }
+    return { render };
+  })();
+
+  /* ---------- 遺物詞綴（extra page，data.type === 'relic-affixes'）：依獎勵分組的詞綴清單＋搜尋 ---------- */
+  const RA = (() => {
+    let q = '';
+    function draw(d) {
+      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = a => !terms.length || terms.every(t => [a.name, a.effect, T(a.name), T(a.effect)].join(' ').toLowerCase().includes(t));
+      let n = 0;
+      const html = (d.groups || []).map(g => {
+        const gHit = terms.length && terms.every(t => [g.bonus, T(g.bonus)].join(' ').toLowerCase().includes(t));
+        const as = (g.affixes || []).filter(a => gHit || hit(a)); n += as.length; if (!as.length) return '';
+        return `<section class="panel"><h2>${esc(T(g.bonus))}<span class="n">${as.length}</span></h2><div class="body"><table class="ra-t"><tbody>${as.map(a =>
+          `<tr><th>${esc(T(a.name))}</th><td>${esc(T(a.effect))}${a.status && a.status !== '已確認' ? ` <span class="ra-st">${esc(T(a.status))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></section>`; }).join('');
+      $('raOut').innerHTML = html || '<p class="sk-mut">沒有符合的詞綴。</p>';
+      $('raCount').textContent = n;
+    }
+    function render(extra, params) {
+      const d = extra.data; q = (params && params.get && params.get('q')) || '';
+      $('detail').innerHTML = `<section class="panel"><h2>${esc(d.title || extra.label)}</h2><div class="body"><p class="lead" style="margin:0">${esc(d.body || '')}</p></div></section>
+        <div class="filters"><input type="search" id="raQ" placeholder="搜尋詞綴名稱、效果或獎勵（空格＝且）" aria-label="搜尋遺物詞綴" value="${esc(q)}"><span class="count" id="raCount"></span></div>
+        <div id="raOut"></div>`;
+      let tm; $('raQ').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { q = e.target.value.trim();
+        history.replaceState(null, '', '#/relic-affixes' + (q ? '?q=' + encodeURIComponent(q) : '')); draw(d); }, 150); });
+      draw(d);
     }
     return { render };
   })();
